@@ -33,7 +33,11 @@ export default function NavMobile({ data }: NavProps) {
 
   return (
     <>
-      <IconButton onClick={handleOpenMenu} sx={{ ml: 1 }}>
+      <IconButton
+        aria-label="Menu-Mobile"
+        onClick={handleOpenMenu}
+        sx={{ ml: 1 }}
+      >
         <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
       </IconButton>
 

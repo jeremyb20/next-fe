@@ -11,10 +11,12 @@ import { RouterLink } from '@/routes/components';
 
 export interface LogoProps extends BoxProps {
   disabledLink?: boolean;
+  height?: number;
+  width?: number;
 }
 
 const Logo = forwardRef<HTMLDivElement, LogoProps>(
-  ({ disabledLink = false, sx, ...other }, ref) => {
+  ({ disabledLink = false, width = 100, height = 100, sx, ...other }, ref) => {
     const { authenticated } = useAuthContext();
 
     // OR using local (public folder)
@@ -90,8 +92,8 @@ const Logo = forwardRef<HTMLDivElement, LogoProps>(
           }
           alt="logo"
           priority
-          width={100}
-          height={100}
+          width={width}
+          height={height}
           style={{
             objectFit: 'contain',
             height: 'auto',

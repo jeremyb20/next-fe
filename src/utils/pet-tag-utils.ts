@@ -18,15 +18,15 @@ export const materialLabels: Record<TagMaterial, string> = {
 };
 
 export const petTypeLabels: Record<PetType, string> = {
-  dog: 'Perro',
-  cat: 'Gato',
-  other: 'Otro',
+  dog: 'Dog',
+  cat: 'Cat',
+  other: 'Other',
 };
 
 export const sizeLabels = {
-  small: 'Pequeño',
-  medium: 'Mediano',
-  large: 'Grande',
+  small: 'Small',
+  medium: 'Medium',
+  large: 'Large',
 };
 
 export const petSizes = {

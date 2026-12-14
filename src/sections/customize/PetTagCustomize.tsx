@@ -24,9 +24,9 @@ import {
 import { endpoints } from '@/utils/axios';
 import { HOST_API } from '@/config-global';
 import { useSnackbar } from '@/components/snackbar';
+import { useTranslation } from '@/hooks/use-translation';
 import { useCreateGenericMutation } from '@/hooks/user-generic-mutation';
 
-// import TagGallery from './TagGallery';
 import StepShape from './steps/StepShape';
 import StepMaterial from './steps/StepMaterial';
 import StepPersonalize from './steps/StepPersonalize';
@@ -37,6 +37,7 @@ import {
 } from '../../types/pet-tag.types';
 
 export default function PetTagCustomize() {
+  const { t } = useTranslation();
   const [activeStep, setActiveStep] = useState(0);
   const [filters, setFilters] = useState<TagFilters>({
     petType: '',
@@ -64,14 +65,8 @@ export default function PetTagCustomize() {
     strokePosition: 'outside',
     fontFamily: 'Comic Sans MS',
     moldScale: 1.45,
-    namePosition: {
-      x: 50,
-      y: 45,
-    },
-    phonePosition: {
-      x: 50,
-      y: 65,
-    },
+    namePosition: { x: 50, y: 45 },
+    phonePosition: { x: 50, y: 65 },
   });
 
   const [selectedTag, setSelectedTag] = useState<TagOption | null>({
@@ -95,19 +90,19 @@ export default function PetTagCustomize() {
   const steps = [
     {
       label: 'Material',
-      description: 'Elige el material de la plaquita',
+      description: 'Choose the tag material',
     },
     {
-      label: 'Forma',
-      description: 'Selecciona la forma de la plaquita',
+      label: 'Shape',
+      description: 'Select the tag shape',
     },
     {
-      label: 'Tipo y Tamaño',
-      description: 'Selecciona el tipo y tamaño de tu mascota',
+      label: 'Type & Size',
+      description: "Select your pet's type and size",
     },
     {
-      label: 'Personalización',
-      description: 'Personaliza tu plaquita',
+      label: 'Personalization',
+      description: 'Personalize your tag',
     },
   ];
 
@@ -205,13 +200,11 @@ export default function PetTagCustomize() {
       });
       setContactModalOpen(false);
       setIsLoading(false);
-      enqueueSnackbar(
-        'Has completado el proceso de selección de tu plaquita personalizada.'
-      );
+      enqueueSnackbar(t('Your personalized pet tag selection is complete.'));
     } catch (error) {
       console.error('Error creating order:', error);
       setIsLoading(false);
-      enqueueSnackbar(`Hubo un inconveniente, intentelo mas tarde`, {
+      enqueueSnackbar(t('Something went wrong, please try again later'), {
         variant: 'error',
         autoHideDuration: 8000,
       });
@@ -282,16 +275,16 @@ export default function PetTagCustomize() {
 
   return (
     <Box ref={topRef} sx={{ maxWidth: 1200, mx: 'auto', p: { xs: 0, sm: 3 } }}>
-      <Typography variant="h4" component="h1" gutterBottom align="center">
-        🐾 Personaliza tu plaquita
+      <Typography variant="h1" component="h1" gutterBottom align="center">
+        {t('Customize Your Pet Tag')}
       </Typography>
       <Typography
-        variant="subtitle1"
+        variant="body2"
         color="text.secondary"
         align="center"
         sx={{ mb: 4 }}
       >
-        Diseña la plaquita perfecta para tu compañero peludo
+        {t('Design the perfect tag for your furry companion')}
       </Typography>
 
       {errorMsg && (
@@ -304,14 +297,14 @@ export default function PetTagCustomize() {
         <Stepper activeStep={activeStep} orientation="vertical">
           {steps.map((step, index) => (
             <Step key={step.label}>
-              <StepLabel>{step.label}</StepLabel>
+              <StepLabel>{t(step.label)}</StepLabel>
               <StepContent>
                 <Typography
                   variant="body2"
                   color="text.secondary"
                   sx={{ mb: 2 }}
                 >
-                  {step.description}
+                  {t(step.description)}
                 </Typography>
 
                 <AnimatePresence mode="wait">
@@ -340,14 +333,13 @@ export default function PetTagCustomize() {
             }}
           >
             <Typography variant="h5" gutterBottom>
-              🎉 ¡Plaquita seleccionada con éxito!
+              {t('Pet tag selected successfully!')}
             </Typography>
             <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
-              Has completado el proceso de selección de tu plaquita
-              personalizada.
+              {t('Your personalized pet tag selection is complete.')}
             </Typography>
             <Button variant="contained" color="primary">
-              Ver mi plaquita
+              {t('View my tag')}
             </Button>
           </Paper>
         )}
@@ -359,23 +351,24 @@ export default function PetTagCustomize() {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle>Datos de contacto</DialogTitle>
+        <DialogTitle>{t('Contact information')}</DialogTitle>
 
         <DialogContent>
           <Typography variant="body2" color="text.secondary">
-            Una vez enviado el formulario, nos pondremos en contacto contigo
-            para coordinar la entrega.
+            {t(
+              'Once the form is submitted, we will contact you to coordinate delivery.'
+            )}
           </Typography>
           <Stack spacing={2} sx={{ mt: 2 }}>
             <TextField
-              label="Nombre de la persona a contactar"
+              label={t('Contact person name')}
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
               fullWidth
               required
             />
             <TextField
-              label="Teléfono de WhatsApp"
+              label={t('WhatsApp number')}
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
               fullWidth
@@ -383,7 +376,7 @@ export default function PetTagCustomize() {
               placeholder="8888-8888"
             />
             <TextField
-              label="Nota"
+              label={t('Note')}
               value={contactNote}
               onChange={(e) => setContactNote(e.target.value)}
               multiline
@@ -392,13 +385,15 @@ export default function PetTagCustomize() {
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setContactModalOpen(false)}>Cancelar</Button>
+          <Button onClick={() => setContactModalOpen(false)}>
+            {t('Cancel')}
+          </Button>
           <Button
             variant="contained"
             onClick={handleContactSubmit}
             disabled={!contactName || !contactPhone || isLoading}
           >
-            {isLoading ? 'Enviando...' : 'Enviar'}
+            {isLoading ? t('Sending...') : t('Send')}
           </Button>
         </DialogActions>
       </Dialog>

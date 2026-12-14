@@ -14,12 +14,15 @@ import {
   Grid,
 } from '@mui/material';
 
+import { useTranslation } from '@/hooks/use-translation';
+
 import { TagFilters, TagShape } from '../../../types/pet-tag.types';
 import {
   shapeImages,
   sizeLabels,
   petTypeLabels,
 } from '../../../utils/pet-tag-utils';
+
 interface StepShapeProps {
   filters: TagFilters;
   onFilterChange: (filters: Partial<TagFilters>) => void;
@@ -40,24 +43,24 @@ const shapeData: Array<{
 }> = [
   {
     value: 'bone',
-    label: 'Hueso',
+    label: 'Bone',
     image: shapeImages.bone,
     size: [
-      { value: 'small', label: 'Pequeño (3.5cm x 2.5cm)' },
-      { value: 'large', label: 'Grande (5cm x 3cm)' },
+      { value: 'small', label: 'Small (3.5cm x 2.5cm)' },
+      { value: 'large', label: 'Large (5cm x 3cm)' },
     ],
   },
   {
     value: 'heart',
-    label: 'Corazón',
+    label: 'Heart',
     image: shapeImages.heart,
-    size: [{ value: 'medium', label: 'Mediano (3cm x 3.5cm)' }],
+    size: [{ value: 'medium', label: 'Medium (3cm x 3.5cm)' }],
   },
   {
     value: 'circle',
-    label: 'Circular',
+    label: 'Circle',
     image: shapeImages.circle,
-    size: [{ value: 'medium', label: 'Mediano (3cm x 3cm)' }],
+    size: [{ value: 'medium', label: 'Medium (3cm x 3cm)' }],
   },
 ];
 
@@ -69,21 +72,17 @@ export default function StepShape({
   isShapeStep = false,
   hideBackButtom = false,
 }: StepShapeProps) {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const handleShapeSelect = (shape: TagShape) => {
     onFilterChange({ shape });
-    // if (isShapeStep) {
-    //   onNext();
-    // }
   };
 
   if (isShapeStep) {
     return (
       <Box mb={3}>
-        <Typography variant="h6" gutterBottom>
-          Selecciona la forma de tu plaquita
-        </Typography>
         <Grid container spacing={isMobile ? 1 : 2} sx={{ m: isMobile ? 0 : 1 }}>
           {shapeData.map((shape) => (
             <Grid size={{ xs: 6, sm: 4 }} key={shape.value}>
@@ -105,20 +104,17 @@ export default function StepShape({
                   component="img"
                   height={isMobile ? '140' : '240'}
                   image={shape.image}
-                  alt={shape.label}
+                  alt={t(shape.label)}
                   sx={{ objectFit: 'cover', p: 2, bgcolor: '#fff' }}
                 />
                 <CardContent
                   sx={{
                     bgcolor: 'background.neutral',
-                    p: {
-                      xs: 1,
-                      md: 2,
-                    },
+                    p: { xs: 1, md: 2 },
                   }}
                 >
                   <Typography variant="h6" align="center">
-                    {shape.label}
+                    {t(shape.label)}
                   </Typography>
 
                   {shape.size.map((s) => (
@@ -127,7 +123,7 @@ export default function StepShape({
                       variant="body2"
                       color="text.secondary"
                     >
-                      ° {s.label}
+                      ° {t(s.label)}
                     </Typography>
                   ))}
                 </CardContent>
@@ -139,7 +135,7 @@ export default function StepShape({
           <Box sx={{ mt: 3 }}>
             {onBack && (
               <Button onClick={onBack} sx={{ mr: 1 }}>
-                Atrás
+                {t('Back')}
               </Button>
             )}
             <Button
@@ -147,7 +143,7 @@ export default function StepShape({
               onClick={onNext}
               disabled={!filters.shape}
             >
-              Continuar
+              {t('Continue')}
             </Button>
           </Box>
         )}
@@ -159,7 +155,7 @@ export default function StepShape({
   return (
     <Box>
       <Typography variant="h6" gutterBottom>
-        ¿Para quién es la plaquita?
+        {t('Who is the tag for?')}
       </Typography>
       <ToggleButtonGroup
         value={filters.petType}
@@ -169,7 +165,7 @@ export default function StepShape({
       >
         {Object.entries(petTypeLabels).map(([key, label]) => (
           <ToggleButton key={key} value={key}>
-            {label}
+            {t(label)}
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
@@ -177,7 +173,7 @@ export default function StepShape({
       {filters.petType && (
         <>
           <Typography variant="h6" gutterBottom>
-            Tamaño de tu mascota
+            {t("Your pet's size")}
           </Typography>
           <ToggleButtonGroup
             value={filters.size}
@@ -186,7 +182,7 @@ export default function StepShape({
           >
             {Object.entries(sizeLabels).map(([key, label]) => (
               <ToggleButton key={key} value={key}>
-                {label}
+                {t(label)}
               </ToggleButton>
             ))}
           </ToggleButtonGroup>
@@ -196,7 +192,7 @@ export default function StepShape({
       <Box sx={{ mt: 3 }}>
         {onBack && (
           <Button onClick={onBack} sx={{ mr: 1 }}>
-            Atrás
+            {t('Back')}
           </Button>
         )}
         <Button
@@ -204,7 +200,7 @@ export default function StepShape({
           onClick={onNext}
           disabled={!filters.petType || !filters.size}
         >
-          Continuar
+          {t('Continue')}
         </Button>
       </Box>
     </Box>

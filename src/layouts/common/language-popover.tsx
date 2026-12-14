@@ -6,16 +6,20 @@ import IconButton from '@mui/material/IconButton';
 import Iconify from '@/components/iconify';
 import { varHover } from '@/components/animate';
 import { useLocales, useTranslate } from '@/locales';
+import { useTranslation } from '@/hooks/use-translation';
 import CustomPopover, { usePopover } from '@/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
 export default function LanguagePopover() {
   const popover = usePopover();
+  const { mounted } = useTranslation();
 
   const { onChangeLang } = useTranslate();
 
   const { allLangs, currentLang } = useLocales();
+
+  const langSelected = currentLang.label || 'en';
 
   const handleChangeLang = useCallback(
     (newLang: string) => {
@@ -33,7 +37,7 @@ export default function LanguagePopover() {
         whileHover="hover"
         variants={varHover(1.05)}
         onClick={popover.onOpen}
-        aria-label={`Flag-Name-selected-${currentLang.label}`}
+        aria-label={`Flag-Name-selected-${mounted ? langSelected : ''}`}
         sx={{
           width: 40,
           height: 40,

@@ -11,6 +11,7 @@ import {
   GeolocateControl,
   setWorkerUrl,
   getVersion,
+  GPUInitializationError,
 } from 'maplibre-gl';
 
 setWorkerUrl(
@@ -44,13 +45,30 @@ export default function MapPicker({
 
     // maplibreConfig.WORKER_URL = '/maplibre-gl-worker.mjs';
 
-    const map = new MLMap({
-      container: containerRef.current,
-      style: 'https://tiles.openfreemap.org/styles/bright',
-      center,
-      zoom,
-      attributionControl: false,
-    });
+    let map: MLMap;
+
+    try {
+      map = new MLMap({
+        container: containerRef.current,
+        style: 'https://tiles.openfreemap.org/styles/bright',
+        center,
+        zoom,
+        attributionControl: false,
+      });
+    } catch (error) {
+      if (error instanceof GPUInitializationError) {
+        // Muestra un fallback en el contenedor
+        if (containerRef.current) {
+          containerRef.current.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;color:#2d2222;">
+            <p>⚠️ Tu navegador no soporta WebGL2.<br/>
+            Activa la aceleración por hardware o usa un navegador más reciente.</p>
+          </div>`;
+        }
+        return;
+      }
+      throw error;
+    }
 
     mapRef.current = map;
 
@@ -70,7 +88,9 @@ export default function MapPicker({
     map.on('load', () => {
       map.resize();
       markers?.forEach(([lng, lat]) => {
-        const m = new Marker({ color: '#1976d2' }).setLngLat([lng, lat]).addTo(map);
+        const m = new Marker({ color: '#1976d2' })
+          .setLngLat([lng, lat])
+          .addTo(map);
         markersRef.current.push(m);
       });
     });
@@ -98,7 +118,9 @@ export default function MapPicker({
     markersRef.current = [];
 
     markers?.forEach(([lng, lat]) => {
-      const m = new Marker({ color: '#1976d2' }).setLngLat([lng, lat]).addTo(map);
+      const m = new Marker({ color: '#1976d2' })
+        .setLngLat([lng, lat])
+        .addTo(map);
       markersRef.current.push(m);
     });
   }, [markers]);
