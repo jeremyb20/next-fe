@@ -15,6 +15,7 @@ import { useAuthContext } from '@/auth/hooks';
 import { IProductItem } from '@/types/product';
 import { RouterLink } from '@/routes/components';
 import EmptyContent from '@/components/empty-content';
+import { useTranslation } from '@/hooks/use-translation';
 import { useSettingsContext } from '@/components/settings';
 import CustomBreadcrumbs from '@/components/custom-breadcrumbs';
 
@@ -39,15 +40,7 @@ export default function ProductShopDetailsView({ id: _id, product }: Props) {
   const [currentTab, setCurrentTab] = useState('description');
   const { authenticated } = useAuthContext();
   const [isLoading] = useState(!product);
-
-  // Si el producto viene del server, no necesitamos cargarlo
-  // Pero si necesitas refrescar datos, puedes usar esto:
-  // useEffect(() => {
-  //   if (!product) {
-  //     // Lógica para cargar el producto si no vino del server
-  //     // fetchProduct(id).then(...)
-  //   }
-  // }, [id, product]);
+  const { t, mounted } = useTranslation();
 
   const handleChangeTab = useCallback(
     (event: React.SyntheticEvent, newValue: string) => {
@@ -61,8 +54,10 @@ export default function ProductShopDetailsView({ id: _id, product }: Props) {
   const renderError = (
     <EmptyContent
       filled
-      title="Producto no encontrado"
-      description="El producto que buscas no está disponible o ha sido removido."
+      title={t('Product not found')}
+      description={t(
+        'The product you are looking for is not available or has been removed.'
+      )}
       action={
         <Button
           component={RouterLink}
@@ -70,7 +65,7 @@ export default function ProductShopDetailsView({ id: _id, product }: Props) {
           startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
           sx={{ mt: 3 }}
         >
-          Volver a productos
+          {t('Back to products')}
         </Button>
       }
       sx={{ py: 10 }}
@@ -81,9 +76,9 @@ export default function ProductShopDetailsView({ id: _id, product }: Props) {
     <>
       <CustomBreadcrumbs
         links={[
-          { name: 'Inicio', href: '/' },
+          { name: t('Home'), href: '/' },
           {
-            name: 'Tienda',
+            name: t('Shop'),
             href: authenticated
               ? paths.dashboard.product.root
               : paths.product.root,
@@ -119,10 +114,10 @@ export default function ProductShopDetailsView({ id: _id, product }: Props) {
               `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
           }}
         >
-          <Tab value="description" label="Descripción" />
+          <Tab value="description" label={t('Description')} />
           <Tab
             value="reviews"
-            label={`Reseñas (${product.reviews?.length || 0})`}
+            label={`${t('Reviews')} (${product.reviews?.length || 0})`}
           />
         </Tabs>
 
@@ -150,11 +145,15 @@ export default function ProductShopDetailsView({ id: _id, product }: Props) {
         mb: 15,
       }}
     >
-      <CartIcon totalItems={checkout.totalItems} />
+      {mounted && (
+        <>
+          <CartIcon totalItems={checkout.totalItems} />
 
-      {isLoading && renderSkeleton}
-      {!product && !isLoading && renderError}
-      {product && renderProduct}
+          {isLoading && renderSkeleton}
+          {!product && !isLoading && renderError}
+          {product && renderProduct}
+        </>
+      )}
     </Container>
   );
 }

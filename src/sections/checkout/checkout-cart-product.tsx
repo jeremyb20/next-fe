@@ -12,6 +12,7 @@ import Iconify from '@/components/iconify';
 import { ICheckoutItem } from '@/types/checkout';
 import { useCurrency } from '@/hooks/use-currency';
 import { ColorPreview } from '@/components/color-utils';
+import { useTranslation } from '@/hooks/use-translation';
 
 import IncrementerButton from '../product/common/incrementer-button';
 
@@ -32,6 +33,7 @@ export default function CheckoutCartProduct({
 }: Props) {
   const { name, size, priceSale, colors, coverUrl, quantity, available } = row;
   const { formatCurrency } = useCurrency();
+  const { t } = useTranslation();
 
   return (
     <TableRow>
@@ -53,7 +55,7 @@ export default function CheckoutCartProduct({
             alignItems="center"
             sx={{ typography: 'body2', color: 'text.secondary' }}
           >
-            size: <Label sx={{ ml: 0.5 }}> {size} </Label>
+            {t('Size')}: <Label sx={{ ml: 0.5 }}> {t(size)} </Label>
             <Divider orientation="vertical" sx={{ mx: 1, height: 16 }} />
             <ColorPreview colors={colors} />
           </Stack>
@@ -77,7 +79,7 @@ export default function CheckoutCartProduct({
             component="div"
             sx={{ color: 'text.secondary', mt: 1 }}
           >
-            available: {available}
+            {t('available')}: {available}
           </Typography>
         </Box>
       </TableCell>

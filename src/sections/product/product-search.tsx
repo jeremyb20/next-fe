@@ -10,6 +10,7 @@ import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
 import { useRouter } from '@/routes/hooks';
 import Iconify from '@/components/iconify';
 import { IProductItem } from '@/types/product';
+import { useTranslation } from '@/hooks/use-translation';
 import SearchNotFound from '@/components/search-not-found';
 
 // ----------------------------------------------------------------------
@@ -30,7 +31,7 @@ export default function ProductSearch({
   loading,
 }: Props) {
   const router = useRouter();
-
+  const { t } = useTranslation();
   const handleClick = (id: string) => {
     router.push(hrefItem(id));
   };
@@ -77,7 +78,7 @@ export default function ProductSearch({
       renderInput={(params) => (
         <TextField
           {...params}
-          placeholder="Search..."
+          placeholder={t('Search...')}
           onKeyUp={handleKeyUp}
           InputProps={{
             ...params.InputProps,
