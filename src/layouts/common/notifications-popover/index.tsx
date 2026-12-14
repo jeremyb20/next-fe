@@ -24,6 +24,7 @@ import Scrollbar from '@/components/scrollbar';
 import { NotificationData } from '@/types/api';
 import { varHover } from '@/components/animate';
 import { useBoolean } from '@/hooks/use-boolean';
+import { useTranslation } from '@/hooks/use-translation';
 import { useManagerUser } from '@/hooks/use-manager-user';
 import { useFetchGetNotifications } from '@/hooks/use-fetch';
 import { useCreateGenericMutation } from '@/hooks/user-generic-mutation';
@@ -43,6 +44,7 @@ interface TabType {
 // ----------------------------------------------------------------------
 
 export default function NotificationsPopover() {
+  const { t } = useTranslation();
   const drawer = useBoolean();
   const [currentTab, setCurrentTab] = useState<string>('all');
   const [showSettings, setShowSettings] = useState(false);
@@ -196,7 +198,7 @@ export default function NotificationsPopover() {
       sx={{ py: 2, pl: 2.5, pr: 1, minHeight: 68 }}
     >
       <Typography variant="h6" sx={{ flexGrow: 1 }}>
-        Notifications
+        {t('Notifications')}
       </Typography>
       {!!totalUnRead && (
         <Tooltip title="Mark all as read">
@@ -229,7 +231,7 @@ export default function NotificationsPopover() {
           key={tab.value}
           iconPosition="end"
           value={tab.value}
-          label={tab.label}
+          label={t(tab.label)}
           icon={
             <Label
               variant={
@@ -323,12 +325,12 @@ export default function NotificationsPopover() {
         anchor="right"
         slotProps={{
           backdrop: { invisible: true },
-          paper: { sx: { width: 1, maxWidth: 420 } },
+          paper: { sx: { width: 1, maxWidth: 520 } },
         }}
         sx={{
           [`& .${drawerClasses.paper}`]: {
             ...paper({ theme, bgcolor: theme.palette.background.default }),
-            width: isMobile ? '100%' : 350,
+            width: isMobile ? '100%' : 550,
           },
         }}
       >
@@ -348,18 +350,18 @@ export default function NotificationsPopover() {
         {notifications.length === 0 && currentTab !== 'newSchedule' && (
           <Box sx={{ p: 2 }}>
             <Typography variant="h6" sx={{ textAlign: 'center' }}>
-              No notifications available
+              {t('No notifications available')}
             </Typography>
           </Box>
         )}
-        {renderContent()}
+        {currentTab !== 'newSchedule' && renderContent()}
 
         {!showSettings &&
           currentTab !== 'schedule' &&
           currentTab !== 'newSchedule' && (
             <Box sx={{ p: 1 }}>
               <Button fullWidth size="large">
-                View All
+                {t('View all')}
               </Button>
             </Box>
           )}
