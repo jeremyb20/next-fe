@@ -252,7 +252,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
             payload: {
               ...productData,
               // ELIMINAR existingImages: [] y enviar directamente
-              publish: 'draft',
+              publish: isPublish,
               images: newImageFiles,
             } as unknown as IProductItem,
             pEndpoint: `${HOST_API}${endpoints.admin.product.createProduct}`,
@@ -263,7 +263,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
           await mutateAsync<IProductItem>({
             payload: {
               ...productData,
-              publish: 'draft',
+              publish: isPublish,
               // ELIMINAR existingImages: [] y images: []
             } as unknown as IProductItem,
             pEndpoint: `${HOST_API}${endpoints.admin.product.createProduct}`,

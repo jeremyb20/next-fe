@@ -123,12 +123,21 @@ export function isAfter(startDate: Date | null, endDate: Date | null) {
   return results;
 }
 
-export const formatDate = (dateString: string) =>
-  new Date(dateString).toLocaleDateString('es-ES', {
+export const formatDate = (dateString: string) => {
+  if (currentLocale === 'es') {
+    return new Date(dateString).toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  }
+
+  return new Date(dateString).toLocaleDateString('en-ES', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   });
+};
 
 export function parseBirthDate(value: string | Date) {
   if (value instanceof Date) {

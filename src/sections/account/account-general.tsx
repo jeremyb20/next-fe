@@ -31,7 +31,6 @@ import {
   getPhonePlaceholder,
 } from '@/utils/phone-validation';
 import FormProvider, {
-  RHFSwitch,
   RHFTextField,
   // RHFUploadAvatar,
   RHFAutocomplete,
@@ -239,20 +238,20 @@ export default function AccountGeneral() {
                 onClick={() => {
                   avatarDialog.onTrue();
                 }}
-                sx={{ width: 200, height: 200, mt: 2 }}
+                sx={{ width: 200, height: 200 }}
                 skeleton={!authenticated}
               />
 
-              <RHFSwitch
+              {/* <RHFSwitch
                 name="isPublic"
                 labelPlacement="start"
                 label={t('Public Profile')}
                 sx={{ mt: 5 }}
-              />
+              /> */}
 
-              <Button variant="soft" color="error" disabled sx={{ mt: 3 }}>
+              {/* <Button variant="soft" color="error" disabled sx={{ mt: 3 }}>
                 {t('Delete User')}
-              </Button>
+              </Button> */}
             </Card>
           </Grid>
 

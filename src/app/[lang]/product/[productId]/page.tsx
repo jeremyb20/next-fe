@@ -54,7 +54,7 @@ async function getProductData(productId: string): Promise<ProductApiResponse> {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { lang, productId } = await params; // ← AWAIT aquí
+  const { lang, productId } = await params;
   const language = lang?.toLowerCase() === 'en' ? 'en' : 'es';
 
   const data = await getProductData(productId);
@@ -63,66 +63,48 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     notFound();
   }
 
-  try {
-    const product = data.payload;
-    const priceFormatted = `$${product.price.toFixed(2)}`;
-    const baseTitle = `${product.name} | Tu Tienda`;
-    const description =
-      product.description ||
-      product.subDescription ||
-      `Compra ${product.name} por solo ${priceFormatted}. ${product.available} disponibles.`;
+  const product = data.payload;
+  const priceFormatted = `$${product.price.toFixed(2)}`;
+  const baseTitle = `${product.name} | Plaquitas CR`;
 
-    const canonicalUrl = `${DOMAIN}/${language}/product/${productId}`;
-    const images = product.coverUrl
-      ? [
-          {
-            url: product.coverUrl,
-            width: 1200,
-            height: 630,
-            alt: product.name,
-          },
-        ]
-      : [];
+  // ← Usar subDescription (texto plano) como fallback
+  const description =
+    product.subDescription ||
+    product.description?.replace(/<[^>]*>/g, '').trim() ||
+    `Compra ${product.name} por solo ${priceFormatted}.`;
 
-    return {
+  const canonicalUrl = `${DOMAIN}/${language}/product/${productId}`;
+  const imageUrl = product.coverUrl; // ya es absoluta (Cloudinary)
+
+  return {
+    title: baseTitle,
+    description,
+    metadataBase: new URL(DOMAIN),
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
       title: baseTitle,
-      description: description,
-      metadataBase: new URL(DOMAIN),
-      alternates: {
-        canonical: canonicalUrl,
-      },
-      openGraph: {
-        title: baseTitle,
-        description: description,
-        images: images,
-        type: 'website',
-        url: canonicalUrl,
-        siteName: 'Tu Tienda',
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: baseTitle,
-        description: description,
-        images: product.coverUrl ? [product.coverUrl] : [],
-      },
-      other: {
-        'og:price:amount': product.price.toString(),
-        'og:price:currency': 'USD',
-        'product:availability':
-          product.available > 0 ? 'in stock' : 'out of stock',
-        'product:condition': 'new',
-        'product:brand': 'Tu Tienda',
-      },
-    };
-  } catch (error) {
-    return {
-      title: 'Error | Tu Tienda',
-      description: `Ocurrió un error al cargar la información del producto. ${
-        error instanceof Error ? error.message : 'Error desconocido.'
-      }`,
-      metadataBase: new URL(DOMAIN),
-    };
-  }
+      description,
+      images: imageUrl
+        ? [{ url: imageUrl, width: 1200, height: 630, alt: product.name }]
+        : undefined, // ← si no hay imagen, no poner array vacío
+      type: 'website',
+      url: canonicalUrl,
+      siteName: 'Plaquitas CR',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: baseTitle,
+      description,
+      images: imageUrl ? [imageUrl] : undefined,
+    },
+    other: {
+      'og:price:amount': product.price.toFixed(2), // ← decimal, no entero
+      'og:price:currency': 'CRC', // ← colones, no USD
+      'product:availability': product.available > 0 ? 'InStock' : 'OutOfStock', // ← PascalCase
+      'product:condition': 'new',
+      'product:brand': 'Plaquitas CR',
+    },
+  };
 }
 
 export default async function ProductDetailsPage({ params }: Props) {
