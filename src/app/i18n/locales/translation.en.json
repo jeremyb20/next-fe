@@ -1030,5 +1030,22 @@
   "Send birthday email reminder": "Send birthday email reminder",
   "Birthday email reminder enabled": "Birthday email reminder enabled",
   "Birthday email reminder disabled": "Birthday email reminder disabled",
-  "Error updating birthday reminder": "Error updating birthday reminder"
+  "Error updating birthday reminder": "Error updating birthday reminder",
+  "Birthday Reminders": "Birthday Reminders",
+  "Birthday emails are sent automatically every day at 08:00 (America/Costa Rica). Use this panel to run the check manually.": "Birthday emails are sent automatically every day at 08:00 (America/Costa Rica). Use this panel to run the check manually.",
+  "The manual check includes a catch-up window for missed birthdays and retries failed sends.": "The manual check includes a catch-up window for missed birthdays and retries failed sends.",
+  "Catch-up days (0 = today only)": "Catch-up days (0 = today only)",
+  "Max send attempts": "Max send attempts",
+  "Run birthday check": "Run birthday check",
+  "Running birthday check...": "Running birthday check...",
+  "Birthday check executed successfully": "Birthday check executed successfully",
+  "Error executing birthday check": "Error executing birthday check",
+  "Last check result": "Last check result",
+  "Evaluated": "Evaluated",
+  "Sent": "Sent",
+  "Failed": "Failed",
+  "Skipped": "Skipped",
+  "Days since birthday": "Days since birthday",
+  "Attempts": "Attempts",
+  "Checked at": "Checked at"
 }

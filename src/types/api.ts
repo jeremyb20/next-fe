@@ -57,6 +57,33 @@ export interface BaseApiResponse {
   payload?: any; // Opcional por si incluye datos adicionales
 }
 
+export interface BirthdayCheckDetail {
+  petId: string;
+  petName: string;
+  ownerEmail: string;
+  status: 'sent' | 'failed' | 'skipped';
+  daysSinceBirthday: number;
+  attempts: number;
+  reason?: string;
+}
+
+export interface BirthdayCheckReport {
+  evaluated: number;
+  sent: number;
+  failed: number;
+  skipped: number;
+  details: BirthdayCheckDetail[];
+  startedAt: string;
+  finishedAt: string;
+  error?: string;
+}
+
+export interface BirthdayCheckResponse {
+  success: boolean;
+  message: string;
+  report: BirthdayCheckReport;
+}
+
 // external interfaces
 export interface NotificationData {
   image: string;

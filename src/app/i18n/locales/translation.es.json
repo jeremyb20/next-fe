@@ -1030,5 +1030,22 @@
   "Send birthday email reminder": "Enviar recordatorio de cumpleaños por correo",
   "Birthday email reminder enabled": "Recordatorio de cumpleaños por correo activado",
   "Birthday email reminder disabled": "Recordatorio de cumpleaños por correo desactivado",
-  "Error updating birthday reminder": "Error al actualizar el recordatorio de cumpleaños"
+  "Error updating birthday reminder": "Error al actualizar el recordatorio de cumpleaños",
+  "Birthday Reminders": "Recordatorios de cumpleaños",
+  "Birthday emails are sent automatically every day at 08:00 (America/Costa Rica). Use this panel to run the check manually.": "Los correos de cumpleaños se envían automáticamente todos los días a las 08:00 (America/Costa Rica). Usa este panel para ejecutar la revisión manualmente.",
+  "The manual check includes a catch-up window for missed birthdays and retries failed sends.": "La revisión manual incluye una ventana de recuperación para cumpleaños omitidos y reintentos de envíos fallidos.",
+  "Catch-up days (0 = today only)": "Días de recuperación (0 = solo hoy)",
+  "Max send attempts": "Máximo de intentos de envío",
+  "Run birthday check": "Ejecutar revisión de cumpleaños",
+  "Running birthday check...": "Ejecutando revisión de cumpleaños...",
+  "Birthday check executed successfully": "Revisión de cumpleaños ejecutada correctamente",
+  "Error executing birthday check": "Error al ejecutar la revisión de cumpleaños",
+  "Last check result": "Resultado de la última revisión",
+  "Evaluated": "Evaluadas",
+  "Sent": "Enviados",
+  "Failed": "Fallidos",
+  "Skipped": "Omitidas",
+  "Days since birthday": "Días desde el cumpleaños",
+  "Attempts": "Intentos",
+  "Checked at": "Revisado el"
 }

@@ -69,6 +69,7 @@ const ICONS = {
   dashboard: icon('ic_dashboard'),
   // paw: icon('ph:paw-print-light'),
   paw: icon('tabler:paw'),
+  cake: icon('tabler:cake'),
   grooming: icon('streamline-sharp:pet-friendly-hotel'),
   hospital: icon('tabler:building-hospital'),
   QR_code: icon('lucide:qr-code'),
@@ -170,6 +171,12 @@ export function useNavData(userRole: string) {
             title: t('Veterinaries'),
             path: paths.dashboard.admin.veterinaries,
             icon: ICONS.paw,
+            roles: ['admin'],
+          },
+          {
+            title: t('Birthday Reminders'),
+            path: paths.dashboard.admin.birthdayReminders,
+            icon: ICONS.cake,
             roles: ['admin'],
           },
           // {
