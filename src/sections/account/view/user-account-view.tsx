@@ -25,7 +25,7 @@ import AccountBilling from '../account-billing';
 import AccountGeneral from '../account-general';
 import AccountSecurity from '../account-security';
 import AccountSocialLinks from '../account-social-links';
-import AccountNotifications from '../account-notifications';
+import AccountSubscriptionNotification from '../account-subscription-notification';
 
 // ----------------------------------------------------------------------
 
@@ -190,8 +190,8 @@ export default function AccountView() {
           />
         )}
 
-        {currentTab === 'notifications' && <AccountNotifications />}
-
+        {/* {currentTab === 'notifications' && <AccountNotifications />} */}
+        {currentTab === 'notifications' && <AccountSubscriptionNotification />}
         {currentTab === 'social' && (
           <AccountSocialLinks socialLinks={_userAbout.socialLinks} />
         )}

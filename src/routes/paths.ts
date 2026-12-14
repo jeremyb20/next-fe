@@ -171,6 +171,7 @@ export const paths = {
       promotions: `${ROOTS.DASHBOARD}/admin/promotions`,
       feedback: `${ROOTS.DASHBOARD}/admin/feedback`,
       petTags: `${ROOTS.DASHBOARD}/admin/pet-tags`,
+      birthdayReminders: `${ROOTS.DASHBOARD}/admin/birthday-reminders`,
     },
 
     veterinary: {

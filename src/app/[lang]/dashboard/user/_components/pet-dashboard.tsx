@@ -5,6 +5,7 @@ import { Box, Grid, Card, Button, Typography } from '@mui/material';
 
 import { IPetProfile } from '@/types/api';
 import Iconify from '@/components/iconify';
+import { useRouter, usePathname } from '@/routes/hooks';
 import { ALLOW_MAX_PETS_BY_USER } from '@/config-global';
 import { useTranslation } from '@/hooks/use-translation';
 import { useMedicalRecordForm } from '@/hooks/user-medical-record-form';
@@ -15,6 +16,7 @@ import { PetDetailsCard } from './pet-details-card';
 
 interface PetDashboardProps {
   isFetching: boolean;
+  initialPetId?: string;
   usersData?: IPetProfile[];
   onPetDelete?: (pet: IPetProfile) => void;
   onPetView?: (pet: IPetProfile) => void;
@@ -28,6 +30,7 @@ interface PetDashboardProps {
 
 export function PetDashboard({
   isFetching,
+  initialPetId,
   usersData,
   onPetDelete,
   onPetView,
@@ -39,8 +42,11 @@ export function PetDashboard({
   refetch: refetchPets,
 }: PetDashboardProps) {
   const [selectedPetId, setSelectedPetId] = useState<string | undefined>(
-    undefined
+    initialPetId
   );
+  // selectedPetId holds memberPetId
+  const router = useRouter();
+  const pathname = usePathname();
   // const [refreshKey, setRefreshKey] = useState(0);
   const refreshingRef = useRef(false);
   const { t } = useTranslation();
@@ -54,8 +60,18 @@ export function PetDashboard({
     editRecord,
   } = useMedicalRecordForm();
 
+  const handleSelectPet = useCallback(
+    (pet: IPetProfile) => {
+      setSelectedPetId(pet.memberPetId);
+      router.replace(`${pathname}?petId=${pet.memberPetId}`);
+    },
+    [router, pathname]
+  );
+
   // Obtener la mascota seleccionada de los datos actualizados
-  const selectedPet = usersData?.find((pet) => pet._id === selectedPetId);
+  const selectedPet = usersData?.find(
+    (pet) => pet.memberPetId === selectedPetId
+  );
 
   // Función para refrescar los datos después de una operación médica
   const handleMedicalRecordSuccess = useCallback(() => {
@@ -79,20 +95,25 @@ export function PetDashboard({
   // Seleccionar la primera mascota automáticamente cuando los datos se cargan
   useEffect(() => {
     if (usersData && usersData.length > 0 && !selectedPetId) {
-      setSelectedPetId(usersData[0]._id);
+      const first = usersData[0];
+      setSelectedPetId(first.memberPetId);
+      router.replace(`${pathname}?petId=${first.memberPetId}`);
     }
-  }, [usersData, selectedPetId]);
+  }, [usersData, selectedPetId, router, pathname]);
 
   // Si la mascota seleccionada ya no existe en los datos (fue eliminada), seleccionar otra
   useEffect(() => {
     if (
       selectedPetId &&
       usersData &&
-      !usersData.find((pet) => pet._id === selectedPetId)
+      !usersData.find((pet) => pet.memberPetId === selectedPetId)
     ) {
-      setSelectedPetId(usersData[0]?._id || undefined);
+      const fallback = usersData[0]?.memberPetId;
+      setSelectedPetId(fallback);
+      if (fallback) router.replace(`${pathname}?petId=${fallback}`);
+      else router.replace(pathname);
     }
-  }, [usersData, selectedPetId]);
+  }, [usersData, selectedPetId, router, pathname]);
 
   if (!usersData || usersData.length === 0) {
     return (
@@ -128,7 +149,7 @@ export function PetDashboard({
           <PetAvatarList
             pets={usersData}
             selectedPetId={selectedPetId}
-            onSelectPet={(pet) => setSelectedPetId(pet._id)}
+            onSelectPet={handleSelectPet}
             onAddMore={onAddMore}
             maxPets={maxPets}
             isFetching={isFetching}

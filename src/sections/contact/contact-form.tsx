@@ -14,7 +14,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Iconify from '@/components/iconify';
 import { useTranslation } from '@/hooks/use-translation';
 import { EMAIL_SUPPORT, PHONE_SUPPORT } from '@/config-global';
-import { varFade, MotionViewport } from '@/components/animate';
+import { varFade, MotionContainer } from '@/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -236,7 +236,7 @@ export default function ContactForm() {
     <>
       {isClient && (
         <Box>
-          <Stack component={MotionViewport} spacing={3} sx={{ width: '100%' }}>
+          <Stack component={MotionContainer} spacing={3} sx={{ width: '100%' }}>
             <m.div variants={varFade().inUp}>
               <Typography variant="h4">
                 {t('Affiliate your business with us')}
@@ -247,7 +247,6 @@ export default function ContactForm() {
                 )}
               </Typography>
             </m.div>
-
             <Stack
               noValidate
               component="form"
@@ -266,6 +265,16 @@ export default function ContactForm() {
                   helperText={errors.businessName ? t(errors.businessName) : ''}
                   disabled={isSubmitting}
                   placeholder={t('Ex: Vet Clinic San José')}
+                  slotProps={{
+                    inputLabel: {
+                      sx: {
+                        color: '#a9a6a5',
+                        '&.Mui-focused': {
+                          color: '#A53D00',
+                        },
+                      },
+                    },
+                  }}
                 />
               </m.div>
 
@@ -279,10 +288,18 @@ export default function ContactForm() {
                   value={formData.businessType}
                   onChange={handleChange}
                   error={!!errors.businessType}
-                  helperText={
-                    errors.businessType ? t(errors.businessType) : ''
-                  }
+                  helperText={errors.businessType ? t(errors.businessType) : ''}
                   disabled={isSubmitting}
+                  slotProps={{
+                    inputLabel: {
+                      sx: {
+                        color: '#a9a6a5',
+                        '&.Mui-focused': {
+                          color: '#A53D00',
+                        },
+                      },
+                    },
+                  }}
                 >
                   <MenuItem value="" disabled>
                     {t('Select an option')}
@@ -307,6 +324,16 @@ export default function ContactForm() {
                   helperText={errors.contactName ? t(errors.contactName) : ''}
                   disabled={isSubmitting}
                   placeholder={t('Ex: María Rodríguez')}
+                  slotProps={{
+                    inputLabel: {
+                      sx: {
+                        color: '#a9a6a5',
+                        '&.Mui-focused': {
+                          color: '#A53D00',
+                        },
+                      },
+                    },
+                  }}
                 />
               </m.div>
 
@@ -323,6 +350,16 @@ export default function ContactForm() {
                   helperText={errors.email ? t(errors.email) : ''}
                   disabled={isSubmitting}
                   placeholder={t('Ex: your@email.com')}
+                  slotProps={{
+                    inputLabel: {
+                      sx: {
+                        color: '#a9a6a5',
+                        '&.Mui-focused': {
+                          color: '#A53D00',
+                        },
+                      },
+                    },
+                  }}
                 />
               </m.div>
 
@@ -339,6 +376,16 @@ export default function ContactForm() {
                   helperText={errors.phone ? t(errors.phone) : ''}
                   disabled={isSubmitting}
                   placeholder={t('Ex: +506 8888 8888')}
+                  slotProps={{
+                    inputLabel: {
+                      sx: {
+                        color: '#a9a6a5',
+                        '&.Mui-focused': {
+                          color: '#A53D00',
+                        },
+                      },
+                    },
+                  }}
                 />
               </m.div>
 
@@ -351,6 +398,16 @@ export default function ContactForm() {
                   onChange={handleChange}
                   disabled={isSubmitting}
                   placeholder={t('Ex: https://instagram.com/yourbusiness')}
+                  slotProps={{
+                    inputLabel: {
+                      sx: {
+                        color: '#a9a6a5',
+                        '&.Mui-focused': {
+                          color: '#A53D00',
+                        },
+                      },
+                    },
+                  }}
                 />
               </m.div>
 
@@ -363,6 +420,16 @@ export default function ContactForm() {
                   onChange={handleChange}
                   disabled={isSubmitting}
                   placeholder={t('Ex: San José, Desamparados')}
+                  slotProps={{
+                    inputLabel: {
+                      sx: {
+                        color: '#a9a6a5',
+                        '&.Mui-focused': {
+                          color: '#A53D00',
+                        },
+                      },
+                    },
+                  }}
                 />
               </m.div>
 
@@ -379,6 +446,16 @@ export default function ContactForm() {
                   disabled={isSubmitting}
                   multiline
                   rows={4}
+                  slotProps={{
+                    inputLabel: {
+                      sx: {
+                        color: '#a9a6a5',
+                        '&.Mui-focused': {
+                          color: '#A53D00',
+                        },
+                      },
+                    },
+                  }}
                   placeholder={t(
                     'Tell us what you do, your experience and why you want to join PlaquitasCR.'
                   )}
@@ -399,9 +476,7 @@ export default function ContactForm() {
                       type="button"
                       onClick={handleWhatsApp}
                       disabled={isSubmitting}
-                      startIcon={
-                        <Iconify icon="mdi:whatsapp" width={24} />
-                      }
+                      startIcon={<Iconify icon="mdi:whatsapp" width={24} />}
                       sx={{
                         bgcolor: '#25D366',
                         '&:hover': {
@@ -457,12 +532,14 @@ export default function ContactForm() {
                       href={`https://wa.me/${WHATSAPP_NUMBER}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      sx={{ color: '#128C7E', fontWeight: 600 }}
+                      sx={{ color: 'primary', fontWeight: 600 }}
                     >
                       {t('WhatsApp')} {PHONE_SUPPORT}
                     </Link>{' '}
                     ·{' '}
-                    <Link href={`mailto:${EMAIL_SUPPORT}`}>{EMAIL_SUPPORT}</Link>
+                    <Link href={`mailto:${EMAIL_SUPPORT}`}>
+                      {EMAIL_SUPPORT}
+                    </Link>
                   </Typography>
                 </Stack>
               </m.div>

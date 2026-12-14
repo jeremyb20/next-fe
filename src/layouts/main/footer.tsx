@@ -47,7 +47,7 @@ const LINKS = [
 
 export default function Footer() {
   const pathname = usePathname();
-  const { t } = useTranslation();
+  const { t, mounted } = useTranslation();
   const settings = useSettingsContext();
 
   const homePage = pathname === '/';
@@ -56,7 +56,10 @@ export default function Footer() {
     <Typography variant="caption" component="div">
       © {new Date().getFullYear()} {t('All rights reserved')}.
       <br /> {t('made by')}
-      <Link href="https://jeremy-bacca-portfolio.netlify.app/">
+      <Link
+        sx={{ color: 'text.secondary' }}
+        href="https://jeremy-bacca-portfolio.netlify.app/"
+      >
         {' '}
         {APP_NAME}.{' '}
       </Link>
@@ -68,8 +71,12 @@ export default function Footer() {
         sx={{ ml: 1 }}
       >
         <Typography
-          color="info"
-          sx={{ textTransform: 'unset', height: 22, px: 0.5 }}
+          sx={{
+            textTransform: 'unset',
+            height: 22,
+            px: 0.5,
+            color: 'text.secondary',
+          }}
         >
           v{process.env.APP_VERSION}
         </Typography>
@@ -194,5 +201,5 @@ export default function Footer() {
     </Box>
   );
 
-  return homePage ? simpleFooter : mainFooter;
+  return mounted && <>{homePage ? simpleFooter : mainFooter}</>;
 }

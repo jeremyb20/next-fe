@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslation } from '@/hooks/use-translation';
+
 import AboutUs from '../about-us';
 import AboutHero from '../about-hero';
 // import AboutTeam from '../about-team';
@@ -9,13 +11,18 @@ import AboutHero from '../about-hero';
 // ----------------------------------------------------------------------
 
 export default function AboutView() {
+  const { mounted } = useTranslation();
+
   return (
     <>
-      <AboutHero />
+      {mounted && (
+        <>
+          <AboutHero />
+          <AboutUs />
+        </>
+      )}
 
       {/* <AboutWhat /> */}
-
-      <AboutUs />
 
       {/* <AboutVision />
 

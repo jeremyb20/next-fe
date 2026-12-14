@@ -5,13 +5,13 @@ import { useState, useCallback } from 'react';
 import { Card, Alert, Container } from '@mui/material';
 
 import { paths } from '@/routes/paths';
-import { useRouter } from '@/routes/hooks';
 import { IUser, IPetProfile } from '@/types/api';
 import { useBoolean } from '@/hooks/use-boolean';
 import { useTranslation } from '@/hooks/use-translation';
 import { ALLOW_MAX_PETS_BY_USER } from '@/config-global';
 import { useManagerUser } from '@/hooks/use-manager-user';
 import { useSettingsContext } from '@/components/settings';
+import { useRouter, useSearchParams } from '@/routes/hooks';
 import { UserProfileCard } from '@/components/cards/user-profile-card';
 import {
   UserQueryParams,
@@ -41,6 +41,9 @@ export default function UserPetCardsView() {
     limit: 10,
     id: user?.id,
   });
+  const searchParams = useSearchParams();
+  const initialPetId = searchParams.get('petId') ?? undefined;
+
   const [petSelected] = useState<IPetProfile>();
 
   const {
@@ -109,6 +112,7 @@ export default function UserPetCardsView() {
 
       <PetDashboard
         isFetching={isFetching}
+        initialPetId={initialPetId}
         usersData={usersData?.payload}
         onPetDelete={handlePetDelete}
         onPetView={handlePetView}

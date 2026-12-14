@@ -112,6 +112,9 @@ export const endpoints = {
       update: (id: string) => `/api/admin/veterinaries/${id}`,
       delete: (id: string) => `/api/admin/veterinaries/${id}`,
     },
+    birthdayReminders: {
+      forceCheck: '/api/admin/forceBirthdayCheck',
+    },
   },
   veterinary: {
     me: '/api/veterinary/me',

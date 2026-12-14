@@ -52,7 +52,7 @@ export const grey = {
 export const primary = {
   lighter: '#FBE7DA',
   light: '#DF976E',
-  main: '#B24E01',
+  main: '#ec7e29',
   dark: '#8A360F',
   darker: '#4A1D15',
   contrastText: '#FFFFFF',

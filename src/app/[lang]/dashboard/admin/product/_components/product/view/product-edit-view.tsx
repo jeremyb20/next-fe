@@ -23,7 +23,7 @@ export default function ProductEditView({ productId }: Props) {
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
       <CustomBreadcrumbs
-        heading="Edit"
+        heading={`Edit ${currentProduct ? currentProduct.name : ''}`}
         links={[
           { name: 'Dashboard', href: paths.dashboard.root },
           {

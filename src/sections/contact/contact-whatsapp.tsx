@@ -51,9 +51,7 @@ export default function ContactWhatsApp() {
           </Box>
 
           <Box>
-            <Typography variant="h6">
-              {t('Talk to us on WhatsApp')}
-            </Typography>
+            <Typography variant="h1">{t('Talk to us on WhatsApp')}</Typography>
             <Typography variant="body2" color="text.secondary">
               {t('Get a faster response from our affiliation team.')}
             </Typography>

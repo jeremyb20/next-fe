@@ -21,6 +21,7 @@ import { ICheckoutItem } from '@/types/checkout';
 import { useCurrency } from '@/hooks/use-currency';
 import { ColorPicker } from '@/components/color-utils';
 import { fShortenNumber } from '@/utils/format-number';
+import { useTranslation } from '@/hooks/use-translation';
 import { inventoryStatusOptions } from '@/utils/constants';
 import FormProvider, { RHFSelect } from '@/components/hook-form';
 
@@ -94,6 +95,7 @@ export default function ProductDetailsSummary({
   const { authenticated } = useAuthContext();
 
   const { formatCurrency } = useCurrency();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (product) {
@@ -154,50 +156,50 @@ export default function ProductDetailsSummary({
     </Box>
   );
 
-  const renderShare = (
-    <Stack direction="row" spacing={3} justifyContent="center">
-      <Link
-        variant="subtitle2"
-        sx={{
-          color: 'text.secondary',
-          display: 'inline-flex',
-          alignItems: 'center',
-        }}
-      >
-        <Iconify icon="mingcute:add-line" width={16} sx={{ mr: 1 }} />
-        Compare
-      </Link>
+  // const renderShare = (
+  //   <Stack direction="row" spacing={3} justifyContent="center">
+  //     <Link
+  //       variant="subtitle2"
+  //       sx={{
+  //         color: 'text.secondary',
+  //         display: 'inline-flex',
+  //         alignItems: 'center',
+  //       }}
+  //     >
+  //       <Iconify icon="mingcute:add-line" width={16} sx={{ mr: 1 }} />
+  //       {t('Compare')}
+  //     </Link>
 
-      <Link
-        variant="subtitle2"
-        sx={{
-          color: 'text.secondary',
-          display: 'inline-flex',
-          alignItems: 'center',
-        }}
-      >
-        <Iconify icon="solar:heart-bold" width={16} sx={{ mr: 1 }} />
-        Favorite
-      </Link>
+  //     <Link
+  //       variant="subtitle2"
+  //       sx={{
+  //         color: 'text.secondary',
+  //         display: 'inline-flex',
+  //         alignItems: 'center',
+  //       }}
+  //     >
+  //       <Iconify icon="solar:heart-bold" width={16} sx={{ mr: 1 }} />
+  //       {t('Favorite')}
+  //     </Link>
 
-      <Link
-        variant="subtitle2"
-        sx={{
-          color: 'text.secondary',
-          display: 'inline-flex',
-          alignItems: 'center',
-        }}
-      >
-        <Iconify icon="solar:share-bold" width={16} sx={{ mr: 1 }} />
-        Share
-      </Link>
-    </Stack>
-  );
+  //     <Link
+  //       variant="subtitle2"
+  //       sx={{
+  //         color: 'text.secondary',
+  //         display: 'inline-flex',
+  //         alignItems: 'center',
+  //       }}
+  //     >
+  //       <Iconify icon="solar:share-bold" width={16} sx={{ mr: 1 }} />
+  //       {t('Share')}
+  //     </Link>
+  //   </Stack>
+  // );
 
   const renderColorOptions = (
     <Stack direction="row">
       <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
-        Color
+        {t('Color')}
       </Typography>
 
       <Controller
@@ -218,7 +220,7 @@ export default function ProductDetailsSummary({
   const renderSizeOptions = (
     <Stack direction="row">
       <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
-        Size
+        {t('Size')}
       </Typography>
 
       <RHFSelect
@@ -226,7 +228,7 @@ export default function ProductDetailsSummary({
         size="small"
         helperText={
           <Link underline="always" color="textPrimary">
-            Size Chart
+            {t('Size Chart')}
           </Link>
         }
         sx={{
@@ -250,7 +252,7 @@ export default function ProductDetailsSummary({
   const renderQuantity = (
     <Stack direction="row">
       <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
-        Quantity
+        {t('Quantity')}
       </Typography>
 
       <Stack spacing={1}>
@@ -268,7 +270,7 @@ export default function ProductDetailsSummary({
           component="div"
           sx={{ textAlign: 'right' }}
         >
-          Available: {available}
+          {t('Available')}: {available}
         </Typography>
       </Stack>
     </Stack>
@@ -286,7 +288,7 @@ export default function ProductDetailsSummary({
         onClick={handleAddCart}
         sx={{ whiteSpace: 'nowrap' }}
       >
-        Add to Cart
+        {t('Add to Cart')}
       </Button>
 
       <Button
@@ -296,7 +298,7 @@ export default function ProductDetailsSummary({
         variant="contained"
         disabled={disabledActions || !authenticated}
       >
-        Buy Now
+        {t('Buy Now')}
       </Button>
     </Stack>
   );
@@ -323,7 +325,7 @@ export default function ProductDetailsSummary({
         readOnly
         sx={{ mr: 1 }}
       />
-      {`(${fShortenNumber(totalReviews)} reviews)`}
+      {`(${fShortenNumber(totalReviews)} ${t('reviews')})`}
     </Stack>
   );
 
@@ -345,8 +347,8 @@ export default function ProductDetailsSummary({
           'success.main',
       }}
     >
-      {inventoryStatusOptions.find((option) => option.value === inventoryType)
-        ?.label || 'Unknown'}
+      {t(inventoryStatusOptions.find((option) => option.value === inventoryType)
+        ?.label || 'Unknown')}
     </Box>
   );
   const renderWhatsAppButton = () => (
@@ -364,31 +366,31 @@ export default function ProductDetailsSummary({
           `+${countrieCode}${product.sellerWhatsApp}` || '+50670160434';
 
         // Mensaje base
-        let message = `*CONSULTA DE PRODUCTO*\n\n`;
+        let message = `*${t('PRODUCT INQUIRY')}*\n\n`;
 
         // Información básica
-        message += `*Producto:* ${product.name}\n`;
-        message += `*ID Referencia: ${product.productId}\n\n`;
-        message += `*Precio:* ${formatCurrency(product.priceSale)}\n`;
+        message += `*${t('Product')}:* ${product.name}\n`;
+        message += `*${t('Reference ID')}: ${product.productId}\n\n`;
+        message += `*${t('Price')}:* ${formatCurrency(product.priceSale)}\n`;
         if (product.inventoryType) {
-          message += `*Disponibilidad:* ${
-            inventoryStatusOptions.find(
+          message += `*${t('Availability')}:* ${
+            t(inventoryStatusOptions.find(
               (option) => option.value === inventoryType
-            )?.label || 'Unknown'
+            )?.label || 'Unknown')
           }\n`;
         }
 
         // Especificaciones seleccionadas
-        message += `\n*Mis selecciones:*\n`;
-        message += `• Tamaño: ${values.size}\n`;
-        message += `• Cantidad: ${values.quantity}\n`;
+        message += `\n*${t('My selections')}:*\n`;
+        message += `• ${t('Size')}: ${values.size}\n`;
+        message += `• ${t('Quantity')}: ${values.quantity}\n`;
 
         // Enlace a la página y imagen
-        message += `\n*Enlaces:*\n`;
-        message += `• Link del producto: ${window.location.href}\n`;
+        message += `\n*${t('Links')}:*\n`;
+        message += `• ${t('Product link')}: ${window.location.href}\n`;
 
         // Pregunta final
-        message += `\n¿Podrías confirmarme si está disponible con estas características?`;
+        message += `\n${t('Could you confirm if it is available with these characteristics?')}`;
 
         const whatsappUrl = `https://wa.me/${sellerPhone}?text=${encodeURIComponent(
           message
@@ -403,7 +405,7 @@ export default function ProductDetailsSummary({
         mt: 1,
       }}
     >
-      Consultar producto por WhatsApp
+      {t('Inquire about product via WhatsApp')}
     </Button>
   );
   return (
@@ -437,7 +439,7 @@ export default function ProductDetailsSummary({
 
         {renderWhatsAppButton()}
 
-        {renderShare}
+        {/* {renderShare} */}
       </Stack>
     </FormProvider>
   );

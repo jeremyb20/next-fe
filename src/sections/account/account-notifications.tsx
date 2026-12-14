@@ -10,8 +10,6 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import FormProvider from '@/components/hook-form';
 import { useSnackbar } from '@/components/snackbar';
 
-import AccountSubscriptionNotification from './account-subscription-notification';
-
 // ----------------------------------------------------------------------
 
 const NOTIFICATIONS = [
@@ -142,7 +140,6 @@ export default function AccountNotifications() {
           </Button>
         </Stack>
       </FormProvider>
-      <AccountSubscriptionNotification />
     </Stack>
   );
 }

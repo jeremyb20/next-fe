@@ -10,16 +10,22 @@ type Props = {
 };
 
 export default function LoginButton({ sx }: Props) {
-  const { t } = useTranslation();
+  const { t, mounted } = useTranslation();
   return (
-    <Button
-      component={RouterLink}
-      href={PATH_AFTER_LOGIN}
-      passHref
-      variant="outlined"
-      sx={{ mr: 1, ...sx }}
-    >
-      <span suppressHydrationWarning>{t('Sign In')}</span>
-    </Button>
+    <>
+      {mounted ? (
+        <Button
+          component={RouterLink}
+          href={PATH_AFTER_LOGIN}
+          passHref
+          variant="outlined"
+          sx={{ mr: 1, ...sx }}
+        >
+          <span>{t('Sign In')}</span>
+        </Button>
+      ) : (
+        <></>
+      )}
+    </>
   );
 }

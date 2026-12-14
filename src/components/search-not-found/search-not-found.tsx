@@ -1,6 +1,8 @@
 import Typography from '@mui/material/Typography';
 import Paper, { PaperProps } from '@mui/material/Paper';
 
+import { useTranslation } from '@/hooks/use-translation';
+
 // ----------------------------------------------------------------------
 
 interface Props extends PaperProps {
@@ -8,6 +10,8 @@ interface Props extends PaperProps {
 }
 
 export default function SearchNotFound({ query, sx, ...other }: Props) {
+  const { t } = useTranslation();
+
   return query ? (
     <Paper
       sx={{
@@ -18,18 +22,18 @@ export default function SearchNotFound({ query, sx, ...other }: Props) {
       {...other}
     >
       <Typography variant="h6" gutterBottom>
-        Not Found
+        {t('Not Found')}
       </Typography>
 
       <Typography variant="body2">
-        No results found for &nbsp;
+        {t('No results found for')} &nbsp;
         <strong>&quot;{query}&quot;</strong>.
-        <br /> Try checking for typos or using complete words.
+        <br /> {t('Try checking for typos or using complete words.')}
       </Typography>
     </Paper>
   ) : (
     <Typography variant="body2" sx={sx}>
-      Please enter keywords
+      {t('Please enter keywords')}
     </Typography>
   );
 }

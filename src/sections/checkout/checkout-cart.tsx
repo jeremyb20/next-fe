@@ -11,6 +11,7 @@ import { useAuthContext } from '@/auth/hooks';
 import { RouterLink } from '@/routes/components';
 import { fCurrency } from '@/utils/format-number';
 import EmptyContent from '@/components/empty-content';
+import { useTranslation } from '@/hooks/use-translation';
 
 import { useCheckoutContext } from './context';
 import CheckoutSummary from './checkout-summary';
@@ -24,15 +25,16 @@ export default function CheckoutCart() {
   const empty = !checkout.items.length;
 
   const { authenticated } = useAuthContext();
+  const { t } = useTranslation();
 
   // Obtener información del vendedor (asumiendo que todos los productos son del mismo vendedor)
   const getSellerInfo = () => {
     if (checkout.items.length === 0) return null;
 
     const firstItem = checkout.items[0];
-    const sellerName = firstItem.sellerName || 'Vendedor';
+    const sellerName = firstItem.sellerName || t('Seller');
     const { sellerWhatsApp } = firstItem;
-    const sellerCountry = firstItem.country || 'Costa Rica';
+    const sellerCountry = firstItem.country || t('Costa Rica');
 
     // Encontrar el código telefónico del país
     const countryCode =
@@ -57,34 +59,31 @@ export default function CheckoutCart() {
     }
 
     // Mensaje base
-    let message = `*PEDIDO DE PRODUCTOS - ${sellerInfo.sellerName.toUpperCase()}*\n\n`;
-    message += `*Fecha:* ${new Date().toLocaleDateString()}\n`;
-    message += `*Cliente:* ${
-      authenticated ? 'Usuario registrado' : 'Cliente nuevo'
+    let message = `*${t('PRODUCT ORDER')} - ${sellerInfo.sellerName.toUpperCase()}*\n\n`;
+    message += `*${t('Date')}:* ${new Date().toLocaleDateString()}\n`;
+    message += `*${t('Customer')}:* ${
+      authenticated ? t('Registered user') : t('New customer')
     }\n\n`;
 
-    // Lista completa de productos
-    message += `*PRODUCTOS SELECCIONADOS:*\n`;
+    message += `*${t('SELECTED PRODUCTS')}:*\n`;
     message += `══════════════════════════════════════\n\n`;
 
     checkout.items.forEach((item, index) => {
       message += `*${index + 1}. ${item.name}*\n`;
       message += `    ID: ${item.productId || item.id}\n`;
-      message += `    Precio unitario: ${fCurrency(item.priceSale)}\n`;
+      message += `    ${t('Unit price')}: ${fCurrency(item.priceSale)}\n`;
 
-      // Información de especificaciones seleccionadas
       if (item.size) {
-        message += `    Tamaño: ${item.size}\n`;
+        message += `    ${t('Size')}: ${item.size}\n`;
       }
 
       if (item.colors && item.colors.length > 0) {
-        message += `    Color: ${item.colors[0]}\n`;
+        message += `    ${t('Color')}: ${item.colors[0]}\n`;
       }
 
-      message += `    Cantidad: ${item.quantity}\n`;
-      message += `    Subtotal: ${fCurrency(item.priceSale * item.quantity)}\n`;
+      message += `    ${t('Quantity')}: ${item.quantity}\n`;
+      message += `    ${t('Subtotal')}: ${fCurrency(item.priceSale * item.quantity)}\n`;
 
-      // Separador entre productos
       if (index < checkout.items.length - 1) {
         message += `   ──────────────────────────────\n\n`;
       }
@@ -92,22 +91,20 @@ export default function CheckoutCart() {
 
     message += `══════════════════════════════════════\n\n`;
 
-    // Resumen general del pedido
-    message += `*RESUMEN DEL PEDIDO*\n`;
-    message += `• Total de productos: ${checkout.totalItems}\n`;
-    message += `• Subtotal: ${fCurrency(checkout.subTotal)}\n`;
+    message += `*${t('ORDER SUMMARY')}*\n`;
+    message += `• ${t('Total products')}: ${checkout.totalItems}\n`;
+    message += `• ${t('Subtotal')}: ${fCurrency(checkout.subTotal)}\n`;
 
     if (checkout.discount > 0) {
-      message += `• Descuento aplicado: -${fCurrency(checkout.discount)}\n`;
+      message += `• ${t('Discount applied')}: -${fCurrency(checkout.discount)}\n`;
     }
 
-    message += `• *TOTAL A PAGAR: ${fCurrency(checkout.total)}*\n\n`;
+    message += `• *${t('TOTAL TO PAY')}: ${fCurrency(checkout.total)}*\n\n`;
 
-    // Pregunta final personalizada
-    message += `*CONSULTA:*\n`;
-    message += `¿Podrías confirmarme la disponibilidad de todos estos productos con las especificaciones indicadas?\n\n`;
+    message += `*${t('INQUIRY')}:*\n`;
+    message += `${t('Could you confirm the availability of all these products with the indicated specifications?')}\n\n`;
 
-    message += `Espero tu respuesta para coordinar el pago y envío. ¡Gracias!`;
+    message += t('I await your response to coordinate payment and shipping. Thank you!');
 
     return {
       sellerPhone: sellerInfo.sellerPhone,
@@ -121,7 +118,7 @@ export default function CheckoutCart() {
 
     if (!messageData) {
       alert(
-        'No se pudo obtener la información del vendedor. Por favor, verifica que los productos tengan información de contacto.'
+        t('Could not get seller information. Please verify that the products have contact information.')
       );
       return;
     }
@@ -227,10 +224,10 @@ export default function CheckoutCart() {
           <CardHeader
             title={
               <Typography variant="h6">
-                Carrito de Compras
+                {t('Shopping Cart')}
                 <Typography component="span" sx={{ color: 'text.secondary' }}>
                   &nbsp;({checkout.totalItems}{' '}
-                  {checkout.totalItems === 1 ? 'producto' : 'productos'})
+                  {checkout.totalItems === 1 ? t('product') : t('products')})
                 </Typography>
               </Typography>
             }
@@ -239,8 +236,8 @@ export default function CheckoutCart() {
 
           {empty ? (
             <EmptyContent
-              title="¡Carrito Vacío!"
-              description="No tienes productos en tu carrito de compras."
+              title={t('Empty Cart!')}
+              description={t('You have no products in your shopping cart.')}
               imgUrl="/assets/icons/empty/ic_cart.svg"
               sx={{ pt: 5, pb: 10 }}
             />
@@ -263,7 +260,7 @@ export default function CheckoutCart() {
           startIcon={<Iconify icon="eva:arrow-ios-back-fill" />}
           sx={{ mb: 2 }}
         >
-          Seguir Comprando
+          {t('Continue Shopping')}
         </Button>
       </Grid>
 
@@ -300,7 +297,7 @@ export default function CheckoutCart() {
             mb: 1,
           }}
         >
-          Enviar pedido por WhatsApp
+          {t('Send order via WhatsApp')}
         </Button>
 
         {/* Botón de pago normal (opcional, puedes mantenerlo comentado) */}

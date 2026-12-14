@@ -9,10 +9,12 @@ import {
   CardMedia,
   CardContent,
   Typography,
-  Button,
 } from '@mui/material';
 
+import { useTranslation } from '@/hooks/use-translation';
+
 import { TagFilters, TagMaterial } from '../../../types/pet-tag.types';
+
 interface StepMaterialProps {
   filters: TagFilters;
   onFilterChange: (filters: Partial<TagFilters>) => void;
@@ -22,14 +24,14 @@ interface StepMaterialProps {
 const materials = [
   {
     value: 'resin' as TagMaterial,
-    label: 'Resina',
-    description: 'Ligera, duradera y resistente a la intemperie',
+    label: 'Resin',
+    description: 'Lightweight, durable and weather-resistant',
     image: '/assets/images/customize/resin.png',
   },
   {
     value: 'aluminum' as TagMaterial,
-    label: 'Aluminio',
-    description: 'Robusta, elegante y resistente a arañazos',
+    label: 'Aluminum',
+    description: 'Sturdy, elegant and scratch-resistant',
     image: '/assets/images/customize/aluminum.png',
   },
 ];
@@ -39,6 +41,8 @@ export default function StepMaterial({
   onFilterChange,
   onNext,
 }: StepMaterialProps) {
+  const { t } = useTranslation();
+
   const handleMaterialSelect = (material: TagMaterial) => {
     onFilterChange({ material });
     onNext();
@@ -48,9 +52,6 @@ export default function StepMaterial({
 
   return (
     <Box>
-      <Typography variant="h6" gutterBottom>
-        Elige el material de tu plaquita
-      </Typography>
       <Grid container spacing={3} sx={{ mt: 1 }}>
         {materials.map((material) => (
           <Grid size={{ xs: 12, sm: 6 }} key={material.value}>
@@ -72,29 +73,26 @@ export default function StepMaterial({
                 component="img"
                 height={isMobile ? '210' : '310'}
                 image={material.image}
-                alt={material.label}
+                alt={t(material.label)}
                 sx={{ objectFit: 'cover' }}
               />
               <CardContent sx={{ bgcolor: 'background.neutral' }}>
-                <Typography variant="h6" gutterBottom>
-                  {material.label}
+                <Typography variant="h2" gutterBottom>
+                  {t(material.label)}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  {material.description}
+                  {t(material.description)}
                 </Typography>
               </CardContent>
             </Card>
           </Grid>
         ))}
       </Grid>
-      <Box sx={{ mt: 3 }}>
-        {/* <Button onClick={onBack} sx={{ mr: 1 }}>
-          Atrás
-        </Button> */}
+      {/* <Box sx={{ mt: 3 }}>
         <Button variant="contained" onClick={onNext} disabled={!filters.shape}>
-          Continuar
+          {t('Continue')}
         </Button>
-      </Box>
+      </Box> */}
     </Box>
   );
 }

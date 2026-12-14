@@ -13,6 +13,7 @@ import Iconify from '@/components/iconify';
 import SvgColor from '@/components/svg-color';
 import { useLocales } from '@/locales/use-locales';
 import { useRouter, usePathname } from '@/routes/hooks';
+import { useTranslation } from '@/hooks/use-translation';
 
 import Searchbar from '../common/searchbar';
 
@@ -34,25 +35,25 @@ export const bottomNavRoutes: NavRoute[] = [
   {
     path: paths.dashboard.root,
     icon: 'solar:home-2-linear',
-    label: 'Inicio',
+    label: 'Home',
     type: 'iconify',
   },
   {
     path: paths.dashboard.product.root,
     icon: '/assets/icons/navbar/ic_ecommerce.svg',
-    label: 'Productos',
+    label: 'Pet Shop',
     type: 'svg',
   },
   {
     path: paths.dashboard.user.account,
     icon: 'solar:user-circle-linear',
-    label: 'Perfil',
+    label: 'profile',
     type: 'iconify',
   },
   {
     path: '#search',
     icon: <Searchbar style={{ color: '#fff', padding: 0 }} />,
-    label: 'Buscar',
+    label: 'Search',
     type: 'component',
   },
 ];
@@ -62,6 +63,7 @@ export default function NavBottomNavigation({
   userRole: _userRole,
   notificationCount = 0,
 }: NavBottomNavigationProps) {
+  const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
   const theme = useTheme();
@@ -199,8 +201,11 @@ export default function NavBottomNavigation({
         {visibleRoutes.map((route, index) => (
           <BottomNavigationAction
             key={`${route.path}-${index}`}
-            label={route.label}
+            label={route.label ? t(route.label) : undefined}
             icon={renderIcon(route)}
+            sx={{
+              textTransform: 'capitalize',
+            }}
           />
         ))}
       </BottomNavigation>
