@@ -228,6 +228,7 @@ export const endpoints = {
   petsmarket: {
     listPublished: '/api/user/getAllPublishedProductList',
     getProductPublishedById: '/api/user/getProductPublishedById',
+    getProductPublishedByCode: '/api/user/getProductPublishedByCode',
   },
   getIpInfo: '/api/public/ip-info',
 };

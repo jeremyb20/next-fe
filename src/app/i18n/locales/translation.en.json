@@ -1139,5 +1139,8 @@
   "Send order via WhatsApp": "Send order via WhatsApp",
   "small": "Small",
   "normal": "Normal",
-  "large": "Large"
+  "large": "Large",
+  "Sorry, Page Not Found!": "Sorry, Page Not Found!",
+  "Sorry, we couldn't find the page you're looking for. Perhaps you've mistyped the URL? Be sure to check your spelling.": "Sorry, we couldn't find the page you're looking for. Perhaps you've mistyped the URL? Be sure to check your spelling.",
+  "Go to Home": "Go to Home"
 }

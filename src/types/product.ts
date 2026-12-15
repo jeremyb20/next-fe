@@ -64,6 +64,7 @@ export type IProductItem = {
   priceSale: number;
   reviews: IProductReview[];
   createdAt: Date;
+  updatedAt: Date;
   ratings: {
     name: string;
     starCount: number;

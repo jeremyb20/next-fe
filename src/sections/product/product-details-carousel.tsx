@@ -71,8 +71,9 @@ type Props = {
 export default function ProductDetailsCarousel({ product }: Props) {
   const theme = useTheme();
 
-  const slides = product.images.map((img) => ({
+  const slides = product.images.map((img, index) => ({
     src: img.imageURL,
+    alt: `${product.name} - ${index + 1}`,
   }));
 
   const lightbox = useLightBox(slides);
@@ -118,14 +119,16 @@ export default function ProductDetailsCarousel({ product }: Props) {
         asNavFor={carouselThumb.nav}
         ref={carouselLarge.carouselRef}
       >
-        {slides.map((slide) => (
+        {slides.map((slide, index) => (
           <Image
             key={slide.src}
-            alt={slide.src}
+            alt={slide.alt}
             src={slide.src}
             ratio="1/1"
             onClick={() => lightbox.onOpen(slide.src)}
             sx={{ cursor: 'zoom-in' }}
+            priority={index === 0}
+            {...(index === 0 && { itemProp: 'image' })}
           />
         ))}
       </Carousel>
@@ -150,9 +153,10 @@ export default function ProductDetailsCarousel({ product }: Props) {
           <Box key={item.src} sx={{ px: 0.5 }}>
             <Avatar
               key={item.src}
-              alt={item.src}
+              alt={item.alt}
               src={item.src}
               variant="rounded"
+              imgProps={{ loading: 'lazy' }}
               sx={{
                 width: THUMB_SIZE,
                 height: THUMB_SIZE,

@@ -25,11 +25,8 @@ async function getProductData(productId: string): Promise<ProductApiResponse> {
     const response = await fetch(
       `${HOST_API}${endpoints.petsmarket.getProductPublishedById}?id=${productId}`,
       {
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache',
-          'Content-Type': 'application/json',
-        },
+        next: { revalidate: 3600 },
+        headers: { 'Content-Type': 'application/json' },
       }
     );
 
@@ -64,8 +61,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const product = data.payload;
-  const priceFormatted = `$${product.price.toFixed(2)}`;
-  const baseTitle = `${product.name} | Plaquitas CR`;
+  const priceFormatted = `₡${product.price.toFixed(0)}`;
+  const baseTitle =
+    language === 'en'
+      ? `${product.name} | Plaquitas CR`
+      : `${product.name} | Plaquitas CR`;
 
   // ← Usar subDescription (texto plano) como fallback
   const description =
@@ -97,6 +97,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: imageUrl ? [imageUrl] : undefined,
     },
+    robots: { index: true, follow: true },
     other: {
       'og:price:amount': product.price.toFixed(2), // ← decimal, no entero
       'og:price:currency': 'CRC', // ← colones, no USD

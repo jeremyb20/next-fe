@@ -146,7 +146,14 @@ export default function ProductDetailsSummary({
   }, [onAddCart, values]);
 
   const renderPrice = (
-    <Box sx={{ typography: 'h5' }}>
+    <Box
+      sx={{ typography: 'h5' }}
+      itemProp="offers"
+      itemScope
+      itemType="https://schema.org/Offer"
+    >
+      <meta itemProp="priceCurrency" content="CRC" />
+      <meta itemProp="availability" content={available > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'} />
       {price && (
         <Box
           component="span"
@@ -160,7 +167,9 @@ export default function ProductDetailsSummary({
         </Box>
       )}
 
-      {priceSale && formatCurrency(priceSale)}
+      <span itemProp="price" content={String(priceSale || price)}>
+        {priceSale && formatCurrency(priceSale)}
+      </span>
     </Box>
   );
 
@@ -171,7 +180,10 @@ export default function ProductDetailsSummary({
       <Link
         component="button"
         variant="subtitle2"
-        onClick={(e) => { e.preventDefault(); setShareAnchor(e.currentTarget); }}
+        onClick={(e) => {
+          e.preventDefault();
+          setShareAnchor(e.currentTarget);
+        }}
         sx={{
           color: 'text.secondary',
           display: 'inline-flex',
@@ -392,7 +404,7 @@ export default function ProductDetailsSummary({
   );
 
   const renderSubDescription = (
-    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+    <Typography variant="body2" sx={{ color: 'text.secondary' }} itemProp="description">
       {subDescription}
     </Typography>
   );
@@ -405,7 +417,12 @@ export default function ProductDetailsSummary({
         color: 'text.disabled',
         typography: 'body2',
       }}
+      itemProp="aggregateRating"
+      itemScope
+      itemType="https://schema.org/AggregateRating"
     >
+      <meta itemProp="ratingValue" content={String(totalRatings)} />
+      <meta itemProp="reviewCount" content={String(totalReviews)} />
       <Rating
         size="small"
         value={totalRatings}
@@ -501,13 +518,22 @@ export default function ProductDetailsSummary({
   );
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Stack spacing={3} sx={{ pt: 3 }} {...other}>
+      <Stack
+        spacing={3}
+        sx={{ pt: 3 }}
+        component="article"
+        itemScope
+        itemType="https://schema.org/Product"
+        {...other}
+      >
         <Stack spacing={2} alignItems="flex-start">
           {renderLabels}
 
           {renderInventoryType}
 
-          <Typography variant="h5">{name}</Typography>
+          <Typography variant="h5" component="h1" itemProp="name">
+            {name}
+          </Typography>
 
           {renderRating}
 

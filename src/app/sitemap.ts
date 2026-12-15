@@ -1,14 +1,32 @@
 // app/sitemap.ts
 import { MetadataRoute } from 'next';
 
-import { DOMAIN } from '@/config-global';
+import { endpoints } from '@/utils/axios';
+import { IProductItem } from '@/types/product';
+import { DOMAIN, HOST_API } from '@/config-global';
 
 const baseUrl = DOMAIN;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+async function fetchAllProducts(): Promise<IProductItem[]> {
+  try {
+    const response = await fetch(
+      `${HOST_API}${endpoints.petsmarket.listPublished}`,
+      {
+        next: { revalidate: 3600 },
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
+    if (!response.ok) return [];
+    const data = await response.json();
+    return data?.payload ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const languages = ['es', 'en'];
 
-  // Rutas estáticas (todas las que quieres indexar)
   const staticRoutes = [
     { path: '', priority: 1.0, changefreq: 'daily' as const },
     { path: 'about-us', priority: 0.8, changefreq: 'weekly' as const },
@@ -18,8 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: 'sign-up', priority: 0.6, changefreq: 'monthly' as const },
   ];
 
-  // Generar URLs para cada idioma y ruta
-  const urls = [];
+  const urls: MetadataRoute.Sitemap = [];
+
   for (const lang of languages) {
     for (const route of staticRoutes) {
       const urlPath = route.path ? `/${lang}/${route.path}` : `/${lang}`;
@@ -32,9 +50,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Log opcional (solo en desarrollo)
+  const products = await fetchAllProducts();
+  for (const p of products) {
+    if (!p.code) continue;
+    urls.push({
+      url: `${baseUrl}/es/product-page/${p.code}`,
+      lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    });
+  }
+
   if (process.env.NODE_ENV === 'development') {
-    console.log(`Sitemap generado: ${urls.length} URLs estáticas`);
+    console.log(`Sitemap generado: ${urls.length} URLs`);
   }
 
   return urls;
