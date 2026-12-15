@@ -4,11 +4,19 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Rating from '@mui/material/Rating';
 import Divider from '@mui/material/Divider';
+import Popover from '@mui/material/Popover';
 import MenuItem from '@mui/material/MenuItem';
-import { useEffect, useCallback } from 'react';
 import Typography from '@mui/material/Typography';
 import { useForm, Controller } from 'react-hook-form';
+import { useEffect, useCallback, useState } from 'react';
 import { formHelperTextClasses } from '@mui/material/FormHelperText';
+import {
+  EmailShareButton,
+  TwitterShareButton,
+  FacebookShareButton,
+  WhatsappShareButton,
+  TelegramShareButton,
+} from 'react-share';
 
 import Label from '@/components/label';
 import { paths } from '@/routes/paths';
@@ -95,7 +103,7 @@ export default function ProductDetailsSummary({
   const { authenticated } = useAuthContext();
 
   const { formatCurrency } = useCurrency();
-  const { t } = useTranslation();
+  const { t, lng } = useTranslation();
 
   useEffect(() => {
     if (product) {
@@ -156,45 +164,124 @@ export default function ProductDetailsSummary({
     </Box>
   );
 
-  // const renderShare = (
-  //   <Stack direction="row" spacing={3} justifyContent="center">
-  //     <Link
-  //       variant="subtitle2"
-  //       sx={{
-  //         color: 'text.secondary',
-  //         display: 'inline-flex',
-  //         alignItems: 'center',
-  //       }}
-  //     >
-  //       <Iconify icon="mingcute:add-line" width={16} sx={{ mr: 1 }} />
-  //       {t('Compare')}
-  //     </Link>
+  const [shareAnchor, setShareAnchor] = useState<HTMLElement | null>(null);
 
-  //     <Link
-  //       variant="subtitle2"
-  //       sx={{
-  //         color: 'text.secondary',
-  //         display: 'inline-flex',
-  //         alignItems: 'center',
-  //       }}
-  //     >
-  //       <Iconify icon="solar:heart-bold" width={16} sx={{ mr: 1 }} />
-  //       {t('Favorite')}
-  //     </Link>
+  const renderShare = (
+    <>
+      <Link
+        component="button"
+        variant="subtitle2"
+        onClick={(e) => { e.preventDefault(); setShareAnchor(e.currentTarget); }}
+        sx={{
+          color: 'text.secondary',
+          display: 'inline-flex',
+          alignItems: 'center',
+        }}
+      >
+        <Iconify icon="solar:share-bold" width={16} sx={{ mr: 1 }} />
+        {t('Share')}
+      </Link>
 
-  //     <Link
-  //       variant="subtitle2"
-  //       sx={{
-  //         color: 'text.secondary',
-  //         display: 'inline-flex',
-  //         alignItems: 'center',
-  //       }}
-  //     >
-  //       <Iconify icon="solar:share-bold" width={16} sx={{ mr: 1 }} />
-  //       {t('Share')}
-  //     </Link>
-  //   </Stack>
-  // );
+      <Popover
+        open={Boolean(shareAnchor)}
+        anchorEl={shareAnchor}
+        onClose={() => setShareAnchor(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'center' }}
+      >
+        <Box sx={{ p: 2 }}>
+          <Typography variant="subtitle2" align="center" sx={{ mb: 2 }}>
+            {t('Share')}
+          </Typography>
+          <Stack direction="row" spacing={2} justifyContent="center">
+            {(
+              [
+                {
+                  Component: FacebookShareButton,
+                  platform: 'facebook',
+                  props: { hashtag: `#${name}` },
+                },
+                {
+                  Component: TwitterShareButton,
+                  platform: 'twitter',
+                  props: { title: name, hashtags: [name] },
+                },
+                {
+                  Component: WhatsappShareButton,
+                  platform: 'whatsapp',
+                  props: { title: name, separator: ': ' },
+                },
+                {
+                  Component: TelegramShareButton,
+                  platform: 'telegram',
+                  props: { title: name },
+                },
+                {
+                  Component: EmailShareButton,
+                  platform: 'email',
+                  props: { subject: name, body: subDescription },
+                },
+              ] as const
+            ).map(({ Component, platform, props }) => (
+              <Stack key={platform} alignItems="center" spacing={0.5}>
+                <Component
+                  url={
+                    typeof window !== 'undefined'
+                      ? `${window.location.origin}/${lng}/product/${product.productId}`
+                      : ''
+                  }
+                  {...(props as any)}
+                >
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: '50%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'white',
+                      backgroundColor: {
+                        facebook: '#1877F2',
+                        twitter: '#000000',
+                        whatsapp: '#25D366',
+                        telegram: '#0088CC',
+                        email: '#EA4335',
+                      }[platform],
+                    }}
+                  >
+                    <Iconify
+                      icon={
+                        {
+                          facebook: 'eva:facebook-fill',
+                          twitter: 'ri:twitter-x-fill',
+                          whatsapp: 'ic:baseline-whatsapp',
+                          telegram: 'ic:baseline-telegram',
+                          email: 'ic:baseline-email',
+                        }[platform]
+                      }
+                      width={24}
+                    />
+                  </Box>
+                </Component>
+                <Typography variant="caption">
+                  {
+                    {
+                      facebook: 'Facebook',
+                      twitter: 'X',
+                      whatsapp: 'WhatsApp',
+                      telegram: 'Telegram',
+                      email: 'Email',
+                    }[platform]
+                  }
+                </Typography>
+              </Stack>
+            ))}
+          </Stack>
+        </Box>
+      </Popover>
+    </>
+  );
 
   const renderColorOptions = (
     <Stack direction="row">
@@ -443,7 +530,7 @@ export default function ProductDetailsSummary({
 
         {renderWhatsAppButton()}
 
-        {/* {renderShare} */}
+        {renderShare}
       </Stack>
     </FormProvider>
   );
