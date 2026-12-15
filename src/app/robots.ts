@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: [
           '/api/', // APIs internas
-          '/_next/', // Archivos internos de Next.js
+          // '/_next/', // Archivos internos de Next.js
           // '/sign-in', // Páginas de autenticación
           // '/sign-up', // Páginas de registro
           '/reset-password', // Recuperación de contraseña (si existe)
@@ -50,6 +50,6 @@ export default function robots(): MetadataRoute.Robots {
     //   `${baseUrl}/sitemap-pets.xml`,
     //   `${baseUrl}/sitemap-static.xml`,
     // ],
-    host: baseUrl, // Sugerencia opcional para algunos buscadores
+    // host: baseUrl, // Sugerencia opcional para algunos buscadores
   };
 }
