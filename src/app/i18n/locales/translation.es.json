@@ -1136,5 +1136,8 @@
   "Empty Cart!": "¡Carrito Vacío!",
   "You have no products in your shopping cart.": "No tienes productos en tu carrito de compras.",
   "Continue Shopping": "Seguir Comprando",
-  "Send order via WhatsApp": "Enviar pedido por WhatsApp"
+  "Send order via WhatsApp": "Enviar pedido por WhatsApp",
+  "small": "Pequeño",
+  "normal": "Normal",
+  "large": "Grande"
 }

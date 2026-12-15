@@ -50,6 +50,7 @@ const IncrementerButton = forwardRef<HTMLDivElement, Props>(
         onClick={onDecrease}
         disabled={disabledDecrease}
         sx={{ borderRadius: 0.75 }}
+        aria-label="decrease quantity"
       >
         <Iconify icon="eva:minus-fill" width={16} />
       </IconButton>
@@ -61,6 +62,7 @@ const IncrementerButton = forwardRef<HTMLDivElement, Props>(
         onClick={onIncrease}
         disabled={disabledIncrease}
         sx={{ borderRadius: 0.75 }}
+        aria-label="increase quantity"
       >
         <Iconify icon="mingcute:add-line" width={16} />
       </IconButton>

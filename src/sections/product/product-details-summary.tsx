@@ -226,13 +226,14 @@ export default function ProductDetailsSummary({
       <RHFSelect
         name="size"
         size="small"
+        label={t('Size')}
         helperText={
           <Link underline="always" color="textPrimary">
             {t('Size Chart')}
           </Link>
         }
         sx={{
-          maxWidth: 88,
+          maxWidth: 120,
           [`& .${formHelperTextClasses.root}`]: {
             mx: 0,
             mt: 1,
@@ -241,8 +242,8 @@ export default function ProductDetailsSummary({
         }}
       >
         {sizes.map((size) => (
-          <MenuItem key={size} value={size}>
-            {size}
+          <MenuItem key={size} value={size} aria-label={t(size)}>
+            {t(size)}
           </MenuItem>
         ))}
       </RHFSelect>
@@ -347,8 +348,10 @@ export default function ProductDetailsSummary({
           'success.main',
       }}
     >
-      {t(inventoryStatusOptions.find((option) => option.value === inventoryType)
-        ?.label || 'Unknown')}
+      {t(
+        inventoryStatusOptions.find((option) => option.value === inventoryType)
+          ?.label || 'Unknown'
+      )}
     </Box>
   );
   const renderWhatsAppButton = () => (
@@ -373,11 +376,11 @@ export default function ProductDetailsSummary({
         message += `*${t('Reference ID')}: ${product.productId}\n\n`;
         message += `*${t('Price')}:* ${formatCurrency(product.priceSale)}\n`;
         if (product.inventoryType) {
-          message += `*${t('Availability')}:* ${
-            t(inventoryStatusOptions.find(
+          message += `*${t('Availability')}:* ${t(
+            inventoryStatusOptions.find(
               (option) => option.value === inventoryType
-            )?.label || 'Unknown')
-          }\n`;
+            )?.label || 'Unknown'
+          )}\n`;
         }
 
         // Especificaciones seleccionadas
@@ -399,6 +402,7 @@ export default function ProductDetailsSummary({
       }}
       sx={{
         backgroundColor: '#25D366',
+        color: '#000000',
         '&:hover': {
           backgroundColor: '#1DA851',
         },

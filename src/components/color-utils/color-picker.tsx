@@ -52,6 +52,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           return (
             <ButtonBase
               key={color}
+              aria-label={`Color-${color}`}
               sx={{
                 width: 36,
                 height: 36,

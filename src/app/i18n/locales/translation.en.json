@@ -1136,5 +1136,8 @@
   "Empty Cart!": "Empty Cart!",
   "You have no products in your shopping cart.": "You have no products in your shopping cart.",
   "Continue Shopping": "Continue Shopping",
-  "Send order via WhatsApp": "Send order via WhatsApp"
+  "Send order via WhatsApp": "Send order via WhatsApp",
+  "small": "Small",
+  "normal": "Normal",
+  "large": "Large"
 }

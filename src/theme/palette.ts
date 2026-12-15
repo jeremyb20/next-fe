@@ -91,7 +91,7 @@ export const info = {
 export const success = {
   lighter: '#E5F0E5',
   light: '#8EAD91',
-  main: '#47764D',
+  main: '#79a77f',
   dark: '#315A37',
   darker: '#1F3D25',
   contrastText: '#FFFFFF',

@@ -60,7 +60,11 @@ export default function CarouselArrowIndex({
 
   return (
     <StyledRoot sx={sx} {...other}>
-      <StyledIconButton color="inherit" onClick={onPrev}>
+      <StyledIconButton
+        color="inherit"
+        onClick={onPrev}
+        aria-label="Previous slide"
+      >
         <LeftIcon icon={icon} isRTL={isRTL} />
       </StyledIconButton>
 
@@ -68,7 +72,11 @@ export default function CarouselArrowIndex({
         {index + 1}/{total}
       </Typography>
 
-      <StyledIconButton color="inherit" onClick={onNext}>
+      <StyledIconButton
+        color="inherit"
+        onClick={onNext}
+        aria-label="Next slide"
+      >
         <RightIcon icon={icon} isRTL={isRTL} />
       </StyledIconButton>
     </StyledRoot>
