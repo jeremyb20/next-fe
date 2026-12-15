@@ -537,7 +537,10 @@ export default function ContactForm() {
                       {t('WhatsApp')} {PHONE_SUPPORT}
                     </Link>{' '}
                     ·{' '}
-                    <Link href={`mailto:${EMAIL_SUPPORT}`}>
+                    <Link
+                      sx={{ color: 'primary', fontWeight: 600 }}
+                      href={`mailto:${EMAIL_SUPPORT}`}
+                    >
                       {EMAIL_SUPPORT}
                     </Link>
                   </Typography>

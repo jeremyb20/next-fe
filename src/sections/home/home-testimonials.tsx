@@ -120,7 +120,11 @@ function TestimonialCard({ testimonial }: TestimonialCardProps) {
         </Typography>
 
         <Stack direction="row" alignItems="center" spacing={1} sx={{ pt: 1 }}>
-          <Avatar src={testimonial.avatar} sx={{ width: 24, height: 24 }} />
+          <Avatar
+            src={testimonial.avatar}
+            sx={{ width: 24, height: 24 }}
+            alt={testimonial.name}
+          />
           <Typography
             variant="caption"
             sx={{ color: lightMode ? 'text.primary' : '#000', fontWeight: 600 }}
