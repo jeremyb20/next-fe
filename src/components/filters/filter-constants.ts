@@ -96,7 +96,7 @@ export const SEO_FILTER_TOOLBAR = [
   },
 ];
 
-export const ROWS_PER_PAGE_OPTIONS = [5, 10, 25];
+export const ROWS_PER_PAGE_OPTIONS = [5, 10, 12, 25];
 
 export const ADMIN_USER_FILTER_TOOLBAR: FilterConfig[] = [
   {

@@ -106,8 +106,8 @@ export default function ProductList({
         <TablePagination
           component="div"
           count={pagination.total}
-          page={(activeFilters.page || 1) - 1}
-          rowsPerPage={activeFilters.limit || 12}
+          page={(activeFilters.page || 1) - 1} // Convertir a base 0 para MUI
+          rowsPerPage={activeFilters.limit || 5}
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleRowsPerPageChange}
           rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}

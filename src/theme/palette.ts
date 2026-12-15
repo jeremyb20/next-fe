@@ -191,7 +191,7 @@ export function palette(mode: 'light' | 'dark') {
     text: {
       primary: '#FFF9F5',
       secondary: '#D1B6A3',
-      disabled: '#78665D',
+      disabled: '#adadad',
     },
 
     background: {
