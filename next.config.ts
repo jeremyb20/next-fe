@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: false,
   compress: true,
-
+  htmlLimitedBots: /.*/,
   // Configuración de imágenes
   images: {
     remotePatterns: [
@@ -54,20 +54,20 @@ const nextConfig: NextConfig = {
   },
 
   // Modularize imports
-  modularizeImports: {
-    '@mui/icons-material': {
-      transform: '@mui/icons-material/{{member}}',
-    },
-    '@mui/material': {
-      transform: '@mui/material/{{member}}',
-    },
-    '@mui/lab': {
-      transform: '@mui/lab/{{member}}',
-    },
-    lodash: {
-      transform: 'lodash/{{member}}',
-    },
-  },
+  // modularizeImports: {
+  //   '@mui/icons-material': {
+  //     transform: '@mui/icons-material/{{member}}',
+  //   },
+  //   '@mui/material': {
+  //     transform: '@mui/material/{{member}}',
+  //   },
+  //   '@mui/lab': {
+  //     transform: '@mui/lab/{{member}}',
+  //   },
+  //   lodash: {
+  //     transform: 'lodash/{{member}}',
+  //   },
+  // },
 
   // Rewrites para API
   async rewrites() {
