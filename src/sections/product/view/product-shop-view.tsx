@@ -57,7 +57,7 @@ export default function ProductShopView() {
   const settings = useSettingsContext();
   const checkout = useCheckoutContext();
   const openFilters = useBoolean();
-  const { t } = useTranslation();
+  const { t, mounted } = useTranslation();
 
   const [sortBy, setSortBy] = useState('newest');
   const [searchQuery, setSearchQuery] = useState('');
@@ -186,26 +186,30 @@ export default function ProductShopView() {
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 15 }}>
-      <CartIcon totalItems={checkout.totalItems} />
+      {mounted && (
+        <>
+          <CartIcon totalItems={checkout.totalItems} />
 
-      <Typography variant="h4" sx={{ my: { xs: 3, md: 5 } }}>
-        {t('Pets Store')}
-      </Typography>
+          <Typography variant="h4" sx={{ my: { xs: 3, md: 5 } }}>
+            {t('Pets Store')}
+          </Typography>
 
-      <Stack spacing={2.5} sx={{ mb: { xs: 3, md: 5 } }}>
-        {renderFilters}
-        {canReset && renderResults}
-      </Stack>
+          <Stack spacing={2.5} sx={{ mb: { xs: 3, md: 5 } }}>
+            {renderFilters}
+            {canReset && renderResults}
+          </Stack>
 
-      {(notFound || products?.payload.length === 0) && renderNotFound}
+          {(notFound || products?.payload.length === 0) && renderNotFound}
 
-      <ProductList
-        products={dataFiltered}
-        loading={productsLoading}
-        setActiveFilters={setActiveFilters}
-        activeFilters={activeFilters}
-        pagination={products?.pagination || null}
-      />
+          <ProductList
+            products={dataFiltered}
+            loading={productsLoading}
+            setActiveFilters={setActiveFilters}
+            activeFilters={activeFilters}
+            pagination={products?.pagination || null}
+          />
+        </>
+      )}
     </Container>
   );
 }
