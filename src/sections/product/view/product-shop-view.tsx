@@ -104,7 +104,11 @@ export default function ProductShopView() {
       setAccumulatedProducts(products.payload);
       isFirstLoad.current = false;
     } else {
-      setAccumulatedProducts((prev) => [...prev, ...products.payload]);
+      setAccumulatedProducts((prev) => {
+        const existingSkus = new Set(prev.map((p) => p.sku));
+        const newItems = products.payload.filter((p) => !existingSkus.has(p.sku));
+        return [...prev, ...newItems];
+      });
     }
   }, [products?.payload, activeFilters.page]);
 

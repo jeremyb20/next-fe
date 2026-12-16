@@ -72,8 +72,8 @@ export default function ProductList({
         }}
         {...other}
       >
-        {products.map((product, index) => (
-          <ProductItem key={index + product.sku} product={product} />
+        {products.map((product) => (
+          <ProductItem key={product.sku} product={product} />
         ))}
         {loading && renderSkeleton}
       </Box>
