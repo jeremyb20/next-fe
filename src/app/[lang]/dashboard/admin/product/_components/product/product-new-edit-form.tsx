@@ -80,21 +80,24 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
   const { t } = useTranslation();
 
   const NewProductSchema = Yup.object().shape({
-    name: Yup.string().required('Name is required'),
-    images: Yup.array().min(1, 'Images is required'),
-    tags: Yup.array().min(2, 'Must have at least 2 tags'),
-    category: Yup.string().required('Category is required'),
-    price: Yup.number().moreThan(0, `Price should not be ${fCurrency(0.0)}`),
+    name: Yup.string().required(t('Name is required')),
+    images: Yup.array().min(1, t('Images is required')),
+    tags: Yup.array().min(2, t('Must have at least 2 tags')),
+    category: Yup.string().required(t('Category is required')),
+    price: Yup.number().moreThan(
+      0,
+      `${t('Price should not be')} ${fCurrency(0.0)}`
+    ),
     priceSale: Yup.number().when('price', {
       is: (price: number) => price > 0,
       then: (schema) =>
         schema.max(
           Yup.ref('price'),
-          'Sale price should be less than regular price'
+          t('Sale price should be less than regular price')
         ),
     }),
-    description: Yup.string().required('Description is required'),
-    publish: Yup.boolean().required('Publish status is required'),
+    description: Yup.string().required(t('Description is required')),
+    publish: Yup.boolean().required(t('Publish status is required')),
     // not required
     taxes: Yup.number(),
     newLabel: Yup.object().shape({
@@ -105,15 +108,15 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
       enabled: Yup.boolean(),
       content: Yup.string(),
     }),
-    country: Yup.string().required('Country is required'),
+    country: Yup.string().required(t('Country is required')),
     sellerWhatsApp: Yup.string()
-      .required('Seller WhatsApp is required')
+      .required(t('Seller WhatsApp is required'))
       .test(
         'valid-phone',
-        'Please enter a valid phone number for the selected country',
+        t('Please enter a valid phone number for the selected country'),
         simplePhoneValidation
       ),
-    sellerName: Yup.string().required('Seller Name is required'),
+    sellerName: Yup.string().required(t('Seller Name is required')),
   });
 
   const defaultValues = useMemo(
@@ -136,7 +139,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
       sizes: currentProduct?.sizes || [],
       newLabel: currentProduct?.newLabel || { enabled: false, content: '' },
       saleLabel: currentProduct?.saleLabel || { enabled: false, content: '' },
-      country: currentProduct?.country || ipData?.country || '',
+      country: currentProduct?.country || ipData?.country || 'Costa Rica',
       sellerWhatsApp: currentProduct?.sellerWhatsApp || '',
       sellerName: currentProduct?.sellerName || '',
     }),
@@ -273,19 +276,21 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
         }
       }
 
-      enqueueSnackbar(currentProduct ? 'Update success!' : 'Create success!');
+      enqueueSnackbar(
+        currentProduct ? t('Update success!') : t('Create success!')
+      );
       router.push(paths.dashboard.admin.product.root);
     } catch (error) {
       console.error(error);
       const errorMessage =
-        error instanceof Error ? error.message : 'Unknown error occurred';
+        error instanceof Error ? error.message : t('Unknown error occurred');
       const errorDetails =
         error && typeof error === 'object' && 'errors' in error
           ? (error as any).errors?.join(', ')
           : errorMessage;
 
       enqueueSnackbar(
-        `Error ${isEdit ? 'updating' : 'creating'} product: ${errorDetails}`,
+        `${t('Error')} ${isEdit ? t('updating') : t('creating')} ${t('product')}: ${errorDetails}`,
         {
           variant: 'error',
           autoHideDuration: 8000,
@@ -351,35 +356,35 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
       {mdUp && (
         <Grid size={{ md: 4 }}>
           <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Details
+            {t('Details')}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Title, short description, image...
+            {t('Title, short description, image...')}
           </Typography>
         </Grid>
       )}
 
       <Grid size={{ xs: 12, md: 8 }}>
         <Card>
-          {!mdUp && <CardHeader title="Details" />}
+          {!mdUp && <CardHeader title={t('Details')} />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
-            <RHFTextField name="name" label="Product Name" />
+            <RHFTextField name="name" label={t('Product Name')} />
 
             <RHFTextField
               name="subDescription"
-              label="Sub Description"
+              label={t('Sub Description')}
               multiline
               rows={4}
             />
 
             <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Content</Typography>
+              <Typography variant="subtitle2">{t('Content')}</Typography>
               <RHFEditor simple name="description" />
             </Stack>
 
             <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Images</Typography>
+              <Typography variant="subtitle2">{t('Images')}</Typography>
               <RHFUpload
                 multiple
                 thumbnail
@@ -402,17 +407,17 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
       {mdUp && (
         <Grid size={{ md: 4 }}>
           <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Properties
+            {t('Properties')}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Additional functions and attributes...
+            {t('Additional functions and attributes...')}
           </Typography>
         </Grid>
       )}
 
       <Grid size={{ xs: 12, md: 8 }}>
         <Card>
-          {!mdUp && <CardHeader title="Properties" />}
+          {!mdUp && <CardHeader title={t('Properties')} />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <Box
@@ -424,13 +429,13 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
                 md: 'repeat(2, 1fr)',
               }}
             >
-              <RHFTextField name="code" label="Product Code" />
+              <RHFTextField name="code" label={t('Product Code')} />
 
-              <RHFTextField name="sku" label="Product SKU" />
+              <RHFTextField name="sku" label={t('Product SKU')} />
 
               <RHFTextField
                 name="quantity"
-                label="Quantity"
+                label={t('Quantity')}
                 placeholder="0"
                 type="number"
                 slotProps={{ inputLabel: { shrink: true } }}
@@ -439,14 +444,14 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
               <RHFSelect
                 native
                 name="category"
-                label="Category"
+                label={t('Category')}
                 slotProps={{ inputLabel: { shrink: true } }}
               >
                 {PRODUCT_CATEGORY_GROUP_OPTIONS.map((category) => (
-                  <optgroup key={category.group} label={category.group}>
+                  <optgroup key={category.group} label={t(category.group)}>
                     {category.classify.map((classify) => (
                       <option key={classify} value={classify}>
-                        {classify}
+                        {t(classify)}
                       </option>
                     ))}
                   </optgroup>
@@ -456,25 +461,31 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
               <RHFMultiSelect
                 checkbox
                 name="colors"
-                label="Colors"
-                options={PRODUCT_COLOR_NAME_OPTIONS}
+                label={t('Colors')}
+                options={PRODUCT_COLOR_NAME_OPTIONS.map((o) => ({
+                  ...o,
+                  label: t(o.label),
+                }))}
               />
 
               <RHFMultiSelect
                 checkbox
                 name="sizes"
-                label="Sizes"
-                options={PRODUCT_SIZE_OPTIONS}
+                label={t('Sizes')}
+                options={PRODUCT_SIZE_OPTIONS.map((o) => ({
+                  ...o,
+                  label: t(o.label),
+                }))}
               />
             </Box>
 
             <RHFAutocomplete
               name="tags"
-              label="Tags"
+              label={t('Tags')}
               placeholder="+ Tags"
               multiple
               freeSolo
-              options={_tags.map((option) => option)}
+              options={_tags.map((option) => t(option))}
               getOptionLabel={(option) => option}
               renderOption={(props, option) => (
                 <li {...props} key={option}>
@@ -496,12 +507,15 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
             />
 
             <Stack spacing={1}>
-              <Typography variant="subtitle2">Gender</Typography>
+              <Typography variant="subtitle2">{t('Gender')}</Typography>
               <RHFMultiCheckbox
                 row
                 name="gender"
                 spacing={2}
-                options={PRODUCT_GENDER_OPTIONS}
+                options={PRODUCT_GENDER_OPTIONS.map((o) => ({
+                  ...o,
+                  label: t(o.label),
+                }))}
               />
             </Stack>
 
@@ -511,7 +525,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
               <RHFSwitch name="saleLabel.enabled" label={null} sx={{ m: 0 }} />
               <RHFTextField
                 name="saleLabel.content"
-                label="Sale Label"
+                label={t('Sale Label')}
                 fullWidth
                 disabled={!values.saleLabel.enabled}
               />
@@ -521,7 +535,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
               <RHFSwitch name="newLabel.enabled" label={null} sx={{ m: 0 }} />
               <RHFTextField
                 name="newLabel.content"
-                label="New Label"
+                label={t('New Label')}
                 fullWidth
                 disabled={!values.newLabel.enabled}
               />
@@ -537,51 +551,51 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
       {mdUp && (
         <Grid size={{ md: 4 }}>
           <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Pricing
+            {t('Pricing')}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Price related inputs
+            {t('Price related inputs')}
           </Typography>
         </Grid>
       )}
 
       <Grid size={{ xs: 12, md: 8 }}>
         <Card>
-          {!mdUp && <CardHeader title="Pricing" />}
+          {!mdUp && <CardHeader title={t('Pricing')} />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <RHFTextField
               name="price"
-              label="Regular Price"
+              label={t('Regular Price')}
               placeholder={formatCurrency(0.0)}
               type="number"
               slotProps={{ inputLabel: { shrink: true } }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Box component="span" sx={{ color: 'text.disabled' }}>
-                      {symbol}
-                    </Box>
-                  </InputAdornment>
-                ),
-              }}
+              // InputProps={{
+              //   startAdornment: (
+              //     <InputAdornment position="start">
+              //       <Box component="span" sx={{ color: 'text.disabled' }}>
+              //         {symbol}
+              //       </Box>
+              //     </InputAdornment>
+              //   ),
+              // }}
             />
 
             <RHFTextField
               name="priceSale"
-              label="Sale Price"
+              label={t('Sale Price')}
               placeholder={formatCurrency(0.0)}
               type="number"
               slotProps={{ inputLabel: { shrink: true } }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Box component="span" sx={{ color: 'text.disabled' }}>
-                      {symbol}
-                    </Box>
-                  </InputAdornment>
-                ),
-              }}
+              // InputProps={{
+              //   startAdornment: (
+              //     <InputAdornment position="start">
+              //       <Box component="span" sx={{ color: 'text.disabled' }}>
+              //         {symbol}
+              //       </Box>
+              //     </InputAdornment>
+              //   ),
+              // }}
             />
 
             <Stack
@@ -589,7 +603,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
               spacing={0.5}
               sx={{ typography: 'subtitle1' }}
             >
-              <span>Preview Price:</span>
+              <span>{t('Preview Price')}:</span>
               {price && (
                 <Box
                   component="span"
@@ -598,11 +612,14 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
                     textDecoration: 'line-through',
                   }}
                 >
-                  {formatCurrency(price)}
+                  {symbol}
+                  {price}
                 </Box>
               )}
               {priceSale && (
-                <Box component="span">{formatCurrency(priceSale)}</Box>
+                <Box component="span">
+                  {symbol} {priceSale}
+                </Box>
               )}
             </Stack>
 
@@ -613,13 +630,13 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
                   onChange={handleChangeIncludeTaxes}
                 />
               }
-              label="Price includes taxes"
+              label={t('Price includes taxes')}
             />
 
             {!includeTaxes && (
               <RHFTextField
                 name="taxes"
-                label="Tax (%)"
+                label={t('Tax (%)')}
                 placeholder="0.00"
                 type="number"
                 slotProps={{ inputLabel: { shrink: true } }}
@@ -645,17 +662,17 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
       {mdUp && (
         <Grid size={{ md: 4 }}>
           <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Seller Information
+            {t('Seller Information')}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Details about the seller...
+            {t('Details about the seller...')}
           </Typography>
         </Grid>
       )}
 
       <Grid size={{ xs: 12, md: 8 }}>
         <Card>
-          {!mdUp && <CardHeader title="Seller Information" />}
+          {!mdUp && <CardHeader title={t('Seller Information')} />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
             {/* Aquí puedes agregar campos relacionados con la información del vendedor */}
@@ -671,8 +688,8 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
               <RHFAutocomplete
                 name="country"
                 type="country"
-                label="Country"
-                placeholder="Choose a country"
+                label={t('Country')}
+                placeholder={t('Choose a country')}
                 fullWidth
                 options={countries.map((option) => option.label)}
                 getOptionLabel={(option) => option}
@@ -714,7 +731,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
                 }}
               />
 
-              <RHFTextField name="sellerName" label="Seller Name" />
+              <RHFTextField name="sellerName" label={t('Seller Name')} />
             </Box>
           </Stack>
         </Card>
@@ -738,7 +755,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
       >
         <RHFSwitch
           name="publish"
-          label="Publish"
+          label={t('Publish')}
           sx={{ flexGrow: 1, pl: 3 }}
           labelPlacement="start"
         />
@@ -749,7 +766,7 @@ export default function ProductNewEditForm({ currentProduct }: Props) {
           size="large"
           loading={isSubmitting}
         >
-          {!currentProduct ? 'Create Product' : 'Save Changes'}
+          {!currentProduct ? t('Create Product') : t('Save Changes')}
         </Button>
       </Grid>
     </>

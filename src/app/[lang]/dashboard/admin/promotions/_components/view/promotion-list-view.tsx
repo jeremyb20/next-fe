@@ -25,6 +25,7 @@ import { paths } from '@/routes/paths';
 import { IPromotions } from '@/types/api';
 import { useRouter } from '@/routes/hooks';
 import Iconify from '@/components/iconify';
+import { useTranslation } from '@/hooks/use-translation';
 import Scrollbar from '@/components/scrollbar';
 import { RouterLink } from '@/routes/components';
 import { useBoolean } from '@/hooks/use-boolean';
@@ -54,21 +55,7 @@ import PromotionEditForm from '../promotion-edit-form';
 
 // ----------------------------------------------------------------------
 
-const TABLE_HEAD = [
-  { id: 'title', label: 'Promo Name' },
-  { id: 'createdAt', label: 'Created', width: 140 },
-  { id: 'updatedAt', label: 'Updated', width: 140 },
-  { id: 'discount', label: 'Discount', align: 'center' },
-  {
-    id: 'code',
-    label: 'Code',
-    align: 'center',
-  },
-  { id: 'validUntil', label: 'Valid Until', width: 140 },
-  { id: 'type', label: 'Type', align: 'center' },
-  { id: 'status', label: 'Status' },
-  { id: '', label: '', align: 'right' },
-];
+// TABLE_HEAD is defined inside the component to support translations
 
 export interface IPromotionsTableFilters {
   title: string;
@@ -93,6 +80,19 @@ export default function PromotionsListView() {
   const router = useRouter();
   const confirm = useBoolean();
   const theme = useTheme();
+  const { t } = useTranslation();
+
+  const TABLE_HEAD = [
+    { id: 'title', label: t('Promo Name') },
+    { id: 'createdAt', label: t('Created'), width: 140 },
+    { id: 'updatedAt', label: t('Updated'), width: 140 },
+    { id: 'discount', label: t('Discount'), align: 'center' },
+    { id: 'code', label: t('Code'), align: 'center' },
+    { id: 'validUntil', label: t('Valid Until'), width: 140 },
+    { id: 'type', label: t('Type'), align: 'center' },
+    { id: 'status', label: t('Status') },
+    { id: '', label: '', align: 'right' },
+  ];
 
   // Estado para filtros de API (paginación)
   const [activeFilters, setActiveFilters] = useState<Partial<UserQueryParams>>({
@@ -268,7 +268,7 @@ export default function PromotionsListView() {
       page: 1,
     }));
     table.onResetPage();
-    enqueueSnackbar('Search completed', { variant: 'success' });
+    enqueueSnackbar(t('Search performed'), { variant: 'success' });
   }, [table, enqueueSnackbar]);
 
   const handleClear = useCallback(() => {
@@ -280,7 +280,7 @@ export default function PromotionsListView() {
       page: 1,
     }));
     table.onResetPage();
-    enqueueSnackbar('Filters cleared', { variant: 'info' });
+    enqueueSnackbar(t('Filters cleared'), { variant: 'info' });
   }, [table, enqueueSnackbar]);
 
   if (isError) {
@@ -295,7 +295,7 @@ export default function PromotionsListView() {
             startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
             sx={{ mt: 3 }}
           >
-            Back to List
+            {t('Back to List')}
           </Button>
         }
         sx={{ py: 10 }}
@@ -307,18 +307,18 @@ export default function PromotionsListView() {
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          heading="Promotions List"
+          heading={t('Promotions List')}
           links={[
             {
-              name: 'Dashboard',
+              name: t('Dashboard'),
               href: paths.dashboard.root,
             },
             {
-              name: 'Promotion',
+              name: t('Promotion'),
               href: paths.dashboard.admin.promotions,
             },
             {
-              name: 'List',
+              name: t('List'),
             },
           ]}
           action={
@@ -327,7 +327,7 @@ export default function PromotionsListView() {
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
-              Create Promotion
+              {t('Create Promotion')}
             </Button>
           }
           sx={{
@@ -364,7 +364,7 @@ export default function PromotionsListView() {
                 )
               }
               action={
-                <Tooltip title="Delete">
+                <Tooltip title={t('Delete')}>
                   <IconButton color="primary" onClick={confirm.onTrue}>
                     <Iconify icon="solar:trash-bin-trash-bold" />
                   </IconButton>
@@ -431,11 +431,11 @@ export default function PromotionsListView() {
       <ConfirmDialog
         open={confirm.value}
         onClose={confirm.onFalse}
-        title="Delete"
+        title={t('Delete')}
         content={
           <>
-            Are you sure want to delete{' '}
-            <strong> {table.selected.length} </strong> items?
+            {t('Are you sure want to delete')}{' '}
+            <strong> {table.selected.length} </strong> {t('items?')}
           </>
         }
         action={
@@ -447,7 +447,7 @@ export default function PromotionsListView() {
               confirm.onFalse();
             }}
           >
-            Delete
+            {t('Delete')}
           </Button>
         }
       />
@@ -462,7 +462,7 @@ export default function PromotionsListView() {
             sx={{ width: '100%' }}
           >
             <Typography variant="h6">
-              {promotionItem ? 'Edit Promotion' : 'New Promotion'}
+              {promotionItem ? t('Edit Promotion') : t('New Promotion')}
             </Typography>
             <IconButton
               aria-label="close"

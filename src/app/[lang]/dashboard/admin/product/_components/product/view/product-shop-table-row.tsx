@@ -6,18 +6,18 @@ import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Box, LinearProgress } from '@mui/material';
 import ListItemText from '@mui/material/ListItemText';
+import { Box, LinearProgress, Typography } from '@mui/material';
 
 import Label from '@/components/label';
 import Iconify from '@/components/iconify';
 import { IProductItem } from '@/types/product';
 import { useBoolean } from '@/hooks/use-boolean';
-import { fDate, fTime } from '@/utils/format-time';
 import { useCurrency } from '@/hooks/use-currency';
 import { useTranslation } from '@/hooks/use-translation';
 import { ConfirmDialog } from '@/components/custom-dialog';
 import { inventoryStatusOptions } from '@/utils/constants';
+import { fDateTime, fToNowRefactor } from '@/utils/format-time';
 import CustomPopover, { usePopover } from '@/components/custom-popover';
 
 // ----------------------------------------------------------------------
@@ -42,6 +42,7 @@ export default function ProductTableRow({
   const {
     name,
     createdAt,
+    updatedAt,
     category,
     coverUrl,
     available,
@@ -75,7 +76,7 @@ export default function ProductTableRow({
 
         <ListItemText
           primary={name}
-          secondary={category}
+          secondary={t(category)}
           primaryTypographyProps={{ typography: 'body2' }}
           secondaryTypographyProps={{
             component: 'span',
@@ -86,8 +87,13 @@ export default function ProductTableRow({
 
       <TableCell>
         <ListItemText
-          primary={fDate(createdAt) || 'N/A'}
-          secondary={fTime(createdAt) || 'N/A'}
+          primary={fDateTime(createdAt) || 'N/A'}
+          secondary={
+            <Stack direction="row" alignItems="center" gap={0.5}>
+              <Typography variant="caption">{t('Last Update')}</Typography>
+              {fToNowRefactor(updatedAt)}
+            </Stack>
+          }
           primaryTypographyProps={{ typography: 'body2', noWrap: true }}
           secondaryTypographyProps={{
             mt: 0.5,
@@ -110,9 +116,11 @@ export default function ProductTableRow({
             sx={{ mb: 1, height: 6, maxWidth: 80 }}
           />
           {!!available && available}{' '}
-          {inventoryStatusOptions.find(
-            (option) => option.value === inventoryType
-          )?.label || 'Unknown'}
+          {t(
+            inventoryStatusOptions.find(
+              (option) => option.value === inventoryType
+            )?.label || 'Unknown'
+          )}
         </Stack>
       </TableCell>
 
@@ -134,9 +142,9 @@ export default function ProductTableRow({
       <TableCell>
         <Label
           variant="soft"
-          color={(publish === 'published' && 'info') || 'default'}
+          color={publish === 'published' ? 'warning' : 'default'}
         >
-          {publish}
+          {t(publish)}
         </Label>
       </TableCell>
 

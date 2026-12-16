@@ -1,10 +1,13 @@
 // ----------------------------------------------------------------------
 
 export const PRODUCT_GENDER_OPTIONS = [
-  { label: 'Men', value: 'Men' },
-  { label: 'Women', value: 'Women' },
-  { label: 'Kids', value: 'Kids' },
-  { label: 'Animals', value: 'Animals' },
+  { label: 'Dog', value: 'Dog' },
+  { label: 'Cat', value: 'Cat' },
+  { label: 'Bird', value: 'Bird' },
+  { label: 'Rabbit', value: 'Rabbit' },
+  { label: 'Fish', value: 'Fish' },
+  { label: 'Reptile', value: 'Reptile' },
+  { label: 'All pets', value: 'All pets' },
 ];
 
 export const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
@@ -43,17 +46,17 @@ export const PRODUCT_SIZE_OPTIONS = [
   { value: 'medium', label: 'Medium' },
   { value: 'large', label: 'Large' },
   { value: 'xlarge', label: 'X-Large' },
-  { value: '7', label: '7' },
-  { value: '8', label: '8' },
-  { value: '8.5', label: '8.5' },
-  { value: '9', label: '9' },
-  { value: '9.5', label: '9.5' },
-  { value: '10', label: '10' },
-  { value: '10.5', label: '10.5' },
-  { value: '11', label: '11' },
-  { value: '11.5', label: '11.5' },
-  { value: '12', label: '12' },
-  { value: '13', label: '13' },
+  // { value: '7', label: '7' },
+  // { value: '8', label: '8' },
+  // { value: '8.5', label: '8.5' },
+  // { value: '9', label: '9' },
+  // { value: '9.5', label: '9.5' },
+  // { value: '10', label: '10' },
+  // { value: '10.5', label: '10.5' },
+  // { value: '11', label: '11' },
+  // { value: '11.5', label: '11.5' },
+  // { value: '12', label: '12' },
+  // { value: '13', label: '13' },
 ];
 
 export const PRODUCT_STOCK_OPTIONS = [
@@ -82,20 +85,43 @@ export const PRODUCT_SORT_OPTIONS = [
 
 export const PRODUCT_CATEGORY_GROUP_OPTIONS = [
   {
-    group: 'Pets',
-    classify: ['Food', 'Collars & leashes', 'Toys', 'Apparel & accessories'],
+    group: 'ID Tags & Plaques',
+    classify: [
+      'Custom with photo',
+      'Laser engraved',
+      'Stainless steel',
+      'With hinge',
+      'For dogs',
+      'For cats',
+      'For birds',
+      'Smart / GPS',
+    ],
   },
   {
-    group: 'Clothing',
-    classify: ['Shirts', 'T-shirts', 'Jeans', 'Leather', 'Accessories'],
+    group: 'Collars & Harnesses',
+    classify: [
+      'Collars with tag ring',
+      'Adjustable harnesses',
+      'Reflective collars',
+      'Puppy collars',
+      'No-pull harnesses',
+    ],
   },
   {
-    group: 'Tailored',
-    classify: ['Suits', 'Blazers', 'Trousers', 'Waistcoats', 'Apparel'],
+    group: 'Toys',
+    classify: ['Chew toys', 'Interactive', 'Feathers & balls', 'Food puzzles'],
   },
   {
-    group: 'Accessories',
-    classify: ['Shoes', 'Backpacks and bags', 'Bracelets', 'Face masks'],
+    group: 'Food & Nutrition',
+    classify: ['Dry food', 'Wet food', 'Snacks & treats', 'Supplements'],
+  },
+  {
+    group: 'Grooming & Hygiene',
+    classify: ['Brushes', 'Shampoos', 'Nail clippers', 'Waste bags'],
+  },
+  {
+    group: 'Apparel & Accessories',
+    classify: ['Vests', 'Pajamas', 'Shoes', 'Bandanas'],
   },
 ];
 

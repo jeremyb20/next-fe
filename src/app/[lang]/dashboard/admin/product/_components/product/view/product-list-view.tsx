@@ -21,6 +21,7 @@ import { RouterLink } from '@/routes/components';
 import { useBoolean } from '@/hooks/use-boolean';
 import { useSnackbar } from '@/components/snackbar';
 import EmptyContent from '@/components/empty-content';
+import { useTranslation } from '@/hooks/use-translation';
 import { isAfter, isBetween } from '@/utils/format-time';
 import { ConfirmDialog } from '@/components/custom-dialog';
 import { useSettingsContext } from '@/components/settings';
@@ -51,14 +52,7 @@ export interface IProductTableFilters {
 
 export type IProductTableFilterValue = string | Date | null;
 
-const TABLE_HEAD = [
-  { id: 'name', label: 'Product', width: 300 },
-  { id: 'createdAt', label: 'Created', width: 140 },
-  { id: 'inventoryType', label: 'Stock', width: 140 },
-  { id: 'price', label: 'Price', width: 120 },
-  { id: 'publish', label: 'Published', width: 120 },
-  { id: '', width: 88 },
-];
+// TABLE_HEAD is defined inside the component to support translations
 
 const defaultFilters: IProductTableFilters = {
   name: '',
@@ -75,6 +69,16 @@ export default function ProductListView() {
   const settings = useSettingsContext();
   const router = useRouter();
   const confirm = useBoolean();
+  const { t } = useTranslation();
+
+  const TABLE_HEAD = [
+    { id: 'name', label: t('Product'), width: 300 },
+    { id: 'createdAt', label: t('Created'), width: 140 },
+    { id: 'inventoryType', label: t('Stock'), width: 140 },
+    { id: 'price', label: t('Price'), width: 120 },
+    { id: 'publish', label: t('Published'), width: 120 },
+    { id: '', width: 88 },
+  ];
 
   // SOLUCIÓN: Unificar en un solo estado para filtros y paginación
   const [activeFilters, setActiveFilters] = useState<Partial<UserQueryParams>>({
@@ -197,7 +201,7 @@ export default function ProductListView() {
       page: 1,
     }));
     table.onResetPage();
-    enqueueSnackbar('Búsqueda realizada', { variant: 'success' });
+    enqueueSnackbar(t('Search performed'), { variant: 'success' });
   }, [table, enqueueSnackbar]);
 
   const handleClear = useCallback(() => {
@@ -208,7 +212,7 @@ export default function ProductListView() {
 
     setActiveFilters(clearedFilters);
     table.onResetPage();
-    enqueueSnackbar('Filtros limpiados', { variant: 'info' });
+    enqueueSnackbar(t('Filters cleared'), { variant: 'info' });
     refetch();
   }, [activeFilters.limit, table, enqueueSnackbar, refetch]);
 
@@ -224,7 +228,7 @@ export default function ProductListView() {
             startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
             sx={{ mt: 3 }}
           >
-            Back to List
+            {t('Back to List')}
           </Button>
         }
         sx={{ py: 10 }}
@@ -236,14 +240,14 @@ export default function ProductListView() {
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          heading="List"
+          heading={t('List')}
           links={[
-            { name: 'Inicio', href: paths.dashboard.root },
+            { name: t('Dashboard'), href: paths.dashboard.root },
             {
-              name: 'Product',
+              name: t('Product'),
               href: paths.dashboard.product.root,
             },
-            { name: 'List' },
+            { name: t('List') },
           ]}
           action={
             <Stack direction="row" spacing={1}>
@@ -253,14 +257,14 @@ export default function ProductListView() {
                 variant="contained"
                 startIcon={<Iconify icon="mingcute:add-line" />}
               >
-                New Product
+                {t('New Product')}
               </Button>
               <Button
                 variant="outlined"
                 onClick={() => refetch()}
                 startIcon={<Iconify icon="solar:refresh-bold" />}
               >
-                Refresh
+                {t('Refresh')}
               </Button>
             </Stack>
           }
@@ -296,7 +300,7 @@ export default function ProductListView() {
                 )
               }
               action={
-                <Tooltip title="Delete">
+                <Tooltip title={t('Delete')}>
                   <IconButton color="primary" onClick={confirm.onTrue}>
                     <Iconify icon="solar:trash-bin-trash-bold" />
                   </IconButton>
@@ -359,16 +363,16 @@ export default function ProductListView() {
       <ConfirmDialog
         open={confirm.value}
         onClose={confirm.onFalse}
-        title="Delete"
+        title={t('Delete')}
         content={
           <>
-            Are you sure want to delete{' '}
-            <strong> {table.selected.length} </strong> products?
+            {t('Are you sure want to delete')}{' '}
+            <strong> {table.selected.length} </strong> {t('products?')}
           </>
         }
         action={
           <Button variant="contained" color="error" onClick={handleDeleteRows}>
-            Delete
+            {t('Delete')}
           </Button>
         }
       />

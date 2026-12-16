@@ -7,6 +7,7 @@ import { Container } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 
 import { SeoIllustration } from '@/assets/illustrations';
+import { useTranslation } from '@/hooks/use-translation';
 import { useManagerUser } from '@/hooks/use-manager-user';
 import { processByMonthData } from '@/utils/chart-data-processor';
 import { _appRelated, _appFeatured, _appInstalled } from '@/_mock';
@@ -31,6 +32,7 @@ import AppTopInstalledCountries from '../app-top-installed-countries';
 export default function OverviewAppAdmin() {
   const { user } = useManagerUser();
   const theme = useTheme();
+  const { t } = useTranslation();
 
   const { data: userStats } = useGetUserStats();
 
@@ -54,12 +56,14 @@ export default function OverviewAppAdmin() {
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, md: 8 }}>
           <AppWelcome
-            title={`Welcome back 👋 \n ${user?.displayName}`}
-            description="If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything."
+            title={`${t('Welcome back')} 👋 \n ${user?.displayName}`}
+            description={t(
+              "If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything."
+            )}
             img={<SeoIllustration />}
             action={
               <Button variant="contained" color="primary">
-                Go Now
+                {t('Go Now')}
               </Button>
             }
           />
@@ -71,8 +75,8 @@ export default function OverviewAppAdmin() {
 
         <Grid size={{ xs: 12, md: 4 }}>
           <AppWidgetSummary
-            title="Total Active Users"
-            subtitle={`${userGrowth?.newThisMonth || 0} new this month`}
+            title={t('Total Active Users')}
+            subtitle={`${userGrowth?.newThisMonth || 0} ${t('new this month')}`}
             percent={userGrowth?.monthlyGrowth}
             total={userStats?.totalUsers || 0}
             chart={{
@@ -83,8 +87,8 @@ export default function OverviewAppAdmin() {
 
         <Grid size={{ xs: 12, md: 4 }}>
           <AppWidgetSummary
-            title="Total Pets Registered"
-            subtitle={`${userPetGrowth?.newThisMonth || 0} new this month`}
+            title={t('Total Pets Registered')}
+            subtitle={`${userPetGrowth?.newThisMonth || 0} ${t('new this month')}`}
             percent={userPetGrowth?.monthlyGrowth}
             total={userPetStats?.totalPets || 0}
             chart={{
@@ -96,8 +100,8 @@ export default function OverviewAppAdmin() {
 
         <Grid size={{ xs: 12, md: 4 }}>
           <AppWidgetSummary
-            title="Total Products Registered"
-            subtitle={`${productGrowth?.newThisMonth || 0} new this month`}
+            title={t('Total Products Registered')}
+            subtitle={`${productGrowth?.newThisMonth || 0} ${t('new this month')}`}
             percent={productGrowth?.monthlyGrowth}
             total={adminProductStats?.totalProducts || 0}
             chart={{
@@ -110,8 +114,8 @@ export default function OverviewAppAdmin() {
         <Grid size={{ xs: 12, md: 6, lg: 4 }}>
           {/* Gráfico de Usuarios */}
           <AppAreaInstalled
-            title="User Registrations"
-            subheader="Last 6 months"
+            title={t('User Registrations')}
+            subheader={t('Last 6 months')}
             chart={{
               categories: userChartData.categories,
               series: [
@@ -119,7 +123,7 @@ export default function OverviewAppAdmin() {
                   year: `${new Date().getFullYear()}`,
                   data: [
                     {
-                      name: 'Users',
+                      name: t('Users'),
                       data: userChartData.currentYearData,
                     },
                   ],
@@ -128,7 +132,7 @@ export default function OverviewAppAdmin() {
                   year: `${new Date().getFullYear() - 1}`,
                   data: [
                     {
-                      name: 'Users',
+                      name: t('Users'),
                       data: userChartData.lastYearData,
                     },
                   ],
@@ -141,8 +145,8 @@ export default function OverviewAppAdmin() {
         <Grid size={{ xs: 12, md: 6, lg: 4 }}>
           {/* Gráfico de Mascotas */}
           <AppAreaInstalled
-            title="Pet Registrations"
-            subheader="Last 6 months"
+            title={t('Pet Registrations')}
+            subheader={t('Last 6 months')}
             chart={{
               categories: petChartData.categories,
               colors: [
@@ -154,7 +158,7 @@ export default function OverviewAppAdmin() {
                   year: `${new Date().getFullYear()}`,
                   data: [
                     {
-                      name: 'Pets',
+                      name: t('Pets'),
                       data: petChartData.currentYearData,
                     },
                   ],
@@ -163,7 +167,7 @@ export default function OverviewAppAdmin() {
                   year: `${new Date().getFullYear() - 1}`,
                   data: [
                     {
-                      name: 'Pets',
+                      name: t('Pets'),
                       data: petChartData.lastYearData,
                     },
                   ],
@@ -176,8 +180,8 @@ export default function OverviewAppAdmin() {
         <Grid size={{ xs: 12, md: 6, lg: 4 }}>
           {/* Gráfico de Productos */}
           <AppAreaInstalled
-            title="Product Registrations"
-            subheader="Last 6 months"
+            title={t('Product Registrations')}
+            subheader={t('Last 6 months')}
             chart={{
               categories: productChartData.categories,
               colors: [
@@ -189,7 +193,7 @@ export default function OverviewAppAdmin() {
                   year: `${new Date().getFullYear()}`,
                   data: [
                     {
-                      name: 'Products',
+                      name: t('Products'),
                       data: productChartData.currentYearData,
                     },
                   ],
@@ -198,7 +202,7 @@ export default function OverviewAppAdmin() {
                   year: `${new Date().getFullYear() - 1}`,
                   data: [
                     {
-                      name: 'Products',
+                      name: t('Products'),
                       data: productChartData.lastYearData,
                     },
                   ],
@@ -211,9 +215,9 @@ export default function OverviewAppAdmin() {
         {/* Alternativa: Gráfico combinado */}
         <Grid size={{ xs: 12, md: 12, lg: 8 }}>
           <AppAreaInstalled
-            title="All Registrations Comparison"
-            subheader="Current Year vs Last Year"
-            initialKey="Users"
+            title={t('All Registrations Comparison')}
+            subheader={t('Current Year vs Last Year')}
+            initialKey={t('Users')}
             chart={{
               categories: userChartData.categories,
               colors: [
@@ -223,40 +227,40 @@ export default function OverviewAppAdmin() {
               ],
               series: [
                 {
-                  year: 'Users',
+                  year: t('Users'),
                   data: [
                     {
-                      name: 'Current Year',
+                      name: t('Current Year'),
                       data: userChartData.currentYearData,
                     },
                     {
-                      name: 'Last Year',
+                      name: t('Last Year'),
                       data: userChartData.lastYearData,
                     },
                   ],
                 },
                 {
-                  year: 'Pets',
+                  year: t('Pets'),
                   data: [
                     {
-                      name: 'Current Year',
+                      name: t('Current Year'),
                       data: petChartData.currentYearData,
                     },
                     {
-                      name: 'Last Year',
+                      name: t('Last Year'),
                       data: petChartData.lastYearData,
                     },
                   ],
                 },
                 {
-                  year: 'Products',
+                  year: t('Products'),
                   data: [
                     {
-                      name: 'Current Year',
+                      name: t('Current Year'),
                       data: productChartData.currentYearData,
                     },
                     {
-                      name: 'Last Year',
+                      name: t('Last Year'),
                       data: productChartData.lastYearData,
                     },
                   ],
@@ -268,19 +272,19 @@ export default function OverviewAppAdmin() {
 
         <Grid size={{ xs: 12, md: 6, lg: 4 }}>
           <AppCurrentDownload
-            title="All Registrations Comparison"
+            title={t('All Registrations Comparison')}
             chart={{
               series: [
                 {
-                  label: 'Total Active Users',
+                  label: t('Total Active Users'),
                   value: userStats?.totalUsers || 0,
                 },
                 {
-                  label: 'Total Pets Registered',
+                  label: t('Total Pets Registered'),
                   value: userPetStats?.totalPets || 0,
                 },
                 {
-                  label: 'Total Products Registered',
+                  label: t('Total Products Registered'),
                   value: adminProductStats?.totalProducts || 0,
                 },
               ],
@@ -304,7 +308,7 @@ export default function OverviewAppAdmin() {
 
         <Grid size={{ xs: 12, md: 6, lg: 4 }}>
           <AppTopRelated
-            title="Products by Category"
+            title={t('Products by Category')}
             list={
               adminProductStats?.byCategory?.map((cat: any) => ({
                 id: cat._id,
@@ -323,7 +327,7 @@ export default function OverviewAppAdmin() {
 
         <Grid size={{ xs: 12, md: 6, lg: 4 }}>
           <AppTopInstalledCountries
-            title="User Types Distribution"
+            title={t('User Types Distribution')}
             list={
               userStats?.byType?.map((type: any) => ({
                 id: type._id,
@@ -339,9 +343,9 @@ export default function OverviewAppAdmin() {
         <Grid size={{ xs: 12, md: 6, lg: 4 }}>
           <Stack spacing={2} direction="row">
             <AppWidget
-              title="Stock Alert"
+              title={t('Stock Alert')}
               total={adminProductStats?.lowStock || 0}
-              subtitle="Products with low stock"
+              subtitle={t('Products with low stock')}
               icon="mdi:package-variant-alert"
               color="warning"
               chart={{
@@ -356,9 +360,9 @@ export default function OverviewAppAdmin() {
             />
 
             <AppWidget
-              title="Out of Stock"
+              title={t('Out of Stock')}
               total={adminProductStats?.outOfStock || 0}
-              subtitle="Products to restock"
+              subtitle={t('Products to restock')}
               icon="mdi:package-variant-remove"
               color="error"
               chart={{

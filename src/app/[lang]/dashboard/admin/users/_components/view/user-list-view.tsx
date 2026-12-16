@@ -21,6 +21,7 @@ import { useBoolean } from '@/hooks/use-boolean';
 import { RouterLink } from '@/routes/components';
 import { useSnackbar } from '@/components/snackbar';
 import EmptyContent from '@/components/empty-content';
+import { useTranslation } from '@/hooks/use-translation';
 import { isAfter, isBetween } from '@/utils/format-time';
 import { ConfirmDialog } from '@/components/custom-dialog';
 import { useSettingsContext } from '@/components/settings';
@@ -51,16 +52,7 @@ export interface IUserTableFilters {
 
 export type IUserTableFilterValue = string | Date | null;
 
-const TABLE_HEAD = [
-  { id: 'email', label: 'Email' },
-  { id: 'memberId', label: 'Member ID', width: 140 },
-  { id: 'createdAt', label: 'Created', width: 140 },
-  { id: 'updatedAt', label: 'Updated', width: 140 },
-  { id: 'userState', label: 'User Type', width: 120 },
-  { id: 'petStatus', label: 'User State', width: 120 },
-  { id: 'petCount', label: 'No. Pets', width: 100, align: 'center' },
-  { id: '', width: 88 },
-];
+// TABLE_HEAD is defined inside the component to support translations
 
 const defaultFilters: IUserTableFilters = {
   name: '',
@@ -77,6 +69,18 @@ export default function UserListView() {
   const settings = useSettingsContext();
   const router = useRouter();
   const confirm = useBoolean();
+  const { t } = useTranslation();
+
+  const TABLE_HEAD = [
+    { id: 'email', label: t('Email') },
+    { id: 'memberId', label: t('Member ID'), width: 140 },
+    { id: 'createdAt', label: t('Created'), width: 140 },
+    { id: 'updatedAt', label: t('Updated'), width: 140 },
+    { id: 'userState', label: t('User Type'), width: 120 },
+    { id: 'petStatus', label: t('User State'), width: 120 },
+    { id: 'petCount', label: t('No. Pets'), width: 100, align: 'center' },
+    { id: '', width: 88 },
+  ];
 
   const { ipData } = useIPInfo();
 
@@ -193,7 +197,7 @@ export default function UserListView() {
       page: 1,
     }));
     table.onResetPage();
-    enqueueSnackbar('Búsqueda realizada', { variant: 'success' });
+    enqueueSnackbar(t('Search performed'), { variant: 'success' });
   }, [table, enqueueSnackbar]);
 
   const handleClear = useCallback(() => {
@@ -204,7 +208,7 @@ export default function UserListView() {
 
     setActiveFilters(clearedFilters);
     table.onResetPage();
-    enqueueSnackbar('Filtros limpiados', { variant: 'info' });
+    enqueueSnackbar(t('Filters cleared'), { variant: 'info' });
   }, [activeFilters.limit, table, enqueueSnackbar]);
 
   if (isError) {
@@ -219,7 +223,7 @@ export default function UserListView() {
             startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
             sx={{ mt: 3 }}
           >
-            Back to List
+            {t('Back to List')}
           </Button>
         }
         sx={{ py: 10 }}
@@ -231,17 +235,17 @@ export default function UserListView() {
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          heading="Users List"
+          heading={t('Users List')}
           links={[
             {
-              name: 'Dashboard',
+              name: t('Dashboard'),
               href: paths.dashboard.root,
             },
             {
-              name: 'Users',
+              name: t('Users'),
               href: paths.dashboard.user.root,
             },
-            { name: 'List' },
+            { name: t('List') },
           ]}
           sx={{
             mb: { xs: 3, md: 5 },
@@ -272,7 +276,7 @@ export default function UserListView() {
                 )
               }
               action={
-                <Tooltip title="Delete">
+                <Tooltip title={t('Delete')}>
                   <IconButton color="primary" onClick={confirm.onTrue}>
                     <Iconify icon="solar:trash-bin-trash-bold" />
                   </IconButton>
@@ -336,16 +340,16 @@ export default function UserListView() {
       <ConfirmDialog
         open={confirm.value}
         onClose={confirm.onFalse}
-        title="Delete"
+        title={t('Delete')}
         content={
           <>
-            Are you sure want to delete{' '}
-            <strong> {table.selected.length} </strong> users?
+            {t('Are you sure want to delete')}{' '}
+            <strong> {table.selected.length} </strong> {t('users?')}
           </>
         }
         action={
           <Button variant="contained" color="error" onClick={handleDeleteRows}>
-            Delete
+            {t('Delete')}
           </Button>
         }
       />
