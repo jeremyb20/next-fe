@@ -63,65 +63,41 @@ export default function ProductShopView() {
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery);
   const [filters, setFilters] = useState(defaultFilters);
-  const [accumulatedProducts, setAccumulatedProducts] = useState<IProductItem[]>([]);
-  const isFirstLoad = useRef(true);
+  const [page, setPage] = useState(1);
+  const [allProducts, setAllProducts] = useState<IProductItem[]>([]);
   const hasLoadedOnce = useRef(false);
-  const shouldResetRef = useRef(false);
+  const lastPayloadRef = useRef<IProductItem[] | null>(null);
 
-  const [activeFilters, setActiveFilters] = useState<Partial<UserQueryParams>>({
-    page: 1,
+  const activeFilters: Partial<UserQueryParams> = {
+    page,
     limit: 12,
-    sortBy: getSortByField('newest'),
-    sortOrder: getSortOrder('newest'),
-  });
-
-  // Reset acumulado cuando cambia sort
-  useEffect(() => {
-    shouldResetRef.current = true;
-    isFirstLoad.current = true;
-    setActiveFilters((prev) => ({
-      ...prev,
-      sortBy: getSortByField(sortBy),
-      sortOrder: getSortOrder(sortBy),
-      page: 1,
-    }));
-  }, [sortBy]);
-
-  // Reset acumulado cuando cambian filtros
-  useEffect(() => {
-    if (isFirstLoad.current) return;
-    shouldResetRef.current = true;
-    setActiveFilters((prev) => ({ ...prev, page: 1 }));
-  }, [filters]);
+    sortBy: getSortByField(sortBy),
+    sortOrder: getSortOrder(sortBy),
+  };
 
   const { data: products, isLoading: productsLoading } =
     useGetAllPublishedProducts(activeFilters);
 
-  // Acumular productos al recibir nueva página
   useEffect(() => {
-    if (!products?.payload) return;
+    const payload = products?.payload;
+    if (!payload || payload === lastPayloadRef.current) return;
+    lastPayloadRef.current = payload;
     hasLoadedOnce.current = true;
-    if (shouldResetRef.current) {
-      shouldResetRef.current = false;
-      setAccumulatedProducts(products.payload);
-      isFirstLoad.current = false;
+    if (page === 1) {
+      setAllProducts(payload);
     } else {
-      setAccumulatedProducts((prev) => {
+      setAllProducts((prev) => {
         const existingSkus = new Set(prev.map((p) => p.sku));
-        const newItems = products.payload.filter((p) => !existingSkus.has(p.sku));
-        return [...prev, ...newItems];
+        return [...prev, ...payload.filter((p) => !existingSkus.has(p.sku))];
       });
     }
-  }, [products?.payload]);
+  }, [products?.payload, page]);
 
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
 
   const handleFilters = useCallback(
     (name: string, value: IProductFilterValue) => {
-      setFilters((prevState) => ({
-        ...prevState,
-        [name]: value,
-      }));
+      setFilters((prevState) => ({ ...prevState, [name]: value }));
     },
     []
   );
@@ -131,7 +107,7 @@ export default function ProductShopView() {
   }, []);
 
   const dataFiltered = applyFilter({
-    inputData: accumulatedProducts,
+    inputData: allProducts,
     filters,
     sortBy,
   });
@@ -141,16 +117,17 @@ export default function ProductShopView() {
 
   const handleSortBy = useCallback((newValue: string) => {
     setSortBy(newValue);
+    setPage(1);
+    lastPayloadRef.current = null;
   }, []);
 
   const handleLoadMore = useCallback(() => {
-    setActiveFilters((prev) => ({ ...prev, page: (prev.page || 1) + 1 }));
+    setPage((prev) => prev + 1);
   }, []);
 
   const hasMore =
     !!products?.pagination &&
-    (activeFilters.page || 1) <
-      Math.ceil(products.pagination.total / (activeFilters.limit || 12));
+    page < Math.ceil(products.pagination.total / 12);
 
   const handleSearch = useCallback((inputValue: string) => {
     setSearchQuery(inputValue);
@@ -231,7 +208,7 @@ export default function ProductShopView() {
             {canReset && renderResults}
           </Stack>
 
-          {(notFound || (accumulatedProducts.length === 0 && hasLoadedOnce.current)) && !productsLoading && renderNotFound}
+          {(notFound || (allProducts.length === 0 && hasLoadedOnce.current)) && !productsLoading && renderNotFound}
 
           <ProductList
             products={dataFiltered}
