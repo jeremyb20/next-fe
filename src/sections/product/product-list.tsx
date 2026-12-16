@@ -28,8 +28,6 @@ export default function ProductList({
   ...other
 }: Props) {
   const { t } = useTranslation();
-  const sentinelRef = useRef<HTMLDivElement>(null);
-
   const loadingRef = useRef(false);
 
   useEffect(() => {
@@ -37,22 +35,21 @@ export default function ProductList({
   }, [loading]);
 
   useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
+    if (!hasMore || !products.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && hasMore && !loadingRef.current) {
-          loadingRef.current = true;
-          onLoadMore();
-        }
-      },
-      { rootMargin: '0px 0px -200px 0px', threshold: 0 }
-    );
+    const handleScroll = () => {
+      if (loadingRef.current || !hasMore) return;
+      const scrolledTo = window.scrollY + window.innerHeight;
+      const threshold = document.documentElement.scrollHeight - 300;
+      if (scrolledTo >= threshold) {
+        loadingRef.current = true;
+        onLoadMore();
+      }
+    };
 
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [hasMore, onLoadMore]);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [hasMore, onLoadMore, products.length]);
 
   const renderSkeleton = (
     <>
@@ -80,8 +77,6 @@ export default function ProductList({
         ))}
         {loading && renderSkeleton}
       </Box>
-
-      <div ref={sentinelRef} style={{ height: 1, visibility: products.length ? 'visible' : 'hidden' }} />
 
       <Box sx={{ mt: 4, textAlign: 'center', minHeight: 40 }}>
         {loading && !products.length && <CircularProgress size={24} />}
