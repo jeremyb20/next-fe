@@ -17,7 +17,7 @@ export default function MainLayout({ children }: Props) {
   const homePage = pathname === '/';
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: 1 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: 1 }}>
       <Header />
 
       <Box

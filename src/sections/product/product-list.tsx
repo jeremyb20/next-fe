@@ -1,11 +1,12 @@
-import { useCallback } from 'react';
-import { TablePagination } from '@mui/material';
+'use client';
+
+import { useRef, useEffect } from 'react';
 import Box, { BoxProps } from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import CircularProgress from '@mui/material/CircularProgress';
 
 import { IProductItem } from '@/types/product';
 import { useTranslation } from '@/hooks/use-translation';
-import { UserQueryParams } from '@/hooks/use-fetch-paginated';
-import { ROWS_PER_PAGE_OPTIONS } from '@/components/filters/filter-constants';
 
 import ProductItem from './product-item';
 import { ProductItemSkeleton } from './product-skeleton';
@@ -15,68 +16,48 @@ import { ProductItemSkeleton } from './product-skeleton';
 type Props = BoxProps & {
   products: IProductItem[];
   loading?: boolean;
-  setActiveFilters: React.Dispatch<
-    React.SetStateAction<Partial<UserQueryParams>>
-  >;
-  activeFilters: Partial<UserQueryParams>;
-  pagination: {
-    total: number;
-    page: number;
-    limit: number;
-  } | null;
+  hasMore: boolean;
+  onLoadMore: () => void;
 };
 
 export default function ProductList({
   products,
   loading,
-  setActiveFilters,
-  activeFilters,
-  pagination,
+  hasMore,
+  onLoadMore,
   ...other
 }: Props) {
   const { t } = useTranslation();
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
-  const handleChangePage = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
-      const backendPage = newPage + 1;
+  const loadingRef = useRef(false);
 
-      setActiveFilters((prev) => ({
-        ...prev,
-        page: backendPage, // Guardar en base 1 para el backend
-      }));
-    },
-    [setActiveFilters]
-  );
+  useEffect(() => {
+    loadingRef.current = !!loading;
+  }, [loading]);
 
-  const handleRowsPerPageChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      const newRowsPerPage = parseInt(event.target.value, 10);
-      setActiveFilters((prev) => ({
-        ...prev,
-        limit: newRowsPerPage,
-        page: 1,
-      }));
-    },
-    [setActiveFilters]
-  );
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore && !loadingRef.current) {
+          loadingRef.current = true;
+          onLoadMore();
+        }
+      },
+      { rootMargin: '0px 0px -200px 0px', threshold: 0 }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, onLoadMore]);
 
   const renderSkeleton = (
     <>
-      {[...Array(12)].map(
-        (
-          _,
-          index // 12 skeletons para 4x3 grid
-        ) => (
-          <ProductItemSkeleton key={index} />
-        )
-      )}
-    </>
-  );
-
-  const renderList = (
-    <>
-      {products.map((product) => (
-        <ProductItem key={product.id} product={product} />
+      {[...Array(12)].map((_, index) => (
+        <ProductItemSkeleton key={index} />
       ))}
     </>
   );
@@ -84,12 +65,7 @@ export default function ProductList({
   return (
     <>
       <Box
-        gap={{
-          xs: 1,
-          sm: 3,
-          md: 4,
-          lg: 4,
-        }}
+        gap={{ xs: 1, sm: 3, md: 4, lg: 4 }}
         display="grid"
         gridTemplateColumns={{
           xs: 'repeat(2, 1fr)',
@@ -99,29 +75,22 @@ export default function ProductList({
         }}
         {...other}
       >
-        {loading ? renderSkeleton : renderList}
+        {products.map((product, index) => (
+          <ProductItem key={index + product.sku} product={product} />
+        ))}
+        {loading && renderSkeleton}
       </Box>
 
-      {pagination && pagination.total > 0 && (
-        <TablePagination
-          component="div"
-          count={pagination.total}
-          page={(activeFilters.page || 1) - 1} // Convertir a base 0 para MUI
-          rowsPerPage={activeFilters.limit || 5}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleRowsPerPageChange}
-          rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
-          labelRowsPerPage={t('Products per page')}
-          labelDisplayedRows={({ from, to, count }) =>
-            `${from}-${to} ${t('of')} ${count}`
-          }
-          sx={{
-            mt: 4,
-            display: 'flex',
-            justifyContent: 'flex-end',
-          }}
-        />
-      )}
+      <div ref={sentinelRef} style={{ height: 1, visibility: products.length ? 'visible' : 'hidden' }} />
+
+      <Box sx={{ mt: 4, textAlign: 'center', minHeight: 40 }}>
+        {loading && !products.length && <CircularProgress size={24} />}
+        {!hasMore && products.length > 0 && (
+          <Typography variant="body2" sx={{ color: 'text.disabled' }}>
+            {t('No more products')}
+          </Typography>
+        )}
+      </Box>
     </>
   );
 }

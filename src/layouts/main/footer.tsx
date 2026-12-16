@@ -51,6 +51,7 @@ export default function Footer() {
   const settings = useSettingsContext();
 
   const homePage = pathname === '/';
+  const hideFooter = /product/.test(pathname);
 
   const version = (
     <Typography variant="caption" component="div">
@@ -201,5 +202,5 @@ export default function Footer() {
     </Box>
   );
 
-  return mounted && <>{homePage ? simpleFooter : mainFooter}</>;
+  return mounted && !hideFooter && <>{homePage ? simpleFooter : mainFooter}</>;
 }

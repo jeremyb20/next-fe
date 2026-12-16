@@ -4,7 +4,7 @@ import isEqual from 'lodash/isEqual';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 
 import { paths } from '@/routes/paths';
 import { useBoolean } from '@/hooks/use-boolean';
@@ -63,35 +63,50 @@ export default function ProductShopView() {
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery);
   const [filters, setFilters] = useState(defaultFilters);
+  const [accumulatedProducts, setAccumulatedProducts] = useState<IProductItem[]>([]);
+  const isFirstLoad = useRef(true);
+  const hasLoadedOnce = useRef(false);
 
-  // 🔥 Estado de paginación
   const [activeFilters, setActiveFilters] = useState<Partial<UserQueryParams>>({
     page: 1,
     limit: 12,
-    sortBy: getSortByField('featured'),
-    sortOrder: getSortOrder('featured'),
+    sortBy: getSortByField('newest'),
+    sortOrder: getSortOrder('newest'),
   });
 
-  // Actualizar sort cuando cambia
+  // Reset acumulado cuando cambia sort
   useEffect(() => {
+    setAccumulatedProducts([]);
+    isFirstLoad.current = true;
     setActiveFilters((prev) => ({
       ...prev,
       sortBy: getSortByField(sortBy),
       sortOrder: getSortOrder(sortBy),
-      page: 1, // Reset a primera página al cambiar orden
+      page: 1,
     }));
   }, [sortBy]);
 
-  // Reset a página 1 cuando cambian filtros
+  // Reset acumulado cuando cambian filtros
   useEffect(() => {
-    setActiveFilters((prev) => ({
-      ...prev,
-      page: 1,
-    }));
+    if (isFirstLoad.current) return;
+    setAccumulatedProducts([]);
+    setActiveFilters((prev) => ({ ...prev, page: 1 }));
   }, [filters]);
 
   const { data: products, isLoading: productsLoading } =
     useGetAllPublishedProducts(activeFilters);
+
+  // Acumular productos al recibir nueva página
+  useEffect(() => {
+    if (!products?.payload) return;
+    hasLoadedOnce.current = true;
+    if (activeFilters.page === 1) {
+      setAccumulatedProducts(products.payload);
+      isFirstLoad.current = false;
+    } else {
+      setAccumulatedProducts((prev) => [...prev, ...products.payload]);
+    }
+  }, [products?.payload, activeFilters.page]);
 
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
 
@@ -109,11 +124,10 @@ export default function ProductShopView() {
     setFilters(defaultFilters);
   }, []);
 
-  // 🔥 Aplicar filtros adicionales del lado del cliente si es necesario
   const dataFiltered = applyFilter({
-    inputData: products?.payload || [],
+    inputData: accumulatedProducts,
     filters,
-    sortBy, // El sort ya viene del backend, esto es por si necesitas filtros extra
+    sortBy,
   });
 
   const canReset = !isEqual(defaultFilters, filters);
@@ -122,6 +136,15 @@ export default function ProductShopView() {
   const handleSortBy = useCallback((newValue: string) => {
     setSortBy(newValue);
   }, []);
+
+  const handleLoadMore = useCallback(() => {
+    setActiveFilters((prev) => ({ ...prev, page: (prev.page || 1) + 1 }));
+  }, []);
+
+  const hasMore =
+    !!products?.pagination &&
+    (activeFilters.page || 1) <
+      Math.ceil(products.pagination.total / (activeFilters.limit || 12));
 
   const handleSearch = useCallback((inputValue: string) => {
     setSearchQuery(inputValue);
@@ -202,14 +225,13 @@ export default function ProductShopView() {
             {canReset && renderResults}
           </Stack>
 
-          {(notFound || products?.payload.length === 0) && renderNotFound}
+          {(notFound || (accumulatedProducts.length === 0 && hasLoadedOnce.current)) && !productsLoading && renderNotFound}
 
           <ProductList
             products={dataFiltered}
             loading={productsLoading}
-            setActiveFilters={setActiveFilters}
-            activeFilters={activeFilters}
-            pagination={products?.pagination || null}
+            hasMore={hasMore}
+            onLoadMore={handleLoadMore}
           />
         </>
       )}

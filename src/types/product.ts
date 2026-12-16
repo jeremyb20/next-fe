@@ -39,6 +39,7 @@ export type IImage = {
 };
 
 export type IProductItem = {
+  _id: string;
   id: string;
   sku: string;
   name: string;
