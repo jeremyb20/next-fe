@@ -66,6 +66,7 @@ export default function ProductShopView() {
   const [accumulatedProducts, setAccumulatedProducts] = useState<IProductItem[]>([]);
   const isFirstLoad = useRef(true);
   const hasLoadedOnce = useRef(false);
+  const shouldResetRef = useRef(false);
 
   const [activeFilters, setActiveFilters] = useState<Partial<UserQueryParams>>({
     page: 1,
@@ -76,7 +77,7 @@ export default function ProductShopView() {
 
   // Reset acumulado cuando cambia sort
   useEffect(() => {
-    setAccumulatedProducts([]);
+    shouldResetRef.current = true;
     isFirstLoad.current = true;
     setActiveFilters((prev) => ({
       ...prev,
@@ -89,7 +90,7 @@ export default function ProductShopView() {
   // Reset acumulado cuando cambian filtros
   useEffect(() => {
     if (isFirstLoad.current) return;
-    setAccumulatedProducts([]);
+    shouldResetRef.current = true;
     setActiveFilters((prev) => ({ ...prev, page: 1 }));
   }, [filters]);
 
@@ -100,7 +101,8 @@ export default function ProductShopView() {
   useEffect(() => {
     if (!products?.payload) return;
     hasLoadedOnce.current = true;
-    if (activeFilters.page === 1) {
+    if (shouldResetRef.current) {
+      shouldResetRef.current = false;
       setAccumulatedProducts(products.payload);
       isFirstLoad.current = false;
     } else {
@@ -110,7 +112,7 @@ export default function ProductShopView() {
         return [...prev, ...newItems];
       });
     }
-  }, [products?.payload, activeFilters.page]);
+  }, [products?.payload]);
 
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
 
