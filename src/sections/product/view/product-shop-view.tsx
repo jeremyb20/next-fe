@@ -29,7 +29,7 @@ import {
   PRODUCT_COLOR_OPTIONS,
   PRODUCT_GENDER_OPTIONS,
   PRODUCT_RATING_OPTIONS,
-  PRODUCT_CATEGORY_OPTIONS,
+  PRODUCT_CATEGORY_GROUP_OPTIONS,
 } from '@/_mock';
 
 import ProductList from '../product-list';
@@ -158,7 +158,10 @@ export default function ProductShopView() {
           colorOptions={PRODUCT_COLOR_OPTIONS}
           ratingOptions={PRODUCT_RATING_OPTIONS}
           genderOptions={PRODUCT_GENDER_OPTIONS}
-          categoryOptions={['all', ...PRODUCT_CATEGORY_OPTIONS]}
+          categoryOptions={[
+            'all',
+            ...PRODUCT_CATEGORY_GROUP_OPTIONS.flatMap((g) => g.classify),
+          ]}
         />
 
         <ProductSort
@@ -176,7 +179,7 @@ export default function ProductShopView() {
       onFilters={handleFilters}
       canReset={canReset}
       onResetFilters={handleResetFilters}
-      results={products?.pagination?.total || 0}
+      results={dataFiltered.length}
     />
   );
 

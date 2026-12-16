@@ -42,14 +42,14 @@ export default function ProductSort({ sort, onSort, sortOptions }: Props) {
       >
         {t('Sort By')}:
         <Box component="span" sx={{ ml: 0.5, fontWeight: 'fontWeightBold' }}>
-          {sortLabel}
+          {sortLabel ? t(sortLabel) : ''}
         </Box>
       </Button>
 
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
-        sx={{ width: 140 }}
+        sx={{ width: 180 }}
       >
         {sortOptions.map((option) => (
           <MenuItem

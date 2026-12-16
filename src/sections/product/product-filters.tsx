@@ -148,7 +148,7 @@ export default function ProductFilters({
               onClick={() => handleFilterGender(option.label)}
             />
           }
-          label={option.label}
+          label={t(option.label)}
         />
       ))}
     </Stack>
@@ -168,7 +168,7 @@ export default function ProductFilters({
               onClick={() => handleFilterCategory(option)}
             />
           }
-          label={option}
+          label={option === 'all' ? t('All') : t(option)}
           sx={{
             ...(option === 'all' && {
               textTransform: 'capitalize',

@@ -10,7 +10,14 @@ export const PRODUCT_GENDER_OPTIONS = [
   { label: 'All pets', value: 'All pets' },
 ];
 
-export const PRODUCT_CATEGORY_OPTIONS = ['Shose', 'Apparel', 'Accessories'];
+export const PRODUCT_CATEGORY_OPTIONS = [
+  'ID Tags & Plaques',
+  'Collars & Harnesses',
+  'Toys',
+  'Food & Nutrition',
+  'Grooming & Hygiene',
+  'Apparel & Accessories',
+];
 
 export const PRODUCT_RATING_OPTIONS = [
   'up4Star',

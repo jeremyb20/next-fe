@@ -77,7 +77,7 @@ export default function ProductFiltersResult({
             {filters.gender.map((item) => (
               <Chip
                 key={item}
-                label={item}
+                label={t(item)}
                 size="small"
                 onDelete={() => handleRemoveGender(item)}
               />
@@ -89,7 +89,7 @@ export default function ProductFiltersResult({
           <Block label={`${t('Category')}:`}>
             <Chip
               size="small"
-              label={filters.category}
+              label={t(filters.category)}
               onDelete={handleRemoveCategory}
             />
           </Block>
