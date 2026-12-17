@@ -20,6 +20,7 @@ import {
 
 import Label from '@/components/label';
 import { paths } from '@/routes/paths';
+import { DOMAIN } from '@/config-global';
 import { countries } from '@/assets/data';
 import Iconify from '@/components/iconify';
 import { useRouter } from '@/routes/hooks';
@@ -153,7 +154,14 @@ export default function ProductDetailsSummary({
       itemType="https://schema.org/Offer"
     >
       <meta itemProp="priceCurrency" content="CRC" />
-      <meta itemProp="availability" content={available > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'} />
+      <meta
+        itemProp="availability"
+        content={
+          available > 0
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock'
+        }
+      />
       {price && (
         <Box
           component="span"
@@ -404,7 +412,11 @@ export default function ProductDetailsSummary({
   );
 
   const renderSubDescription = (
-    <Typography variant="body2" sx={{ color: 'text.secondary' }} itemProp="description">
+    <Typography
+      variant="body2"
+      sx={{ color: 'text.secondary' }}
+      itemProp="description"
+    >
       {subDescription}
     </Typography>
   );
@@ -474,6 +486,7 @@ export default function ProductDetailsSummary({
 
         // Mensaje base
         let message = `*${t('PRODUCT INQUIRY')}*\n\n`;
+        const shareUrl = `${DOMAIN}/${lng}/product-page/${product.code}`;
 
         // Información básica
         message += `*${t('Product')}:* ${product.name}\n`;
@@ -489,12 +502,12 @@ export default function ProductDetailsSummary({
 
         // Especificaciones seleccionadas
         message += `\n*${t('My selections')}:*\n`;
-        message += `• ${t('Size')}: ${values.size}\n`;
+        message += `• ${t('Size')}: ${t(values.size)}\n`;
         message += `• ${t('Quantity')}: ${values.quantity}\n`;
 
         // Enlace a la página y imagen
         message += `\n*${t('Links')}:*\n`;
-        message += `• ${t('Product link')}: ${window.location.href}\n`;
+        message += `• ${t('Product link')}: ${shareUrl}\n`;
 
         // Pregunta final
         message += `\n${t('Could you confirm if it is available with these characteristics?')}`;

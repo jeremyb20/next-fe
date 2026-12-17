@@ -120,16 +120,6 @@ export default function ProductDetailsCarousel({ product }: Props) {
         ref={carouselLarge.carouselRef}
       >
         {slides.map((slide, index) => (
-          // <Image
-          //   key={slide.src}
-          //   alt={slide.alt}
-          //   src={slide.src}
-          //   ratio="1/1"
-          //   onClick={() => lightbox.onOpen(slide.src)}
-          //   sx={{ cursor: 'zoom-in' }}
-          //   priority={index === 0}
-          //   {...(index === 0 && { itemProp: 'image' })}
-          // />
           <Image
             key={slide.src}
             alt={slide.alt}
@@ -137,15 +127,8 @@ export default function ProductDetailsCarousel({ product }: Props) {
             ratio="1/1"
             onClick={() => lightbox.onOpen(slide.src)}
             sx={{ cursor: 'zoom-in' }}
-            // ❌ Quitar: priority={index === 0}
-            // ✅ Usar explícitamente:
-            {...(index === 0
-              ? {
-                  loading: 'eager' as const,
-                  fetchPriority: 'high' as const,
-                  itemProp: 'image',
-                }
-              : { loading: 'lazy' as const })}
+            priority={index === 0}
+            {...(index === 0 && { itemProp: 'image' })}
           />
         ))}
       </Carousel>
