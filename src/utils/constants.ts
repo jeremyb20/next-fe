@@ -350,3 +350,12 @@ export const getTranslationKey = (status: string): string => {
   };
   return statusMap[status] || status;
 };
+
+export const isBirthday = (birthDate?: string) => {
+  if (!birthDate) return false;
+  const today = new Date();
+  const birth = new Date(birthDate);
+  return (
+    today.getMonth() === birth.getMonth() && today.getDate() === birth.getDate()
+  );
+};

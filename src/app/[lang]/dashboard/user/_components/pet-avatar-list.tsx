@@ -11,6 +11,7 @@ import {
 // components/pets/pet-avatar-list.tsx
 import { IPetProfile } from '@/types/api';
 import Iconify from '@/components/iconify';
+import { isBirthday } from '@/utils/constants';
 import { ALLOW_MAX_PETS_BY_USER } from '@/config-global';
 import { useTranslation } from '@/hooks/use-translation';
 
@@ -36,7 +37,11 @@ export function PetAvatarList({
 
   // Función para determinar la variante del Badge según el estado
   const getBadgeVariant = (pet: IPetProfile): 'dot' | 'standard' => {
-    if (pet.petStatus === 'deceased' || pet.petStatus === 'lost') {
+    if (
+      pet.petStatus === 'deceased' ||
+      pet.petStatus === 'lost' ||
+      isBirthday(pet.birthDate)
+    ) {
       return 'standard';
     }
     return 'dot';
@@ -60,6 +65,24 @@ export function PetAvatarList({
 
   // Función para determinar el contenido del Badge según el estado de la mascota
   const getBadgeContent = (pet: IPetProfile) => {
+    if (isBirthday(pet.birthDate)) {
+      return (
+        <Iconify
+          icon="noto:birthday-cake"
+          width={22}
+          sx={{
+            position: 'absolute',
+            bottom: -10,
+            right: -9,
+            bgcolor: 'background.paper',
+            borderRadius: '50%',
+            p: '2px',
+            border: '2px solid white',
+          }}
+        />
+      );
+    }
+
     if (pet.petStatus === 'deceased') {
       return (
         <Iconify
@@ -140,6 +163,8 @@ export function PetAvatarList({
 
   // Función para obtener el tooltip según el estado
   const getTooltipTitle = (pet: IPetProfile): string => {
+    if (isBirthday(pet.birthDate))
+      return `🎂 ${pet.petName} (${t('Birthday today!')})`;
     const statusMessages: Record<string, string> = {
       active: pet.petName,
       inactive: `${pet.petName} (Inactivo)`,
@@ -304,7 +329,8 @@ export function PetAvatarList({
                 '& .MuiBadge-badge': {
                   border: '2px solid white',
                   ...((pet.petStatus === 'deceased' ||
-                    pet.petStatus === 'lost') && {
+                    pet.petStatus === 'lost' ||
+                    isBirthday(pet.birthDate)) && {
                     bgcolor: 'transparent',
                     p: 0,
                     minWidth: 'auto',

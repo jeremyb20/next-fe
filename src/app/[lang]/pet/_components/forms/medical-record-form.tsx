@@ -479,7 +479,7 @@ export default function MedicalRecordForm({
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <DatePicker
-                  label={fieldLabels.dateLabel}
+                  label={t(fieldLabels.dateLabel)}
                   value={field.value ? new Date(field.value) : null}
                   onChange={(newValue) => {
                     field.onChange(newValue ? newValue.toISOString() : '');
@@ -503,7 +503,7 @@ export default function MedicalRecordForm({
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <DatePicker
-                    label={fieldLabels.nextDateLabel}
+                    label={t(fieldLabels.nextDateLabel)}
                     value={field.value ? new Date(field.value) : null}
                     onChange={(newValue) => {
                       field.onChange(newValue ? newValue.toISOString() : '');
@@ -521,7 +521,7 @@ export default function MedicalRecordForm({
             )}
 
             {type === 'medical_visit' ? (
-              <RHFSelect name="reasonForVisit" label={fieldLabels.nameLabel}>
+              <RHFSelect name="reasonForVisit" label={t(fieldLabels.nameLabel)}>
                 {fieldLabels.nameOptions.map((option) => (
                   <MenuItem key={option.value} value={option.value}>
                     {option.label}
@@ -531,7 +531,7 @@ export default function MedicalRecordForm({
             ) : (
               <RHFAutocomplete
                 name={type === 'vaccine' ? 'vaccineName' : 'dewormerName'}
-                label={fieldLabels.nameLabel}
+                label={t(fieldLabels.nameLabel)}
                 options={fieldLabels.nameOptions.map((option) => option.label)}
                 freeSolo
                 renderOption={(props, option) => (

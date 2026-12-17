@@ -119,7 +119,7 @@ export default function UserPetCardsView() {
         onPetEdit={handlePetEdit}
         onViewDetails={handlePetViewDetails}
         onAddMore={() => registerPetModal.onTrue()}
-        emptyMessage="No se encontraron mascotas"
+        emptyMessage="No pets found"
         refetch={refetch}
       />
 

@@ -22,8 +22,43 @@ export const PetAvatarWithBadge = ({
   onClick,
   allowOpacity = true,
 }: PetAvatarWithBadgeProps) => {
+  const isBirthday = pet.birthDate
+    ? (() => {
+        const today = new Date();
+        const birth = new Date(pet.birthDate);
+        return (
+          today.getMonth() === birth.getMonth() &&
+          today.getDate() === birth.getDate()
+        );
+      })()
+    : false;
+
   // Determinar configuración según estado
   const getBadgeConfig = () => {
+    if (isBirthday) {
+      return {
+        variant: 'standard' as const,
+        color: 'default' as const,
+        badgeContent: (
+          <Iconify
+            icon="noto:birthday-cake"
+            width={22}
+            sx={{
+              position: 'absolute',
+              bottom: -10,
+              right: -9,
+              bgcolor: 'background.paper',
+              borderRadius: '50%',
+              p: '2px',
+              border: '2px solid white',
+            }}
+          />
+        ),
+        avatarOpacity: 1,
+        avatarFilter: 'none',
+      };
+    }
+
     switch (pet.petStatus) {
       case 'deceased':
         return {
@@ -137,6 +172,12 @@ export const PetAvatarWithBadge = ({
       sx={{
         '& .MuiBadge-badge': {
           border: '2px solid white',
+          ...(isBirthday && {
+            bgcolor: 'transparent',
+            p: 0,
+            minWidth: 'auto',
+            height: 'auto',
+          }),
           ...(pet.petStatus === 'deceased' && {
             bgcolor: 'transparent',
             p: 0,

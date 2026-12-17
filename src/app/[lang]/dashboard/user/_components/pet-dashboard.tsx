@@ -13,6 +13,7 @@ import MedicalRecordForm from '@/app/[lang]/pet/_components/forms/medical-record
 
 import { PetAvatarList } from './pet-avatar-list';
 import { PetDetailsCard } from './pet-details-card';
+import PetDetailsSkeleton from './pet-details-skeleton';
 
 interface PetDashboardProps {
   isFetching: boolean;
@@ -114,6 +115,26 @@ export function PetDashboard({
       else router.replace(pathname);
     }
   }, [usersData, selectedPetId, router, pathname]);
+
+  if (isFetching && !usersData) {
+    return (
+      <Grid container spacing={3}>
+        <Grid size={{ xs: 12 }}>
+          <Box sx={{ borderRadius: 3 }}>
+            <PetAvatarList
+              pets={[]}
+              onSelectPet={() => {}}
+              maxPets={maxPets}
+              isFetching
+            />
+          </Box>
+        </Grid>
+        <Grid size={{ xs: 12 }}>
+          <PetDetailsSkeleton />
+        </Grid>
+      </Grid>
+    );
+  }
 
   if (!usersData || usersData.length === 0) {
     return (
