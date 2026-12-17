@@ -116,7 +116,22 @@ export default async function ProductDetailsPage({ params }: Props) {
   const data = await getProductData(code);
 
   if (data.success && data.payload) {
-    return <ProductShopDetailsView id={code} product={data.payload} />;
+    const firstImage = data.payload.images?.[0]?.imageURL;
+
+    return (
+      <>
+        {/* Preload explícito en el HTML inicial */}
+        {firstImage && (
+          <link
+            rel="preload"
+            href={firstImage}
+            as="image"
+            fetchPriority="high"
+          />
+        )}
+        <ProductShopDetailsView id={code} product={data.payload} />
+      </>
+    );
   }
 
   notFound();
