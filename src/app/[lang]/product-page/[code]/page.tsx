@@ -6,7 +6,7 @@ import { IProductItem } from '@/types/product';
 import { DOMAIN, HOST_API } from '@/config-global';
 import { ProductShopDetailsView } from '@/sections/product/view';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 interface ProductApiResponse {
   success: boolean;
@@ -25,7 +25,7 @@ async function getProductData(code: string): Promise<ProductApiResponse> {
   try {
     const url = `${HOST_API}${endpoints.petsmarket.getProductPublishedByCode}?code=${encodeURIComponent(code)}`;
     const response = await fetch(url, {
-      cache: 'no-store',
+      next: { revalidate: 3600 },
       headers: { 'Content-Type': 'application/json' },
     });
 
@@ -52,8 +52,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!data.success || !data.payload) {
     return {
-      title: language === 'en' ? 'Product not found | Plaquitas CR' : 'Producto no encontrado | Plaquitas CR',
-      description: language === 'en' ? 'The requested product was not found.' : 'El producto solicitado no fue encontrado.',
+      title:
+        language === 'en'
+          ? 'Product not found | Plaquitas CR'
+          : 'Producto no encontrado | Plaquitas CR',
+      description:
+        language === 'en'
+          ? 'The requested product was not found.'
+          : 'El producto solicitado no fue encontrado.',
       metadataBase: new URL(DOMAIN),
       alternates: { canonical: canonicalUrl },
       robots: { index: false, follow: true },
@@ -80,7 +86,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: baseTitle,
       description,
-      images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: product.name }] : undefined,
+      images: imageUrl
+        ? [{ url: imageUrl, width: 1200, height: 630, alt: product.name }]
+        : undefined,
       type: 'website',
       url: canonicalUrl,
       siteName: 'Plaquitas CR',
@@ -95,7 +103,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     other: {
       'og:price:amount': price.toFixed(2),
       'og:price:currency': 'CRC',
-      'product:availability': (Number(product.available) || 0) > 0 ? 'InStock' : 'OutOfStock',
+      'product:availability':
+        (Number(product.available) || 0) > 0 ? 'InStock' : 'OutOfStock',
       'product:condition': 'new',
       'product:brand': 'Plaquitas CR',
     },
