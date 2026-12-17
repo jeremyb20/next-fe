@@ -5,14 +5,14 @@ import { endpoints } from '@/utils/axios';
 import { IProductItem } from '@/types/product';
 import { DOMAIN, HOST_API } from '@/config-global';
 
-const baseUrl = DOMAIN;
+const baseUrl = (DOMAIN || 'https://plaquitascr.com').replace(/\/$/, '');
 
 async function fetchAllProducts(): Promise<IProductItem[]> {
   try {
     const response = await fetch(
       `${HOST_API}${endpoints.petsmarket.listPublished}`,
       {
-        next: { revalidate: 3600 },
+        next: { revalidate: 600 },
         headers: { 'Content-Type': 'application/json' },
       }
     );
@@ -32,8 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: 'about-us', priority: 0.8, changefreq: 'weekly' as const },
     { path: 'contact-us', priority: 0.8, changefreq: 'weekly' as const },
     { path: 'faqs', priority: 0.7, changefreq: 'weekly' as const },
-    { path: 'sign-in', priority: 0.6, changefreq: 'monthly' as const },
-    { path: 'sign-up', priority: 0.6, changefreq: 'monthly' as const },
   ];
 
   const urls: MetadataRoute.Sitemap = [];
@@ -53,16 +51,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await fetchAllProducts();
   for (const p of products) {
     if (!p.code) continue;
+
+    // Extrae imageURL de cada objeto en p.images
+    const galleryUrls = Array.isArray(p.images)
+      ? p.images.map((img) => img.imageURL).filter(Boolean)
+      : [];
+
+    // Combina coverUrl + galería sin repetir la primera imagen y valida que sean URLs completas
+    const uniqueImages = Array.from(
+      new Set(
+        [p.coverUrl, ...galleryUrls].filter(
+          (url): url is string =>
+            typeof url === 'string' && url.startsWith('http')
+        )
+      )
+    );
+
     urls.push({
       url: `${baseUrl}/es/product-page/${p.code}`,
       lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
+      ...(uniqueImages.length > 0 && { images: uniqueImages }),
     });
-  }
-
-  if (process.env.NODE_ENV === 'development') {
-    console.log(`Sitemap generado: ${urls.length} URLs`);
   }
 
   return urls;
