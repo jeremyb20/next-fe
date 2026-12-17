@@ -297,7 +297,7 @@ export default function ProductDetailsSummary({
 
   const renderColorOptions = (
     <Stack direction="row">
-      <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
+      <Typography variant="subtitle2" component="span" sx={{ flexGrow: 1 }}>
         {t('Color')}
       </Typography>
 
@@ -318,7 +318,7 @@ export default function ProductDetailsSummary({
 
   const renderSizeOptions = (
     <Stack direction="row">
-      <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
+      <Typography variant="subtitle2" component="span" sx={{ flexGrow: 1 }}>
         {t('Size')}
       </Typography>
 
@@ -351,7 +351,7 @@ export default function ProductDetailsSummary({
 
   const renderQuantity = (
     <Stack direction="row">
-      <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
+      <Typography variant="subtitle2" component="span" sx={{ flexGrow: 1 }}>
         {t('Quantity')}
       </Typography>
 
