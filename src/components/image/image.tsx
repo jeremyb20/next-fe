@@ -10,7 +10,7 @@ import { ImageProps } from './types';
 
 declare module 'react' {
   interface ImgHTMLAttributes<T> {
-    fetchpriority?: 'high' | 'low' | 'auto';
+    fetchPriority?: 'high' | 'low' | 'auto';
   }
 }
 
@@ -110,7 +110,7 @@ const Image = forwardRef<HTMLSpanElement, ImageProps>(
         src={optimizedSrc as string}
         srcSet={srcSet}
         sizes={sizes}
-        fetchpriority="high"
+        fetchPriority="high"
         decoding="sync"
         style={imgStyles}
       />
