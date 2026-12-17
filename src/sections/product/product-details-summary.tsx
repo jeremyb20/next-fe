@@ -247,7 +247,7 @@ export default function ProductDetailsSummary({
                 <Component
                   url={
                     typeof window !== 'undefined'
-                      ? `${window.location.origin}/${lng}/product/${product.productId}`
+                      ? `${window.location.origin}/${lng}/product-page/${product.code}`
                       : ''
                   }
                   {...(props as any)}
