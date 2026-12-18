@@ -22,49 +22,53 @@ export default function HeaderSimple() {
   const theme = useTheme();
 
   const offsetTop = useOffSetTop(HEADER.H_DESKTOP);
-  const { t } = useTranslation();
+  const { t, mounted } = useTranslation();
 
   return (
-    <AppBar>
-      <Toolbar
-        sx={{
-          justifyContent: 'space-between',
-          height: {
-            xs: HEADER.H_MOBILE,
-            md: HEADER.H_DESKTOP,
-          },
-          transition: theme.transitions.create(['height'], {
-            easing: theme.transitions.easing.easeInOut,
-            duration: theme.transitions.duration.shorter,
-          }),
-          ...(offsetTop && {
-            ...bgBlur({
-              color: theme.palette.background.default,
-            }),
-            height: {
-              md: HEADER.H_DESKTOP_OFFSET,
-            },
-          }),
-        }}
-      >
-        <Logo />
-
-        <Stack direction="row" alignItems="center" spacing={1}>
-          <SettingsButton />
-          <LanguagePopover />
-
-          <Link
-            href={paths.faqs}
-            component={RouterLink}
-            color="inherit"
-            sx={{ typography: 'subtitle2' }}
+    <>
+      {mounted && (
+        <AppBar>
+          <Toolbar
+            sx={{
+              justifyContent: 'space-between',
+              height: {
+                xs: HEADER.H_MOBILE,
+                md: HEADER.H_DESKTOP,
+              },
+              transition: theme.transitions.create(['height'], {
+                easing: theme.transitions.easing.easeInOut,
+                duration: theme.transitions.duration.shorter,
+              }),
+              ...(offsetTop && {
+                ...bgBlur({
+                  color: theme.palette.background.default,
+                }),
+                height: {
+                  md: HEADER.H_DESKTOP_OFFSET,
+                },
+              }),
+            }}
           >
-            {t('Need help?')}
-          </Link>
-        </Stack>
-      </Toolbar>
+            <Logo />
 
-      {offsetTop && <HeaderShadow />}
-    </AppBar>
+            <Stack direction="row" alignItems="center" spacing={1}>
+              <SettingsButton />
+              <LanguagePopover />
+
+              <Link
+                href={paths.faqs}
+                component={RouterLink}
+                color="inherit"
+                sx={{ typography: 'subtitle2' }}
+              >
+                {t('Need help?')}
+              </Link>
+            </Stack>
+          </Toolbar>
+
+          {offsetTop && <HeaderShadow />}
+        </AppBar>
+      )}
+    </>
   );
 }

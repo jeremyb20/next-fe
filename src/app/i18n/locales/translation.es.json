@@ -1315,5 +1315,9 @@
   "Price: High - Low": "Precio: Mayor a menor",
   "Price: Low - High": "Precio: Menor a mayor",
   "Rating": "Calificación",
-  "No more products": "No hay más productos"
+  "No more products": "No hay más productos",
+  "Recording your location...": "Registrando tu ubicación...",
+  "Hi, I'm interested in activating the digital ID for my pet. Could you help me? 🐾": "Hola, me interesa activar la cédula digital para mi mascota. ¿Podrían ayudarme? 🐾",
+  "Map not available": "Mapa no disponible",
+  "Your browser does not support WebGL, required to display the map.": "Tu navegador no soporta WebGL, necesario para mostrar el mapa."
 }

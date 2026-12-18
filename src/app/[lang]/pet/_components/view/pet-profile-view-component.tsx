@@ -334,6 +334,7 @@ export default function PetProfileViewComponent({
                     {user?.email && (
                       <IconButton
                         onClick={redirectBack}
+                        aria-label="Redirect History"
                         sx={{
                           position: 'absolute',
                           top: 16,
@@ -973,7 +974,9 @@ export default function PetProfileViewComponent({
                                             />
                                           }
                                           href={`https://wa.me/${PHONE_SUPPORT}?text=${encodeURIComponent(
-                                            'Hola, me interesa activar la cédula digital para mi mascota. ¿Podrían ayudarme? 🐾'
+                                            t(
+                                              "Hi, I'm interested in activating the digital ID for my pet. Could you help me? 🐾"
+                                            )
                                           )}`}
                                           target="_blank"
                                           rel="noopener noreferrer"
@@ -1019,7 +1022,7 @@ export default function PetProfileViewComponent({
                                 >
                                   <Chip
                                     onClick={(e) => e.stopPropagation()}
-                                    label="Inactiva"
+                                    label={t('Inactive')}
                                     size="small"
                                     sx={{ mt: 0.5, fontWeight: 500 }}
                                     color="default"
@@ -1034,7 +1037,7 @@ export default function PetProfileViewComponent({
                                 </Tooltip>
                               ) : (
                                 <Chip
-                                  label="Activa"
+                                  label={t('Active')}
                                   size="small"
                                   sx={{ mt: 0.5, fontWeight: 500 }}
                                   color="success"
@@ -1095,7 +1098,6 @@ export default function PetProfileViewComponent({
                                 fontWeight={600}
                                 sx={{
                                   mb: 0.5,
-                                  color: 'warning.dark', // 🔥 Resaltar el título
                                 }}
                               >
                                 {t('Digital ID not activated')}
@@ -1169,7 +1171,9 @@ export default function PetProfileViewComponent({
                                 <Iconify icon="mdi:whatsapp" width={18} />
                               }
                               href={`https://wa.me/${PHONE_SUPPORT}?text=${encodeURIComponent(
-                                'Hola, me interesa activar la cédula digital para mi mascota. ¿Podrían ayudarme? 🐾'
+                                t(
+                                  "Hi, I'm interested in activating the digital ID for my pet. Could you help me? 🐾"
+                                )
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -1327,7 +1331,7 @@ export default function PetProfileViewComponent({
                   {canShowLocationInfo && (
                     <Box
                       sx={{
-                        maxHeight: isMobile ? '85vh' : '55vh',
+                        maxHeight: isMobile ? '85vh' : '75vh',
                         overflow: 'auto',
                       }}
                     >
@@ -1403,7 +1407,9 @@ export default function PetProfileViewComponent({
         >
           <Paper sx={{ p: 4, borderRadius: 3, textAlign: 'center' }}>
             <CircularProgress size={48} sx={{ mb: 2 }} />
-            <Typography variant="body1">Recording your location...</Typography>
+            <Typography variant="body1">
+              {t('Recording your location...')}
+            </Typography>
           </Paper>
         </Box>
       )}

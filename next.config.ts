@@ -47,12 +47,15 @@ const nextConfig: NextConfig = {
       '@mui/material',
       '@mui/icons-material',
       '@mui/lab',
+      '@iconify/react',
+      'framer-motion',
       'lodash',
       'date-fns',
+      'yet-another-react-lightbox', // Muy común en vistas de detalle de producto
+      'embla-carousel-react',
     ],
     scrollRestoration: true,
   },
-
   // Modularize imports
   // modularizeImports: {
   //   '@mui/icons-material': {

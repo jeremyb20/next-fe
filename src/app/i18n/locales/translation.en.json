@@ -1315,5 +1315,9 @@
   "Price: High - Low": "Price: High - Low",
   "Price: Low - High": "Price: Low - High",
   "Rating": "Rating",
-  "No more products": "No more products"
+  "No more products": "No more products",
+  "Recording your location...": "Recording your location...",
+  "Hi, I'm interested in activating the digital ID for my pet. Could you help me? 🐾": "Hi, I'm interested in activating the digital ID for my pet. Could you help me? 🐾",
+  "Map not available": "Map not available",
+  "Your browser does not support WebGL, required to display the map.": "Your browser does not support WebGL, required to display the map."
 }

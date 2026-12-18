@@ -131,6 +131,8 @@ export default function PetLocationMap({
   const [address, setAddress] = useState(initialLocation?.address || '');
   const [mapsDialogOpen, setMapsDialogOpen] = useState(false);
 
+  const [webglSupported, setWebglSupported] = useState(true);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
@@ -218,13 +220,28 @@ export default function PetLocationMap({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    const map = new MLMap({
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (!gl) {
+      setWebglSupported(false);
+      return;
+    }
+
+    let map: MLMap;
+    try {
+      map = new MLMap({
       container: containerRef.current,
       style: initialStyleRef.current,
       center: initialCenterRef.current,
       zoom: 15,
       attributionControl: false,
     });
+
+    } catch (e) {
+      console.error('Map initialization error:', e);
+      setWebglSupported(false);
+      return;
+    }
 
     mapRef.current = map;
 
@@ -465,6 +482,38 @@ export default function PetLocationMap({
       address: '',
     });
   }, [onLocationChange]);
+
+  if (!webglSupported) {
+    return (
+      <Box
+        sx={{
+          height: 500,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 1,
+          border: '1px solid',
+          borderColor: 'divider',
+          borderRadius: 1,
+          bgcolor: 'background.neutral',
+          p: 3,
+          textAlign: 'center',
+        }}
+      >
+        <Iconify icon="mdi:map-marker-off" width={48} sx={{ color: 'text.disabled' }} />
+        <Typography variant="subtitle1">{t('Map not available')}</Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t('Your browser does not support WebGL, required to display the map.')}
+        </Typography>
+        {markerPosition && (
+          <Typography variant="caption" sx={{ fontFamily: 'monospace', mt: 1 }}>
+            📍 {markerPosition[0].toFixed(6)}, {markerPosition[1].toFixed(6)}
+          </Typography>
+        )}
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ position: 'relative' }}>

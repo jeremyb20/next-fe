@@ -32,6 +32,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: 'about-us', priority: 0.8, changefreq: 'weekly' as const },
     { path: 'contact-us', priority: 0.8, changefreq: 'weekly' as const },
     { path: 'faqs', priority: 0.7, changefreq: 'weekly' as const },
+    {
+      path: 'terms-and-conditions',
+      priority: 0.7,
+      changefreq: 'weekly' as const,
+    },
+    {
+      path: 'privacy-policy',
+      priority: 0.7,
+      changefreq: 'weekly' as const,
+    },
+    {
+      path: 'product-page',
+      priority: 0.7,
+      changefreq: 'weekly' as const,
+    },
+    { path: 'personalizar', priority: 0.7, changefreq: 'monthly' as const },
   ];
 
   const urls: MetadataRoute.Sitemap = [];
@@ -52,12 +68,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const p of products) {
     if (!p.code) continue;
 
-    // Extrae imageURL de cada objeto en p.images
     const galleryUrls = Array.isArray(p.images)
       ? p.images.map((img) => img.imageURL).filter(Boolean)
       : [];
 
-    // Combina coverUrl + galería sin repetir la primera imagen y valida que sean URLs completas
     const uniqueImages = Array.from(
       new Set(
         [p.coverUrl, ...galleryUrls].filter(
@@ -67,13 +81,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
     );
 
-    urls.push({
-      url: `${baseUrl}/es/product-page/${p.code}`,
-      lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-      ...(uniqueImages.length > 0 && { images: uniqueImages }),
-    });
+    for (const lang of languages) {
+      urls.push({
+        url: `${baseUrl}/${lang}/product-page/${p.code}`,
+        lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
+        changeFrequency: 'weekly',
+        priority: 0.9,
+        ...(uniqueImages.length > 0 && { images: uniqueImages }),
+      });
+    }
   }
 
   return urls;

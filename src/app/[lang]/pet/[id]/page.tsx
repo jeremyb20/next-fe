@@ -82,13 +82,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         alternates: {
           canonical: `/${lang}/pet/${id}`,
           languages: {
-            'x-default': `/${lang}/pet/${id}`,
-            es: `/${lang}/pet/${id}`,
+            'x-default': `/es/pet/${id}`,
+            es: `/es/pet/${id}`,
             en: `/en/pet/${id}`,
-            ar: `/ar/pet/${id}`,
-            fr: `/fr/pet/${id}`,
-            vi: `/vi/pet/${id}`,
-            zh: `/zh/pet/${id}`,
           },
         },
       };
