@@ -166,7 +166,7 @@ export default function UserTableRow({
               (option) => option.value === userStatus.toString()
             )?.color as LabelColor
           }
-          sx={{ textTransform: 'capitalize' }}
+          // sx={{ textTransform: 'capitalize' }}
         >
           {userStatus &&
             t(
@@ -198,7 +198,7 @@ export default function UserTableRow({
             }
           />
         </IconButton>
-        <Tooltip title="Quick Edit" placement="top" arrow>
+        <Tooltip title={t('Quick Edit')} placement="top" arrow>
           <IconButton
             color={quickEdit.value ? 'inherit' : 'default'}
             onClick={quickEdit.onTrue}
@@ -206,13 +206,6 @@ export default function UserTableRow({
             <Iconify icon="solar:pen-bold" />
           </IconButton>
         </Tooltip>
-
-        <IconButton
-          color={popover.open ? 'inherit' : 'default'}
-          onClick={popover.onOpen}
-        >
-          <Iconify icon="eva:more-vertical-fill" />
-        </IconButton>
       </TableCell>
 
       {/* UserQuickEditForm dentro del TableRow está bien porque usa useBoolean */}
@@ -277,7 +270,7 @@ export default function UserTableRow({
                     </Stack>
 
                     <ListItemText
-                      primary="Birth Date"
+                      primary={t('Birth Date')}
                       secondary={fDate(item.birthDate) || 'N/A'}
                       primaryTypographyProps={{
                         typography: 'body2',
@@ -291,7 +284,7 @@ export default function UserTableRow({
                     />
 
                     <ListItemText
-                      primary="Digital Id Active"
+                      primary={t('Digital Id Active')}
                       secondary={
                         item.isDigitalIdentificationActive ? 'Yes' : 'No'
                       }
@@ -307,7 +300,7 @@ export default function UserTableRow({
                     />
 
                     <ListItemText
-                      primary="Last Update"
+                      primary={t('Last Update')}
                       secondary={`${fDate(item.updatedAt)} ${fTime(
                         item.updatedAt
                       )}`}
@@ -323,7 +316,7 @@ export default function UserTableRow({
                     />
 
                     <ListItemText
-                      primary="Phone"
+                      primary={t('Phone')}
                       secondary={item.phone || 'N/A'}
                       primaryTypographyProps={{
                         typography: 'body2',
@@ -337,7 +330,7 @@ export default function UserTableRow({
                     />
 
                     <ListItemText
-                      primary="Register Location"
+                      primary={t('Register Location')}
                       secondary={
                         item.petViewCounter
                           ? item.petViewCounter.length || 'N/A'
@@ -354,7 +347,7 @@ export default function UserTableRow({
                       }}
                     />
                     <ListItemText
-                      primary="Code ID"
+                      primary={t('Code ID')}
                       secondary={
                         <Box
                           sx={{
@@ -442,7 +435,7 @@ export default function UserTableRow({
           sx={{ color: 'error.main' }}
         >
           <Iconify icon="solar:trash-bin-trash-bold" />
-          Delete
+          {t('Delete')}
         </MenuItem>
 
         <MenuItem
@@ -452,18 +445,18 @@ export default function UserTableRow({
           }}
         >
           <Iconify icon="solar:eye-bold" />
-          View
+          {t('View')}
         </MenuItem>
       </CustomPopover>
 
       <ConfirmDialog
         open={confirm.value}
         onClose={confirm.onFalse}
-        title="Delete"
-        content="Are you sure want to delete?"
+        title={t('Delete')}
+        content={t('Are you sure want to delete?')}
         action={
           <Button variant="contained" color="error" onClick={onDeleteRow}>
-            Delete
+            {t('Delete')}
           </Button>
         }
       />

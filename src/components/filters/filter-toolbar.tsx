@@ -16,6 +16,7 @@ import {
 } from '@mui/material';
 
 import Iconify from '@/components/iconify';
+import { useTranslation } from '@/hooks/use-translation';
 
 interface FilterToolbarProps {
   filters: any;
@@ -50,6 +51,7 @@ export default function FilterToolbar({
 }: FilterToolbarProps) {
   const [localFilters, setLocalFilters] = useState(filters);
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+  const { t } = useTranslation();
   const [filterVisibility, setFilterVisibility] = useState<FilterVisibility>(
     () => {
       const initialVisibility: FilterVisibility = {};
@@ -130,7 +132,9 @@ export default function FilterToolbar({
             onChange={(e) =>
               handleLocalFilterChange(config.key, e.target.value)
             }
-            placeholder={config.placeholder}
+            placeholder={
+              config.placeholder ? t(config.placeholder) : config.placeholder
+            }
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
@@ -184,7 +188,7 @@ export default function FilterToolbar({
           >
             {config.options?.map((option) => (
               <MenuItem key={option.value} value={option.value}>
-                {option.label}
+                {t(option.label)}
               </MenuItem>
             ))}
           </TextField>
@@ -223,7 +227,7 @@ export default function FilterToolbar({
         }}
       >
         <Typography variant="h6" sx={{ mb: 2 }}>
-          Mostrar Filtros
+          {t('Show Filters')}
         </Typography>
 
         <FormGroup>
@@ -240,7 +244,7 @@ export default function FilterToolbar({
                     color="primary"
                   />
                 }
-                label={config.label}
+                label={t(config.label)}
                 labelPlacement="start"
                 sx={{
                   justifyContent: 'space-between',
@@ -258,7 +262,7 @@ export default function FilterToolbar({
 
         <Box sx={{ mt: 2, pt: 2, borderTop: 1, borderColor: 'divider' }}>
           <Button fullWidth variant="outlined" onClick={handlePopoverClose}>
-            Cerrar
+            {t('Close')}
           </Button>
         </Box>
       </Popover>
@@ -302,7 +306,7 @@ export default function FilterToolbar({
               startIcon={<Iconify icon="eva:search-fill" />}
               sx={{ flex: 1 }}
             >
-              Buscar
+              {t('Search')}
             </Button>
             <Button
               variant="outlined"
@@ -312,7 +316,7 @@ export default function FilterToolbar({
               startIcon={<Iconify icon="eva:trash-2-outline" />}
               sx={{ flex: 1 }}
             >
-              Limpiar
+              {t('Clear')}
             </Button>
 
             <Button
@@ -328,7 +332,7 @@ export default function FilterToolbar({
               startIcon={<Iconify icon="eva:close-circle-outline" />}
               sx={{ flex: 1 }}
             >
-              Close All
+              {t('Close All')}
             </Button>
           </Stack>
         )}

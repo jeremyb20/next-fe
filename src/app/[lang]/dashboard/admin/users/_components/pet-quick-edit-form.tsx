@@ -38,6 +38,7 @@ import CardComponent from '@/sections/_examples/card-component';
 import CustomPopover, { usePopover } from '@/components/custom-popover';
 import { useCreateGenericMutation } from '@/hooks/user-generic-mutation';
 import { parseWeight, BreedOptions, GENDER_OPTIONS } from '@/utils/constants';
+import PetLocationMap from '@/app/[lang]/pet/_components/locations/pet-location-map';
 import {
   getPhoneHelperText,
   getPhonePlaceholder,
@@ -112,6 +113,18 @@ export default function PetQuickEditForm({
     currentPet?.photo || null
   );
   const [photoIdToDelete, setPhotoIdToDelete] = useState<string | null>(null);
+
+  const [petLocation, setPetLocation] = useState({
+    lat: currentPet?.lat || '',
+    lng: currentPet?.lng || '',
+    address: currentPet?.address || '',
+  });
+
+  const [selectAllPermissions, setSelectAllPermissions] = useState({
+    owner: false,
+    pet: false,
+    veterinarian: false,
+  });
 
   // Función para manejar la subida de foto
   const handleDropPetPhoto = useCallback(
@@ -251,6 +264,10 @@ export default function PetQuickEditForm({
       showFavoriteActivities:
         currentPet?.permissions?.showFavoriteActivities ?? true,
       showLocationInfo: currentPet?.permissions?.showLocationInfo ?? true,
+      showLocationConsent: currentPet?.permissions?.showLocationConsent ?? true,
+      showBreedInfo: currentPet?.permissions?.showBreedInfo ?? true,
+      showWeightInfo: currentPet?.permissions?.showWeightInfo ?? true,
+      showGenderInfo: currentPet?.permissions?.showGenderInfo ?? true,
       isDigitalIdentificationActive:
         currentPet?.isDigitalIdentificationActive || false,
       notes: currentPet?.notes || '',
@@ -260,10 +277,6 @@ export default function PetQuickEditForm({
       rewardAmount: currentPet?.petStatusReport.rewardAmount || '',
       isMicrochipped: currentPet?.petStatusReport.isMicrochipped || false,
       microchipNumber: currentPet?.petStatusReport.microchipNumber || '',
-      showLocationConsent: currentPet?.permissions?.showLocationConsent ?? true,
-      showBreedInfo: currentPet?.permissions?.showBreedInfo ?? true,
-      showWeightInfo: currentPet?.permissions?.showWeightInfo ?? true,
-      showGenderInfo: currentPet?.permissions?.showGenderInfo ?? true,
     };
   }, [currentPet]);
 
@@ -288,6 +301,31 @@ export default function PetQuickEditForm({
     setWeightUnit(unit);
   };
 
+  const handleSelectAll = (
+    section: 'owner' | 'pet' | 'veterinarian',
+    isChecked: boolean
+  ) => {
+    setSelectAllPermissions((prev) => ({ ...prev, [section]: isChecked }));
+    if (section === 'owner') {
+      setValue('showPhoneInfo', isChecked);
+      setValue('showEmailInfo', isChecked);
+      setValue('showOwnerPetName', isChecked);
+    } else if (section === 'pet') {
+      setValue('showBirthDate', isChecked);
+      setValue('showFavoriteActivities', isChecked);
+      setValue('showHealthAndRequirements', isChecked);
+      setValue('showAddressInfo', isChecked);
+      setValue('showLocationInfo', isChecked);
+      setValue('showLocationConsent', isChecked);
+      setValue('showBreedInfo', isChecked);
+      setValue('showWeightInfo', isChecked);
+      setValue('showGenderInfo', isChecked);
+    } else if (section === 'veterinarian') {
+      setValue('showVeterinarianContact', isChecked);
+      setValue('showPhoneVeterinarian', isChecked);
+    }
+  };
+
   const onSubmit = async (data: PetFormValues) => {
     try {
       const weightWithUnit = data.weight ? `${data.weight} ${weightUnit}` : '';
@@ -296,6 +334,8 @@ export default function PetQuickEditForm({
         ...data,
         id: currentPet?._id,
         weight: weightWithUnit,
+        lat: petLocation.lat,
+        lng: petLocation.lng,
         genderSelected: data.genderSelected,
 
         // Si el usuario eliminó la foto, agregar flag para eliminar
@@ -307,6 +347,7 @@ export default function PetQuickEditForm({
         // Estructura para las permissions
         permissions: {
           showPhoneInfo: data.showPhoneInfo,
+          showEmailInfo: data.showEmailInfo,
           showOwnerPetName: data.showOwnerPetName,
           showBirthDate: data.showBirthDate,
           showAddressInfo: data.showAddressInfo,
@@ -318,6 +359,7 @@ export default function PetQuickEditForm({
           showLocationConsent: data.showLocationConsent,
           showBreedInfo: data.showBreedInfo,
           showWeightInfo: data.showWeightInfo,
+          showGenderInfo: data.showGenderInfo,
         },
         petStatusReport: {
           lostDate: data.lostDate || undefined,
@@ -360,7 +402,7 @@ export default function PetQuickEditForm({
       );
     } catch (error) {
       console.error(error);
-      enqueueSnackbar('Error updating pet', { variant: 'error' });
+      enqueueSnackbar(t('Error updating pet'), { variant: 'error' });
     }
   };
   // Reemplaza useMemo por useEffect para weightUnit
@@ -377,6 +419,11 @@ export default function PetQuickEditForm({
   useEffect(() => {
     if (open && currentPet) {
       methods.reset(defaultValues);
+      setPetLocation({
+        lat: currentPet.lat || '',
+        lng: currentPet.lng || '',
+        address: currentPet.address || '',
+      });
     }
   }, [open, currentPet, methods, defaultValues]);
 
@@ -404,7 +451,7 @@ export default function PetQuickEditForm({
     >
       <DialogTitle>
         <Stack direction="row" alignItems="center" spacing={2}>
-          Edit {currentPet?.petName}
+          {t('Edit')} {t(currentPet?.petName ?? '')}
           {petStatus && (
             <Alert
               variant="outlined"
@@ -416,7 +463,7 @@ export default function PetQuickEditForm({
                     : 'info'
               }
             >
-              {petStatus.label}
+              {t(petStatus.label)}
             </Alert>
           )}
         </Stack>
@@ -453,19 +500,19 @@ export default function PetQuickEditForm({
               {
                 id: 0,
                 value: 'information',
-                label: 'Information',
+                label: t('Information'),
                 icon: 'solar:user-rounded-linear',
               },
               {
                 id: 1,
                 value: 'permissions',
-                label: 'Permissions',
+                label: t('Permissions'),
                 icon: 'solar:shield-keyhole-linear',
               },
               {
                 id: 2,
                 value: 'location',
-                label: 'Location',
+                label: t('Pet Location'),
                 icon: 'solar:point-on-map-outline',
               },
             ].map((tab) => (
@@ -489,7 +536,7 @@ export default function PetQuickEditForm({
               >
                 <Stack>
                   <UploadAvatar
-                    file={currentPet?.photo}
+                    file={petPhotoPreview || currentPet?.photo || null}
                     onDrop={handleDropPetPhoto}
                     onDelete={handleRemovePetPhoto}
                     validator={(fileData) => {
@@ -503,8 +550,9 @@ export default function PetQuickEditForm({
                       if (!allowedTypes.includes(fileData.type)) {
                         return {
                           code: 'invalid-file-type',
-                          message:
-                            'Only JPEG, JPG, PNG or GIF images are allowed',
+                          message: t(
+                            'Only JPEG, JPG, PNG or GIF images are allowed'
+                          ),
                         };
                       }
 
@@ -552,7 +600,7 @@ export default function PetQuickEditForm({
                   <RHFSwitch
                     name="isDigitalIdentificationActive"
                     labelPlacement="start"
-                    label="Digital ID Active"
+                    label={t('Digital ID Active')}
                     sx={{
                       justifyContent: 'space-between',
                       flexDirection: 'row-reverse',
@@ -561,7 +609,7 @@ export default function PetQuickEditForm({
                     }}
                   />
                 )}
-                <RHFSelect name="petStatus" label="Status">
+                <RHFSelect name="petStatus" label={t('Current Status')}>
                   {PET_STATUS_OPTIONS.map((status) => (
                     <MenuItem key={status.value} value={status.value}>
                       {t(status.label)}
@@ -682,7 +730,8 @@ export default function PetQuickEditForm({
                 {/* <RHFTextField name="breed" label="Breed" /> */}
                 <RHFAutocomplete
                   name="breed"
-                  label="Raza de la mascota"
+                  label={t('Breed')}
+                  placeholder={t('Choose breed')}
                   options={BreedOptions.todos}
                   getOptionLabel={(option: OptionType | string) => {
                     if (typeof option === 'string') {
@@ -724,7 +773,7 @@ export default function PetQuickEditForm({
                 />
                 <RHFTextField
                   name="weight"
-                  label="Weight"
+                  label={t('Weight')}
                   type="number"
                   inputProps={{ step: '0.1' }} // Para permitir decimales
                   InputProps={{
@@ -761,7 +810,7 @@ export default function PetQuickEditForm({
                   render={({ field }) => (
                     <DatePicker
                       views={['year', 'month', 'day']}
-                      label="Year and Month"
+                      label={t('Birth Date')}
                       minDate={new Date('2000-03-01')}
                       maxDate={new Date()}
                       value={field.value ? new Date(field.value) : null}
@@ -776,10 +825,10 @@ export default function PetQuickEditForm({
                     />
                   )}
                 />
-                <RHFTextField name="ownerPetName" label="Owner Name" />
+                <RHFTextField name="ownerPetName" label={t('Owner Name')} />
                 <RHFTextField
                   name="phone"
-                  label="Phone"
+                  label={t('Phone Number')}
                   placeholder={getPhonePlaceholder(
                     currentUser?.profile?.country || '',
                     'Phone number'
@@ -841,23 +890,23 @@ export default function PetQuickEditForm({
                 </CustomPopover>
                 <RHFTextField
                   name="favoriteActivities"
-                  label="Favorite Activities"
+                  label={t('Favorite Activities')}
                   multiline
                   rows={2}
                 />
                 <RHFTextField
                   name="healthAndRequirements"
-                  label="Health & Requirements"
+                  label={t('Health & Requirements')}
                   multiline
                   rows={2}
                 />
                 <RHFTextField
                   name="veterinarianContact"
-                  label="Veterinarian Name"
+                  label={t('Veterinarian Name')}
                 />
                 <RHFTextField
                   name="phoneVeterinarian"
-                  label="Veterinarian Phone"
+                  label={t('Veterinarian Phone')}
                   placeholder={getPhonePlaceholder(
                     currentUser?.profile?.country || '',
                     'Veterinarian Phone'
@@ -899,7 +948,14 @@ export default function PetQuickEditForm({
 
                 <RHFTextField
                   name="address"
-                  label="Address"
+                  label={t('Address')}
+                  multiline
+                  rows={2}
+                  sx={{ gridColumn: '1 / -1' }}
+                />
+                <RHFTextField
+                  name="notes"
+                  label={t('Notes')}
                   multiline
                   rows={2}
                   sx={{ gridColumn: '1 / -1' }}
@@ -913,19 +969,42 @@ export default function PetQuickEditForm({
               rowGap={3}
               columnGap={2}
               display="grid"
-              gridTemplateColumns={{
-                xs: 'repeat(1, 1fr)',
-                sm: 'repeat(2, 1fr)',
-              }}
+              gridTemplateColumns={{ xs: 'repeat(1, 1fr)' }}
             >
               <Stack
                 spacing={1.5}
                 sx={{ p: 3, borderRadius: 2, bgcolor: 'background.neutral' }}
               >
-                <Typography variant="h6" sx={{ mb: 2 }}>
-                  Contact Information
-                </Typography>
-
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  sx={{ mb: 2 }}
+                >
+                  <Typography variant="h6">
+                    {t('Contact Information')}
+                  </Typography>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={() =>
+                      handleSelectAll('owner', !selectAllPermissions.owner)
+                    }
+                    startIcon={
+                      <Iconify
+                        icon={
+                          selectAllPermissions.owner
+                            ? 'mdi:checkbox-marked'
+                            : 'mdi:checkbox-blank-outline'
+                        }
+                      />
+                    }
+                  >
+                    {selectAllPermissions.owner
+                      ? t('Unselect All')
+                      : t('Select All')}
+                  </Button>
+                </Stack>
                 <RHFSwitch
                   name="showPhoneInfo"
                   labelPlacement="start"
@@ -937,7 +1016,17 @@ export default function PetQuickEditForm({
                     mx: 0,
                   }}
                 />
-
+                <RHFSwitch
+                  name="showEmailInfo"
+                  labelPlacement="start"
+                  label="Show Email Info"
+                  sx={{
+                    justifyContent: 'space-between',
+                    flexDirection: 'row-reverse',
+                    width: '100%',
+                    mx: 0,
+                  }}
+                />
                 <RHFSwitch
                   name="showOwnerPetName"
                   labelPlacement="start"
@@ -949,7 +1038,6 @@ export default function PetQuickEditForm({
                     mx: 0,
                   }}
                 />
-
                 <RHFSwitch
                   name="showAddressInfo"
                   labelPlacement="start"
@@ -961,7 +1049,6 @@ export default function PetQuickEditForm({
                     mx: 0,
                   }}
                 />
-
                 <RHFSwitch
                   name="showLocationInfo"
                   labelPlacement="start"
@@ -979,10 +1066,34 @@ export default function PetQuickEditForm({
                 spacing={1.5}
                 sx={{ p: 3, borderRadius: 2, bgcolor: 'background.neutral' }}
               >
-                <Typography variant="h6" sx={{ mb: 2 }}>
-                  Pet Information
-                </Typography>
-
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  sx={{ mb: 2 }}
+                >
+                  <Typography variant="h6">{t('Pet Information')}</Typography>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={() =>
+                      handleSelectAll('pet', !selectAllPermissions.pet)
+                    }
+                    startIcon={
+                      <Iconify
+                        icon={
+                          selectAllPermissions.pet
+                            ? 'mdi:checkbox-marked'
+                            : 'mdi:checkbox-blank-outline'
+                        }
+                      />
+                    }
+                  >
+                    {selectAllPermissions.pet
+                      ? t('Unselect All')
+                      : t('Select All')}
+                  </Button>
+                </Stack>
                 <RHFSwitch
                   name="showBirthDate"
                   labelPlacement="start"
@@ -994,7 +1105,6 @@ export default function PetQuickEditForm({
                     mx: 0,
                   }}
                 />
-
                 <RHFSwitch
                   name="showFavoriteActivities"
                   labelPlacement="start"
@@ -1006,11 +1116,54 @@ export default function PetQuickEditForm({
                     mx: 0,
                   }}
                 />
-
                 <RHFSwitch
                   name="showHealthAndRequirements"
                   labelPlacement="start"
                   label="Show Health & Requirements"
+                  sx={{
+                    justifyContent: 'space-between',
+                    flexDirection: 'row-reverse',
+                    width: '100%',
+                    mx: 0,
+                  }}
+                />
+                <RHFSwitch
+                  name="showLocationConsent"
+                  labelPlacement="start"
+                  label="Show Consent Location Information"
+                  sx={{
+                    justifyContent: 'space-between',
+                    flexDirection: 'row-reverse',
+                    width: '100%',
+                    mx: 0,
+                  }}
+                />
+                <RHFSwitch
+                  name="showBreedInfo"
+                  labelPlacement="start"
+                  label="Show Breed Information"
+                  sx={{
+                    justifyContent: 'space-between',
+                    flexDirection: 'row-reverse',
+                    width: '100%',
+                    mx: 0,
+                  }}
+                />
+                <RHFSwitch
+                  name="showWeightInfo"
+                  labelPlacement="start"
+                  label="Show Weight Information"
+                  sx={{
+                    justifyContent: 'space-between',
+                    flexDirection: 'row-reverse',
+                    width: '100%',
+                    mx: 0,
+                  }}
+                />
+                <RHFSwitch
+                  name="showGenderInfo"
+                  labelPlacement="start"
+                  label="Show Gender Information"
                   sx={{
                     justifyContent: 'space-between',
                     flexDirection: 'row-reverse',
@@ -1024,10 +1177,39 @@ export default function PetQuickEditForm({
                 spacing={1.5}
                 sx={{ p: 3, borderRadius: 2, bgcolor: 'background.neutral' }}
               >
-                <Typography variant="h6" sx={{ mb: 2 }}>
-                  Veterinarian Information
-                </Typography>
-
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  sx={{ mb: 2 }}
+                >
+                  <Typography variant="h6">
+                    {t('Veterinarian Information')}
+                  </Typography>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={() =>
+                      handleSelectAll(
+                        'veterinarian',
+                        !selectAllPermissions.veterinarian
+                      )
+                    }
+                    startIcon={
+                      <Iconify
+                        icon={
+                          selectAllPermissions.veterinarian
+                            ? 'mdi:checkbox-marked'
+                            : 'mdi:checkbox-blank-outline'
+                        }
+                      />
+                    }
+                  >
+                    {selectAllPermissions.veterinarian
+                      ? t('Unselect All')
+                      : t('Select All')}
+                  </Button>
+                </Stack>
                 <RHFSwitch
                   name="showVeterinarianContact"
                   labelPlacement="start"
@@ -1039,7 +1221,6 @@ export default function PetQuickEditForm({
                     mx: 0,
                   }}
                 />
-
                 <RHFSwitch
                   name="showPhoneVeterinarian"
                   labelPlacement="start"
@@ -1052,49 +1233,30 @@ export default function PetQuickEditForm({
                   }}
                 />
               </Stack>
-
-              <Stack
-                spacing={1.5}
-                sx={{ p: 3, borderRadius: 2, bgcolor: 'background.neutral' }}
-              >
-                <Typography variant="h6" sx={{ mb: 2 }}>
-                  Social Media
+            </Box>
+          </TabPanel>
+          <TabPanel value={tabValue} index={2}>
+            <Box
+              sx={{ maxHeight: isMobile ? '85vh' : '55vh', overflow: 'auto' }}
+            >
+              <Stack spacing={3}>
+                <Typography variant="h6">📍 {t('Pet Location')}</Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {t(
+                    'Click on the map to set your pet location or search for an address'
+                  )}
                 </Typography>
 
-                <RHFSwitch
-                  name="showLinkTwitter"
-                  labelPlacement="start"
-                  label="Show Twitter Link"
-                  sx={{
-                    justifyContent: 'space-between',
-                    flexDirection: 'row-reverse',
-                    width: '100%',
-                    mx: 0,
-                  }}
-                />
-
-                <RHFSwitch
-                  name="showLinkFacebook"
-                  labelPlacement="start"
-                  label="Show Facebook Link"
-                  sx={{
-                    justifyContent: 'space-between',
-                    flexDirection: 'row-reverse',
-                    width: '100%',
-                    mx: 0,
-                  }}
-                />
-
-                <RHFSwitch
-                  name="showLinkInstagram"
-                  labelPlacement="start"
-                  label="Show Instagram Link"
-                  sx={{
-                    justifyContent: 'space-between',
-                    flexDirection: 'row-reverse',
-                    width: '100%',
-                    mx: 0,
-                  }}
+                <PetLocationMap
+                  initialLocation={petLocation}
+                  onLocationChange={(loc) =>
+                    setPetLocation({
+                      lat: loc.lat,
+                      lng: loc.lng,
+                      address: loc.address ?? '',
+                    })
+                  }
+                  readOnly={false}
                 />
               </Stack>
             </Box>
@@ -1104,7 +1266,7 @@ export default function PetQuickEditForm({
 
       <DialogActions>
         <Button variant="outlined" onClick={onClose}>
-          Cancel
+          {t('Cancel')}
         </Button>
 
         <Button
@@ -1113,7 +1275,7 @@ export default function PetQuickEditForm({
           variant="contained"
           loading={isSubmitting}
         >
-          Update Pet
+          {t('Update Pet')}
         </Button>
       </DialogActions>
     </Dialog>

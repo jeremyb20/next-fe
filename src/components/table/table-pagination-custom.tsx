@@ -6,6 +6,8 @@ import TablePagination, {
   TablePaginationProps,
 } from '@mui/material/TablePagination';
 
+import { useTranslation } from '@/hooks/use-translation';
+
 import { ROWS_PER_PAGE_OPTIONS } from '../filters/filter-constants';
 
 // ----------------------------------------------------------------------
@@ -23,17 +25,21 @@ export default function TablePaginationCustom({
   sx,
   ...other
 }: Props & TablePaginationProps) {
+  const { t } = useTranslation();
   return (
     <Box sx={{ position: 'relative', ...sx }}>
       <TablePagination
-        rowsPerPageOptions={rowsPerPageOptions}
         component="div"
+        rowsPerPageOptions={rowsPerPageOptions}
+        labelRowsPerPage={t('Rows per page')}
+        labelDisplayedRows={({ from, to, count }) =>
+          `${from}-${to} ${t('of')} ${count}`
+        }
         {...other}
         sx={{
           borderTopColor: 'transparent',
         }}
       />
-
       {onChangeDense && (
         <FormControlLabel
           label="Dense"

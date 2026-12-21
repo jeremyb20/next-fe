@@ -173,7 +173,7 @@ export default function UserQuickEditModalForm({
       enqueueSnackbar(t('Update success!'));
     } catch (error) {
       console.error(error);
-      enqueueSnackbar('Error updating user', { variant: 'error' });
+      enqueueSnackbar(t('Error updating user'), { variant: 'error' });
     }
   });
 
@@ -188,7 +188,7 @@ export default function UserQuickEditModalForm({
       }}
     >
       <FormProvider methods={methods} onSubmit={onSubmit}>
-        <DialogTitle>Quick Update</DialogTitle>
+        <DialogTitle>{t('Quick Update')}</DialogTitle>
 
         <DialogContent>
           <Alert
@@ -196,7 +196,9 @@ export default function UserQuickEditModalForm({
             severity={userStatus?.color || 'info'}
             sx={{ mb: 3 }}
           >
-            Account is {userStatus?.label} for confirmation
+            {t('Account is {{label}} for confirmation', {
+              label: t(userStatus?.label),
+            })}
           </Alert>
 
           <Box
@@ -208,36 +210,36 @@ export default function UserQuickEditModalForm({
               sm: 'repeat(2, 1fr)',
             }}
           >
-            <RHFSelect name="status" label="Status">
+            <RHFSelect name="status" label={t('Status')}>
               {USER_STATUS_OPTIONS.map((status) => (
                 <MenuItem key={status.value} value={status.value}>
-                  {status.label}
+                  {t(status.label)}
                 </MenuItem>
               ))}
             </RHFSelect>
-            <RHFSelect name="role" label="Role">
+            <RHFSelect name="role" label={t('Role')}>
               {USER_ROLE_OPTIONS.map((status) => (
                 <MenuItem key={status.value} value={status.value}>
-                  {status.label}
+                  {t(status.label)}
                 </MenuItem>
               ))}
             </RHFSelect>
 
-            <RHFTextField name="email" label="Email Address" />
-            <RHFTextField name="name" label="Full Name" />
+            <RHFTextField name="email" label={t('Email Address')} />
+            <RHFTextField name="name" label={t('Full Name')} />
 
             <RHFAutocomplete
               name="country"
               type="country"
-              label="Country"
-              placeholder="Choose a country"
+              label={t('Country')}
+              placeholder={t('Choose a country')}
               fullWidth
               options={countries.map((option) => option.label)}
               getOptionLabel={(option) => option}
             />
             <RHFTextField
               name="phone"
-              label="Phone Number"
+              label={t('Phone Number')}
               placeholder={getPhonePlaceholder(watchCountry, 'Phone number')}
               helperText={getPhoneHelperText(watchCountry, watchPhone, t)}
               InputProps={{
@@ -270,7 +272,7 @@ export default function UserQuickEditModalForm({
               }}
             />
 
-            <RHFTextField name="address" label="Address" />
+            <RHFTextField name="address" label={t('Address')} />
 
             <Box sx={{ display: { xs: 'none', sm: 'block' } }} />
           </Box>
@@ -278,11 +280,11 @@ export default function UserQuickEditModalForm({
 
         <DialogActions>
           <Button variant="outlined" onClick={onClose}>
-            Cancel
+            {t('Cancel')}
           </Button>
 
           <Button type="submit" variant="contained" loading={isSubmitting}>
-            Update
+            {t('Update')}
           </Button>
         </DialogActions>
       </FormProvider>
