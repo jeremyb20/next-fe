@@ -28,6 +28,7 @@ import { openLink, getUserRoleFromState } from '@/utils/constants';
 import CustomPopover, { usePopover } from '@/components/custom-popover';
 import { USER_STATUS_OPTIONS } from '@/components/filters/filter-constants';
 import { AvatarWithSkeleton } from '@/components/avatar/avatar-with-skeleton';
+import RegisterPetByAdminModal from '@/app/[lang]/pet/_components/modals/register-pet-by-admin-modal';
 
 import PetQuickEditForm from './pet-quick-edit-form';
 import UserQuickEditForm from './user-quick-edit-form';
@@ -66,6 +67,7 @@ export default function UserTableRow({
 
   const quickEdit = useBoolean();
   const petQuickEdit = useBoolean();
+  const addPetModal = useBoolean();
 
   const { copy } = useCopyToClipboard();
 
@@ -198,6 +200,11 @@ export default function UserTableRow({
             }
           />
         </IconButton>
+        <Tooltip title={t('Add Pet')} placement="top" arrow>
+          <IconButton color="default" onClick={addPetModal.onTrue}>
+            <Iconify icon="solar:add-circle-bold" />
+          </IconButton>
+        </Tooltip>
         <Tooltip title={t('Quick Edit')} placement="top" arrow>
           <IconButton
             color={quickEdit.value ? 'inherit' : 'default'}
@@ -218,6 +225,8 @@ export default function UserTableRow({
       />
     </TableRow>
   );
+
+  // RegisterPetByAdminModal is rendered outside the TableRow to avoid DOM nesting issues
 
   const renderSecondary = (
     <TableRow>
@@ -410,6 +419,13 @@ export default function UserTableRow({
     <>
       {renderPrimary}
       {renderSecondary}
+
+      <RegisterPetByAdminModal
+        open={addPetModal.value}
+        onClose={addPetModal.onFalse}
+        currentUser={row}
+        refetch={refetch}
+      />
 
       {/* PetQuickEditForm también usa useBoolean ahora */}
       <PetQuickEditForm

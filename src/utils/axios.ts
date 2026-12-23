@@ -65,6 +65,7 @@ export const endpoints = {
       getUserGrowth: '/api/admin/users/getUserGrowth',
       getPetStats: '/api/admin/users/getPetStats',
       getPetGrowth: '/api/admin/users/getPetGrowth',
+      addPetForAdmin: '/api/admin/addPetForAdmin',
     },
     product: {
       list: '/api/admin/product/list',
