@@ -211,7 +211,9 @@ export function AuthProvider({ children }: Props) {
           throw new Error('Network error. Please try again.');
         } else {
           // Algo pasó al configurar la petición
-          throw new Error(error.message || 'An error occurred');
+          throw new Error(
+            error.message || 'There was an error, please try again later.'
+          );
         }
       }
     },
@@ -290,7 +292,9 @@ export function AuthProvider({ children }: Props) {
         } else if (error.request) {
           throw new Error('Network error. Please try again.');
         } else {
-          throw new Error(error.message || 'An error occurred');
+          throw new Error(
+            error.message || 'There was an error, please try again later.'
+          );
         }
       }
     },

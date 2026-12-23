@@ -1349,5 +1349,11 @@
   "Account is {{label}} for confirmation": "La cuenta está {{label}} para confirmación",
   "Email Address": "Correo Electrónico",
   "Role": "Rol",
-  "Error updating user": "Error al actualizar el usuario"
+  "Error updating user": "Error al actualizar el usuario",
+  "500 Internal Server Error": "500 Error interno del servidor",
+  "There was an error, please try again later.": "Ha ocurrido un inconveniente, por favor intentelo más tarde.",
+  "Veterinaries": "Veterinarias",
+  "Promotions": "Promociones",
+  "Feedback": "Feedback",
+  "Pet Tags": "Plaquitas Perzonalizadas"
 }

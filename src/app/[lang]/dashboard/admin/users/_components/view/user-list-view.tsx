@@ -18,7 +18,6 @@ import { useRouter } from '@/routes/hooks';
 import useIPInfo from '@/hooks/use-ip-info';
 import Scrollbar from '@/components/scrollbar';
 import { useBoolean } from '@/hooks/use-boolean';
-import { RouterLink } from '@/routes/components';
 import { useSnackbar } from '@/components/snackbar';
 import EmptyContent from '@/components/empty-content';
 import { useTranslation } from '@/hooks/use-translation';
@@ -104,7 +103,6 @@ export default function UserListView() {
     data: usersData,
     isFetching,
     isError,
-    error,
     refetch,
   } = useGetAllRegisteredUsers(activeFilters);
 
@@ -215,15 +213,15 @@ export default function UserListView() {
     return (
       <EmptyContent
         filled
-        title={`${error?.message}`}
+        title={`${t('There was an error, please try again later.')}`}
         action={
           <Button
-            component={RouterLink}
-            href={paths.dashboard.admin.usersAdmin}
-            startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+            variant="outlined"
             sx={{ mt: 3 }}
+            onClick={() => refetch()}
+            startIcon={<Iconify icon="solar:refresh-bold" />}
           >
-            {t('Back to List')}
+            {t('Refresh')}
           </Button>
         }
         sx={{ py: 10 }}
@@ -242,7 +240,7 @@ export default function UserListView() {
               href: paths.dashboard.root,
             },
             {
-              name: t('Users'),
+              name: t('Users List'),
               href: paths.dashboard.user.root,
             },
             { name: t('List') },

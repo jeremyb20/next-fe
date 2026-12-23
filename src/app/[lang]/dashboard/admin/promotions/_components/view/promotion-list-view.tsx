@@ -26,7 +26,6 @@ import { IPromotions } from '@/types/api';
 import { useRouter } from '@/routes/hooks';
 import Iconify from '@/components/iconify';
 import Scrollbar from '@/components/scrollbar';
-import { RouterLink } from '@/routes/components';
 import { useBoolean } from '@/hooks/use-boolean';
 import { useSnackbar } from '@/components/snackbar';
 import EmptyContent from '@/components/empty-content';
@@ -121,7 +120,6 @@ export default function PromotionsListView() {
     data: promotionsData,
     isFetching,
     isError,
-    error,
     refetch,
   } = useGetAllPromotionsList(activeFilters);
 
@@ -287,15 +285,15 @@ export default function PromotionsListView() {
     return (
       <EmptyContent
         filled
-        title={`${error?.message || 'Error loading promotions'}`}
+        title={`${t('There was an error, please try again later.')}`}
         action={
           <Button
-            component={RouterLink}
-            href={paths.dashboard.admin.promotions}
-            startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+            variant="outlined"
             sx={{ mt: 3 }}
+            onClick={() => refetch()}
+            startIcon={<Iconify icon="solar:refresh-bold" />}
           >
-            {t('Back to List')}
+            {t('Refresh')}
           </Button>
         }
         sx={{ py: 10 }}

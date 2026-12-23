@@ -100,7 +100,6 @@ export default function ProductListView() {
     data: ProductData,
     isFetching,
     isError,
-    error,
     refetch,
   } = useGetAllProductList(activeFilters);
 
@@ -220,15 +219,15 @@ export default function ProductListView() {
     return (
       <EmptyContent
         filled
-        title={`${error?.message}`}
+        title={`${t('There was an error, please try again later.')}`}
         action={
           <Button
-            component={RouterLink}
-            href={paths.dashboard.admin.usersAdmin}
-            startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+            variant="outlined"
             sx={{ mt: 3 }}
+            onClick={() => refetch()}
+            startIcon={<Iconify icon="solar:refresh-bold" />}
           >
-            {t('Back to List')}
+            {t('Refresh')}
           </Button>
         }
         sx={{ py: 10 }}
@@ -244,7 +243,7 @@ export default function ProductListView() {
           links={[
             { name: t('Dashboard'), href: paths.dashboard.root },
             {
-              name: t('Product'),
+              name: t('Product Management'),
               href: paths.dashboard.product.root,
             },
             { name: t('List') },

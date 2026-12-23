@@ -96,7 +96,7 @@ export default function JwtRegisterView() {
     email: '',
     password: '',
     phone: '',
-    country: '',
+    country: 'Costa Rica',
   };
 
   const methods = useForm({

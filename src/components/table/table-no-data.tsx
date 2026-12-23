@@ -2,6 +2,8 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import { Theme, SxProps } from '@mui/material/styles';
 
+import { useTranslation } from '@/hooks/use-translation';
+
 import EmptyContent from '../empty-content';
 
 // ----------------------------------------------------------------------
@@ -12,13 +14,14 @@ type Props = {
 };
 
 export default function TableNoData({ notFound, sx }: Props) {
+  const { t } = useTranslation();
   return (
     <TableRow>
       {notFound ? (
         <TableCell colSpan={12}>
           <EmptyContent
             filled
-            title="No Data"
+            title={t('No Data')}
             sx={{
               py: 10,
               ...sx,

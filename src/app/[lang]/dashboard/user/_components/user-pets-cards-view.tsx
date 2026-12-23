@@ -1,10 +1,11 @@
 'use client';
 
 import { useSnackbar } from 'notistack';
+import { Container } from '@mui/material';
 import { useState, useCallback } from 'react';
-import { Card, Alert, Container } from '@mui/material';
 
 import { paths } from '@/routes/paths';
+import Page500 from '@/sections/error/500-view';
 import { IUser, IPetProfile } from '@/types/api';
 import { useBoolean } from '@/hooks/use-boolean';
 import { useTranslation } from '@/hooks/use-translation';
@@ -50,7 +51,6 @@ export default function UserPetCardsView() {
     data: usersData,
     isFetching,
     isError,
-    error,
     refetch,
   } = useGetAllPetsByUser(activeFilters);
 
@@ -84,13 +84,7 @@ export default function UserPetCardsView() {
   );
 
   if (isError) {
-    return (
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-        <Card sx={{ p: 3 }}>
-          <Alert severity="error"> {t(error?.message)}</Alert>
-        </Card>
-      </Container>
-    );
+    return <Page500 />;
   }
 
   return (

@@ -1350,5 +1350,11 @@
   "Account is {{label}} for confirmation": "Account is {{label}} for confirmation",
   "Email Address": "Email Address",
   "Role": "Role",
-  "Error updating user": "Error updating user"
+  "Error updating user": "Error updating user",
+  "500 Internal Server Error": "500 Internal Server Error",
+  "There was an error, please try again later.": "There was an error, please try again later.",
+  "Veterinaries": "Veterinaries",
+  "Promotions": "Promotions",
+  "Feedback": "Feedback",
+  "Pet Tags": "Pet Tags"
 }

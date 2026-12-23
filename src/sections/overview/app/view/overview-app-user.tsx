@@ -6,7 +6,6 @@ import {
   Box,
   Card,
   Grid,
-  Alert,
   Paper,
   Avatar,
   Container,
@@ -18,6 +17,7 @@ import {
 import { IUser } from '@/types/api';
 import { paths } from '@/routes/paths';
 import { useRouter } from '@/routes/hooks';
+import Page500 from '@/sections/error/500-view';
 import { useBoolean } from '@/hooks/use-boolean';
 import { useRedirect } from '@/hooks/use-redirect';
 import { useSnackbar } from '@/components/snackbar';
@@ -60,7 +60,6 @@ export default function OverviewAppUser() {
     data: appointments,
     isFetching: isLoading,
     isError: isMedicalError,
-    error: medicalError,
   } = useGetUserUpcomingAppointments(activeFilters);
 
   const { data: promotionsData } = useGetActivePromotions();
@@ -69,7 +68,6 @@ export default function OverviewAppUser() {
     data: statsData,
     isFetching,
     isError,
-    error,
     refetch,
   } = useGetUserPetStats();
 
@@ -88,12 +86,8 @@ export default function OverviewAppUser() {
     handleRedirect(paths.dashboard.user.pets);
   }, [handleRedirect]);
 
-  if (!user) {
-    return (
-      <Box sx={{ p: 3 }}>
-        <Alert severity="error">{t('Error loading user data')}</Alert>
-      </Box>
-    );
+  if (!user || isError || isMedicalError) {
+    return <Page500 />;
   }
 
   const comingSoon = (
@@ -275,57 +269,41 @@ export default function OverviewAppUser() {
           </Grid>
 
           <Grid size={{ xs: 12 }}>
-            {isError ? (
-              <Box sx={{ p: 3 }}>
-                <Alert severity="error">
-                  {t(error?.message || 'Error loading pets')}
-                </Alert>
-              </Box>
-            ) : (
-              <Card>
-                <CardContent>
-                  <Typography
-                    variant="subtitle1"
-                    fontWeight={600}
-                    sx={{ mb: 1.5 }}
-                  >
-                    📈 {t('Stadistics')}
-                  </Typography>
-                  <StatisticsCards
-                    petsCount={statsData?.petsCount || 0}
-                    vaccinationsCount={statsData?.vaccinationsCount || 0}
-                    appointmentsCount={statsData?.appointmentsCount || 0}
-                    vetVisitsCount={statsData?.vetVisitsCount || 0}
-                    petsNeedingVaccination={
-                      statsData?.petsNeedingVaccination || 0
-                    }
-                    upcomingAppointments={statsData?.upcomingAppointments || 0}
-                    isLoading={isFetching}
-                  />
-                </CardContent>
-              </Card>
-            )}
+            <Card>
+              <CardContent>
+                <Typography
+                  variant="subtitle1"
+                  fontWeight={600}
+                  sx={{ mb: 1.5 }}
+                >
+                  📈 {t('Stadistics')}
+                </Typography>
+                <StatisticsCards
+                  petsCount={statsData?.petsCount || 0}
+                  vaccinationsCount={statsData?.vaccinationsCount || 0}
+                  appointmentsCount={statsData?.appointmentsCount || 0}
+                  vetVisitsCount={statsData?.vetVisitsCount || 0}
+                  petsNeedingVaccination={
+                    statsData?.petsNeedingVaccination || 0
+                  }
+                  upcomingAppointments={statsData?.upcomingAppointments || 0}
+                  isLoading={isFetching}
+                />
+              </CardContent>
+            </Card>
           </Grid>
 
           {/* Fila 4: Upcoming Appointments - Ocupa todo el ancho */}
           <Grid size={{ xs: 12 }}>
-            {isMedicalError ? (
-              <Box sx={{ p: 3 }}>
-                <Alert severity="error">
-                  {t(medicalError?.message || 'Error loading appointments')}
-                </Alert>
-              </Box>
-            ) : (
-              <UpcomingAppointmentsCard
-                appointments={appointments?.payload?.appointments || []}
-                onViewAll={() => handleRedirect(paths.dashboard.user.pets)}
-                onAppointmentClick={(appointment) => {
-                  console.log('Appointment clicked:', appointment);
-                }}
-                onAddAppointment={handleAddAppointment}
-                isLoading={isLoading}
-              />
-            )}
+            <UpcomingAppointmentsCard
+              appointments={appointments?.payload?.appointments || []}
+              onViewAll={() => handleRedirect(paths.dashboard.user.pets)}
+              onAppointmentClick={(appointment) => {
+                console.log('Appointment clicked:', appointment);
+              }}
+              onAddAppointment={handleAddAppointment}
+              isLoading={isLoading}
+            />
           </Grid>
           <Grid size={{ xs: 12 }}>
             <Paper

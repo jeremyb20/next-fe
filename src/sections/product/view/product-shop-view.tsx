@@ -1,5 +1,6 @@
 'use client';
 
+import { Box } from '@mui/material';
 import isEqual from 'lodash/isEqual';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
@@ -7,6 +8,7 @@ import Typography from '@mui/material/Typography';
 import { useRef, useState, useEffect, useCallback } from 'react';
 
 import { paths } from '@/routes/paths';
+import Page500 from '@/sections/error/500-view';
 import { useBoolean } from '@/hooks/use-boolean';
 import { useSearchProducts } from '@/api/product';
 import { useDebounce } from '@/hooks/use-debounce';
@@ -75,8 +77,11 @@ export default function ProductShopView() {
     sortOrder: getSortOrder(sortBy),
   };
 
-  const { data: products, isLoading: productsLoading } =
-    useGetAllPublishedProducts(activeFilters);
+  const {
+    data: products,
+    isLoading: productsLoading,
+    isError,
+  } = useGetAllPublishedProducts(activeFilters);
 
   useEffect(() => {
     const payload = products?.payload;
@@ -126,8 +131,7 @@ export default function ProductShopView() {
   }, []);
 
   const hasMore =
-    !!products?.pagination &&
-    page < Math.ceil(products.pagination.total / 12);
+    !!products?.pagination && page < Math.ceil(products.pagination.total / 12);
 
   const handleSearch = useCallback((inputValue: string) => {
     setSearchQuery(inputValue);
@@ -197,18 +201,24 @@ export default function ProductShopView() {
     <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 15 }}>
       {mounted && (
         <>
-          <CartIcon totalItems={checkout.totalItems} />
+          {!isError && (
+            <Box>
+              <CartIcon totalItems={checkout.totalItems} />
+              <Typography variant="h4" sx={{ my: { xs: 3, md: 5 } }}>
+                {t('Pets Store')}
+              </Typography>
+              <Stack spacing={2.5} sx={{ mb: { xs: 3, md: 5 } }}>
+                {renderFilters}
+                {canReset && renderResults}
+              </Stack>
+            </Box>
+          )}
 
-          <Typography variant="h4" sx={{ my: { xs: 3, md: 5 } }}>
-            {t('Pets Store')}
-          </Typography>
+          {(notFound || (allProducts.length === 0 && hasLoadedOnce.current)) &&
+            !productsLoading &&
+            renderNotFound}
 
-          <Stack spacing={2.5} sx={{ mb: { xs: 3, md: 5 } }}>
-            {renderFilters}
-            {canReset && renderResults}
-          </Stack>
-
-          {(notFound || (allProducts.length === 0 && hasLoadedOnce.current)) && !productsLoading && renderNotFound}
+          {isError && <Page500 />}
 
           <ProductList
             products={dataFiltered}

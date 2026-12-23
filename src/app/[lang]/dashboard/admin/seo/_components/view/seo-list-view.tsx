@@ -15,11 +15,11 @@ import { ISeo } from '@/types/api';
 import { paths } from '@/routes/paths';
 import Iconify from '@/components/iconify';
 import Scrollbar from '@/components/scrollbar';
-import { RouterLink } from '@/routes/components';
 import { useBoolean } from '@/hooks/use-boolean';
 import { useSnackbar } from '@/components/snackbar';
 import EmptyContent from '@/components/empty-content';
 import { isAfter, isBetween } from '@/utils/format-time';
+import { useTranslation } from '@/hooks/use-translation';
 import { ConfirmDialog } from '@/components/custom-dialog';
 import { useSettingsContext } from '@/components/settings';
 import FilterToolbar from '@/components/filters/filter-toolbar';
@@ -78,6 +78,7 @@ export default function SeoListView() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const settings = useSettingsContext();
   const confirm = useBoolean();
+  const { t } = useTranslation();
 
   const [openModal, setOpenModal] = useState(false);
   const [seoItem, setSeoItem] = useState<ISeo | undefined>(undefined);
@@ -101,7 +102,6 @@ export default function SeoListView() {
     data: seoData,
     isFetching,
     isError,
-    error,
     refetch,
   } = useGetAllSeo(activeFilters);
 
@@ -234,15 +234,15 @@ export default function SeoListView() {
     return (
       <EmptyContent
         filled
-        title={`${error?.message}`}
+        title={`${t('There was an error, please try again later.')}`}
         action={
           <Button
-            component={RouterLink}
-            href={paths.dashboard.admin.seoAdmin}
-            startIcon={<Iconify icon="eva:arrow-ios-back-fill" width={16} />}
+            variant="outlined"
             sx={{ mt: 3 }}
+            onClick={() => refetch()}
+            startIcon={<Iconify icon="solar:refresh-bold" />}
           >
-            Back to List
+            {t('Refresh')}
           </Button>
         }
         sx={{ py: 10 }}
@@ -256,15 +256,12 @@ export default function SeoListView() {
         <CustomBreadcrumbs
           heading="SEO Management"
           links={[
+            { name: t('Dashboard'), href: paths.dashboard.root },
             {
-              name: 'Dashboard',
-              href: paths.dashboard.root,
-            },
-            {
-              name: 'SEO',
+              name: t('Seo Panel'),
               href: paths.dashboard.admin.seoAdmin,
             },
-            { name: 'List' },
+            { name: t('List') },
           ]}
           action={
             <Button
