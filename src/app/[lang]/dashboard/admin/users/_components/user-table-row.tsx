@@ -32,6 +32,7 @@ import RegisterPetByAdminModal from '@/app/[lang]/pet/_components/modals/registe
 
 import PetQuickEditForm from './pet-quick-edit-form';
 import UserQuickEditForm from './user-quick-edit-form';
+import WelcomeMessageModal from './welcome-message-modal';
 
 // ----------------------------------------------------------------------
 
@@ -68,6 +69,7 @@ export default function UserTableRow({
   const quickEdit = useBoolean();
   const petQuickEdit = useBoolean();
   const addPetModal = useBoolean();
+  const welcomeModal = useBoolean();
 
   const { copy } = useCopyToClipboard();
 
@@ -200,6 +202,11 @@ export default function UserTableRow({
             }
           />
         </IconButton>
+        <Tooltip title={t('Welcome Message')} placement="top" arrow>
+          <IconButton color="default" onClick={welcomeModal.onTrue}>
+            <Iconify icon="ic:baseline-whatsapp" />
+          </IconButton>
+        </Tooltip>
         <Tooltip title={t('Add Pet')} placement="top" arrow>
           <IconButton color="default" onClick={addPetModal.onTrue}>
             <Iconify icon="solar:add-circle-bold" />
@@ -425,6 +432,12 @@ export default function UserTableRow({
         onClose={addPetModal.onFalse}
         currentUser={row}
         refetch={refetch}
+      />
+
+      <WelcomeMessageModal
+        open={welcomeModal.value}
+        onClose={welcomeModal.onFalse}
+        currentUser={row}
       />
 
       {/* PetQuickEditForm también usa useBoolean ahora */}
