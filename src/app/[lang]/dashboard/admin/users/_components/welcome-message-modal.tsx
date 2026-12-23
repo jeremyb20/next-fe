@@ -29,6 +29,24 @@ function buildDefaultMessage(user: IUser): string {
   return `¡Hola ${name}! 👋\n\nBienvenido/a a PlaquitasCR 🐾\n\nTu cuenta ha sido registrada exitosamente el ${date}.\n\nTu ID de miembro es: *${user.memberId}*\n\nSi tienes alguna consulta o necesitas ayuda, no dudes en escribirnos. ¡Estamos aquí para ayudarte! 😊`;
 }
 
+const DEFAULT_COUNTRY_CODE = '506'; // Costa Rica
+
+function resolvePhone(raw: string | undefined): { display: string; e164: string } | null {
+  if (!raw?.trim()) return null;
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) return null;
+
+  // Already has country code: 11+ digits starting with known codes, or explicit + prefix
+  // Costa Rica local numbers are exactly 8 digits
+  if (digits.length === 8) {
+    const e164 = `${DEFAULT_COUNTRY_CODE}${digits}`;
+    return { display: `+${DEFAULT_COUNTRY_CODE} ${digits}`, e164 };
+  }
+
+  // Already includes country code (10+ digits)
+  return { display: `+${digits}`, e164: digits };
+}
+
 export default function WelcomeMessageModal({ open, onClose, currentUser }: Props) {
   const { t } = useTranslation();
   const [message, setMessage] = useState('');
@@ -37,16 +55,17 @@ export default function WelcomeMessageModal({ open, onClose, currentUser }: Prop
     if (open) setMessage(buildDefaultMessage(currentUser));
   }, [open, currentUser]);
 
+  const resolved = resolvePhone(currentUser.profile?.phone);
+
   const handleSendWhatsApp = () => {
-    const phone = currentUser.profile?.phone?.replace(/\D/g, '');
     const encoded = encodeURIComponent(message);
-    const url = phone
-      ? `https://wa.me/${phone}?text=${encoded}`
+    const url = resolved
+      ? `https://wa.me/${resolved.e164}?text=${encoded}`
       : `https://wa.me/?text=${encoded}`;
     window.open(url, '_blank');
   };
 
-  const hasPhone = !!currentUser.profile?.phone;
+  const hasPhone = !!resolved;
 
   return (
     <Dialog
@@ -72,7 +91,7 @@ export default function WelcomeMessageModal({ open, onClose, currentUser }: Prop
           {hasPhone ? (
             <Chip
               icon={<Iconify icon="ic:baseline-whatsapp" width={16} />}
-              label={currentUser.profile.phone}
+              label={resolved!.display}
               size="small"
               color="success"
               variant="outlined"
